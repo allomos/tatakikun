@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-27T08:13:40Z",
+  "via": "alm",
+  "command": "plan",
+  "kind": "task",
+  "id": "A04-name434",
+  "changes": [
+    {
+      "field": "iteration",
+      "to": "I05"
+    }
+  ]
+}
