@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-27T07:44:09Z",
+  "via": "alm",
+  "command": "upgrade",
+  "kind": "task",
+  "id": "A02-llama937",
+  "changes": [
+    {
+      "field": "labels",
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ]
+}

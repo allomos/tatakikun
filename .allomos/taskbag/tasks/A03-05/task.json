@@ -3,7 +3,9 @@
   "holder": "claude-packs",
   "id": "A03-05",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "日文语言包:用 Mozc 开源词典,常见读法都能打出(如 watashi→私、nihon→日本)"
 }

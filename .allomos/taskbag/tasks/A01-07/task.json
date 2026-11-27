@@ -3,7 +3,9 @@
   "holder": "claude-release",
   "id": "A01-07",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "README 有中文和日文版本"
 }

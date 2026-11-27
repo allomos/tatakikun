@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A03-01",
   "iteration": "I01",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "从本机数据生成中文拼音词库和日文读音词库"
 }

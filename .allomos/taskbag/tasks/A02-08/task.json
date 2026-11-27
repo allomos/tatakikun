@@ -3,7 +3,9 @@
   "holder": "claude-momentum",
   "id": "A02-08",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "连续输入同一种语言时,下一个词优先排这种语言(如连续打英文时 hen 排在“很”前面)"
 }

@@ -4,7 +4,9 @@
   "human_check_steps": "# Check A02-10: swapped letters in pinyin\n\nThe new build is installed on this Mac (scripts/install.sh, 2026-10-21).\n\n1. Switch to Tatakikun in any app.\n2. Type `zhogn`: 中, 重, 种… in the bar (gray), and `zhogn` as typed at the end.\n3. Type `zhognguo` → 中国; `nihoa` → 你好; `hne` → 很.\n4. Type valid input and check nothing changed: `zhong` → 中 (not gray), `is` → is, `an` → an/安.\n",
   "id": "A02-10",
   "iteration": "I04",
-  "label": "locally verified",
+  "labels": [
+    "locally verified by agent"
+  ],
   "state": "done",
   "title": "拼音字母顺序打反时仍能得到想要的中文候选(如 zhogn → 中)",
   "without_human_check": "Typing it in a real app is the person's check"

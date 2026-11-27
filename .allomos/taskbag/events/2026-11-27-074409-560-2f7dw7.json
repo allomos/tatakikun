@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-27T07:44:09Z",
+  "via": "alm",
+  "command": "upgrade",
+  "kind": "task",
+  "id": "A04-tuna688",
+  "changes": [
+    {
+      "field": "labels",
+      "from": "locally verified",
+      "to": [
+        "locally verified by agent",
+        "AI decisions to review"
+      ]
+    }
+  ]
+}

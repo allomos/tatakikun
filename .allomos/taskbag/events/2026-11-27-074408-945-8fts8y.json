@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-27T07:44:08Z",
+  "via": "alm",
+  "command": "upgrade",
+  "kind": "task",
+  "id": "A02-easel451",
+  "changes": [
+    {
+      "field": "labels",
+      "from": "human verified",
+      "to": [
+        "locally verified by human",
+        "AI decisions to review"
+      ]
+    }
+  ]
+}

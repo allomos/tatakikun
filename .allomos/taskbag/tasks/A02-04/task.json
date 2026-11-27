@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A02-04",
   "iteration": "I02",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "不完全匹配的候选:拼音/假名前缀匹配、英文补全和拼写建议"
 }

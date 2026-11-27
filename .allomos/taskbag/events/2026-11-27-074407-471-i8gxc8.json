@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-27T07:44:07Z",
+  "via": "alm",
+  "command": "upgrade",
+  "kind": "project",
+  "id": "tatakikun",
+  "changes": [
+    {
+      "field": "format",
+      "from": "allomos/6",
+      "to": "allomos/9"
+    }
+  ]
+}

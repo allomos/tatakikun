@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A02-05",
   "iteration": "I03",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "记住用户选过的候选,下次排得更前"
 }

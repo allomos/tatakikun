@@ -5,7 +5,9 @@
   "human_check_steps": "# Check: Try it field (A04-waffle862)\n\n1. Rebuild the iPhone app from Xcode and open it.\n2. Tap the Try it field: Tatakikun's keys come up (even with another keyboard chosen in Settings), with room under the space bar for the home indicator.\n3. The field scrolls to just above the keys and stays visible while typing.\n4. About is the last item on the screen, under Keys.\n5. Before relying on the UI tests, run `scripts/build-ios.sh test`: they now type into this field (not run when merged: the person said no test was needed).\n",
   "id": "A04-waffle862",
   "iteration": "I04",
-  "label": "implemented",
+  "labels": [
+    "AI decisions to review"
+  ],
   "state": "done",
   "title": "iOS app: the Try it field always types with Tatakikun (its keys built into the app, even before the keyboard is turned on) and stays in view above the keys",
   "without_human_check": "Checked on the simulator (keys come up, field stays visible, home-indicator room); UI tests built but not run (the person said no test needed)"

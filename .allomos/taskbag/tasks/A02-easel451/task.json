@@ -4,7 +4,10 @@
   "holder": "claude-loop2",
   "id": "A02-easel451",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human",
+    "AI decisions to review"
+  ],
   "state": "done",
   "title": "语言包里只打声母 nh 时第一个候选是“你好”(现在是“女孩”)"
 }

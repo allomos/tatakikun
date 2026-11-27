@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A01-04",
   "iteration": "I03",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "v0.3 验收检查:多音字和学习"
 }

@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A01-03",
   "iteration": "I02",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "v0.2 验收检查:展开和不完全匹配"
 }

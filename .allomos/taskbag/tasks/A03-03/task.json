@@ -3,7 +3,9 @@
   "holder": "claude-packs",
   "id": "A03-03",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "词库改成内存映射的二进制格式:大词库也能瞬间启动、少占内存"
 }

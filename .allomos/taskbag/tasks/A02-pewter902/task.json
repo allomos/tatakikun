@@ -3,6 +3,9 @@
   "holder": "claude-release",
   "id": "A02-pewter902",
   "iteration": "I04",
+  "labels": [
+    "AI decisions to review"
+  ],
   "state": "done",
   "title": "The Windows build on GitHub passes again: the language pack tests compile on Windows"
 }

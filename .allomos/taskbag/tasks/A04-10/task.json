@@ -3,7 +3,9 @@
   "holder": "claude-a04-10",
   "id": "A04-10",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "用空格上屏英文候选时,单词后面带一个半角空格"
 }

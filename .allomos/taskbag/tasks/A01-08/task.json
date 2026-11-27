@@ -3,7 +3,9 @@
   "holder": "claude-packs",
   "id": "A01-08",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "v0.4 验收检查:语言包和安装器"
 }

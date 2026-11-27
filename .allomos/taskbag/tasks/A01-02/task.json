@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A01-02",
   "iteration": "I01",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "v0.1 验收检查:从头到尾试用最小输入法"
 }

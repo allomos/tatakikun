@@ -3,7 +3,9 @@
   "holder": "claude-release",
   "id": "A04-07",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "输入法切换列表和系统设置里看得清 Tatakikun 图标:改成实心圆角方块镂空「た」,和系统自带输入法一致"
 }

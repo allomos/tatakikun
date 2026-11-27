@@ -5,7 +5,9 @@
   "human_check_steps": "# Check A02-mantle732: nothing changes on the Mac\n\nThe new build is installed on this Mac (scripts/install.sh, 2026-10-22).\n\n1. Switch to Tatakikun and type a few words: `ai`, `woaini`, `watashi`, `hello`, `zhogn`. The candidates are as before.\n2. The Android build (A02-island506) is where the FoundationEssentials-only engine is really compiled.\n",
   "id": "A02-mantle732",
   "iteration": "I05",
-  "label": "locally verified",
+  "labels": [
+    "locally verified by agent"
+  ],
   "state": "done",
   "title": "引擎不用庞大的 ICU 语言数据也能运行(只用 FoundationEssentials)",
   "without_human_check": "Only a quick try on the Mac is left; the real check of FoundationEssentials is A02-island506"

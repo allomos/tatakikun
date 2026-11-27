@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-27T07:44:08Z",
+  "via": "alm",
+  "command": "upgrade",
+  "kind": "task",
+  "id": "A04-02",
+  "changes": [
+    {
+      "field": "labels",
+      "from": "human verified",
+      "to": [
+        "locally verified by human"
+      ]
+    }
+  ]
+}

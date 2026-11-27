@@ -3,7 +3,9 @@
   "holder": "claude-goal-1",
   "id": "A02-02",
   "iteration": "I01",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "键入罗马字得到平假名、片假名和日文汉字候选"
 }

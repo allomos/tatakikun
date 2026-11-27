@@ -3,7 +3,9 @@
   "holder": "claude-packs",
   "id": "A02-07",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "引擎按已安装的语言包工作:没装的语言不出候选"
 }

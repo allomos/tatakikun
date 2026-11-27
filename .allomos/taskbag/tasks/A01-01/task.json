@@ -3,7 +3,9 @@
   "holder": "claude-packs",
   "id": "A01-01",
   "iteration": "I04",
-  "label": "human verified",
+  "labels": [
+    "locally verified by human"
+  ],
   "state": "done",
   "title": "Goal: Tatakikun——英中日混合候选的 macOS 输入法"
 }

@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-27T07:44:10Z",
+  "via": "alm",
+  "command": "upgrade",
+  "kind": "task",
+  "id": "A04-waffle862",
+  "changes": [
+    {
+      "field": "labels",
+      "from": "implemented",
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ]
+}
