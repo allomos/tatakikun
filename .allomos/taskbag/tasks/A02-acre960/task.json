@@ -1,0 +1,11 @@
+{
+  "area": "A02",
+  "difficulty": 4,
+  "folders": [
+    "tatakikun"
+  ],
+  "id": "A02-acre960",
+  "iteration": "I05",
+  "state": "backlog",
+  "title": "Candidate generation stays responsive even when the local CPU is busy"
+}

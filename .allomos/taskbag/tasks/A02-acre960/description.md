@@ -1,0 +1,5 @@
+**Outcome.** Typing with Tatakikun produces candidates promptly without noticeable lag even when the local CPU is heavily loaded.
+
+**Done means.** Root causes of candidate-generation slowness under CPU contention are identified with before/after latency measurements (idle and under high CPU load), the bottlenecks are fixed without regressing candidate quality or existing tests (`swift test`), and typing responsiveness is verified under local CPU load.
+
+**Notes.** Profile the full candidate lookup path — the conversion engine (`Sources/TatakikunCore/`: dictionary lookup, prefix/typo/sentence conversion, ranking, allocations, redundant per-keystroke work) as well as the input method controller and candidate panel (`Sources/Tatakikun/`: threading, scheduling/QoS, redundant updates) — to pinpoint why latency spikes when local CPU is busy. Use reproducible latency benchmarks (e.g. via `tatakikun-cli --packs build/packs` and/or unit benchmarks) before and after the fixes. Routine internal optimization choices can be decided and recorded with `alm ai-decided`; any change to dictionary/pack binary formats or removal of features must be raised with the approver first.

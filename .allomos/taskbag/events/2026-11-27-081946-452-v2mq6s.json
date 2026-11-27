@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-27T08:19:46Z",
+  "via": "alm",
+  "command": "plan",
+  "kind": "task",
+  "id": "A02-acre960",
+  "changes": [
+    {
+      "field": "iteration",
+      "to": "I05"
+    }
+  ]
+}
