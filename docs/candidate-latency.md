@@ -105,3 +105,38 @@ and flags, were identical for all 196 input prefixes with synchronous spelling.
    new list.
 4. Quit the demo and stop the load workers. To check InputMethodKit integration,
    repeat the same steps in TextEdit with this build installed as the input method.
+
+## Capture an intermittent stall on this Mac
+
+The optional diagnostics build includes **Latency Diagnostics** in the input
+menu. Enable it before testing. A key callback over 50 ms saves a snapshot, at
+most once per 30 seconds automatically. **Save Last 30 Seconds** also saves the
+window on demand. The reports are CSV files under
+`~/Library/Application Support/Tatakikun/Latency Diagnostics`. Once written,
+they stay there until replaced by newer snapshots. The five newest are kept,
+with at most 256 KiB in each. The in-memory history holds at most 4,096 events
+from the most recent 30 seconds.
+
+Reports contain numeric timing only. The header records the local capture
+timestamp as Unix milliseconds. Each row gives the key sequence number, age,
+wall time, thread CPU time, and the time spent in composition, insertion,
+marked text, cursor lookup and panel updates, all in nanoseconds. Timing ends
+at the end of the input method callback. Events delayed before the callback
+and final WindowServer rendering are outside this capture.
+
+The official installer builds without the diagnostics compiler flag. For an
+optimized diagnostic executable on a development machine, use a separate
+scratch path:
+
+```sh
+swift build -c release --scratch-path build/diagnostic-build \
+  -Xswiftc -DTATAKIKUN_DIAGNOSTICS --product Tatakikun
+```
+
+Run the snapshot checks locally:
+
+```sh
+swiftc -DTATAKIKUN_DIAGNOSTICS Sources/Tatakikun/LatencyDiagnostics.swift \
+  scripts/check-latency-diagnostics.swift -o build/check-latency-diagnostics
+build/check-latency-diagnostics
+```

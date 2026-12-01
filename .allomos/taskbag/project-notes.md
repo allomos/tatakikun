@@ -4,7 +4,8 @@ What every session must know, whatever its task. Keep it short, and change lines
 
 ## Running
 
-- Nothing running (both Android emulators stopped 2026-10-26 by claude-digit-keys).
+- Tatakikun v0.6.17 diagnostic build runs as the existing user login item with latency diagnostics enabled (2026-12-01). The prior app is saved in Tatakikun/Backups under the user Application Support folder.
+- Android emulators stopped (2026-10-26).
 
 ## Pitfalls
 - No testing on the Android emulators or the iOS simulator unless the person asks for it (the person, 2026-10-26): do not start them, install on them or run `scripts/test-android.sh` / `scripts/build-ios.sh test`. Building the phone apps to check they compile is fine. Say in the handoff which phone checks were left for the person.
@@ -18,6 +19,7 @@ What every session must know, whatever its task. Keep it short, and change lines
 - Language tests (`LanguagePackEngineTests`, `SpanishTests`) skip unless every pack in `LanguagePacks.Language` is in build/packs: after a new language is added, run `scripts/build-packs.sh <lang>` (or copy it from ../tatakikun-wt/cache/packs).
 - Task worktrees live in ../tatakikun-wt/<task>; copy build/dict, build/sources and build/packs into a new worktree rather than regenerating (../tatakikun-wt/cache has copies).
 - Every reinstall (`scripts/install.sh` kills the running Tatakikun) leaves Electron apps (VS Code, Slack) attached to the dead process: the menu bar shows Tatakikun but keys do nothing there, while native apps (TextEdit) reconnect on their own. Quit those apps with ⌘Q and reopen them (confirmed 2026-10-22). Never start `.build/release/Tatakikun` without `--demo`: it ignores other arguments such as `--help` and runs as a second input method server.
+- Replacing the ad-hoc-signed user input method can hit a launch constraint when restarting the existing job. Re-registering the new bundle with LaunchServices and reloading the existing LaunchAgent started v0.6.17 (A02-ray988).
 - Tatakikun gone from the input menu after an install (v0.6.9, 2026-10-24): it was not running and was dropped from the enabled input sources. Start it with `launchctl kickstart -k gui/$(id -u)/com.tatakikun.inputmethod.Tatakikun`. If the menu still leaves it out while System Settings > Keyboard > Input Sources lists it (re-enabling with TIS, `defaults write`, restarting TextInputMenuAgent or cfprefsd, cleaning LaunchServices did not help), remove it there with − and add it back with + > 簡体中国語 > Tatakikun: that brought it back at once, no logout.
 - After many reinstalls in one session, the ⌘Space / Ctrl+Space input source list can stop appearing altogether (the source still switches), even with Tatakikun removed; logging out does not fix it, restarting the Mac does.
 - Keep `TISIntendedLanguage` = `zh-Hans`: with `en` (A04-06), macOS leaves Tatakikun out of the ⌘Space / Ctrl+Space list (reverted in A04-08, v0.5.1). `ja` does not make the かな key reach Tatakikun either (it only goes to Apple's Japanese input method).

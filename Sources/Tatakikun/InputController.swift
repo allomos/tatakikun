@@ -35,6 +35,10 @@ final class InputController: IMKInputController {
         return composer
     }()
 
+#if TATAKIKUN_DIAGNOSTICS
+    private var keyTrace: LatencyDiagnostics.Trace?
+#endif
+
     override func recognizedEvents(_ sender: Any!) -> Int {
         Int(NSEvent.EventTypeMask.keyDown.rawValue)
     }
@@ -48,12 +52,30 @@ final class InputController: IMKInputController {
             }
             return false
         }
+#if TATAKIKUN_DIAGNOSTICS
+        let recorder = LatencyDiagnostics.shared
+        let previousTrace = keyTrace
+        let trace = recorder.begin()
+        keyTrace = trace
+        defer {
+            keyTrace = previousTrace
+            if let trace { recorder.record(trace.finish()) }
+        }
+        let composeStart = DispatchTime.now().uptimeNanoseconds
+#endif
         composer.textBeforeCursor = { [weak client] in client.flatMap(Self.textBeforeCursor) }
         composer.onCandidatesChanged = { [weak self, weak client] in
             if let self, let client { self.refreshPanel(client) }
         }
         let update = composer.handle(key)
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.measure(\.compose, since: composeStart)
+        let commitStart = DispatchTime.now().uptimeNanoseconds
+#endif
         if let text = update.commit { client.insertText(text, replacementRange: Self.replacing(update.deleteBefore, in: client)) }
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.measure(\.commit, since: commitStart)
+#endif
         refresh(client)
         return update.handled
     }
@@ -98,8 +120,28 @@ final class InputController: IMKInputController {
             item.isEnabled = !(on.count == 1 && on[0].language == language)
             menu.addItem(item)
         }
+#if TATAKIKUN_DIAGNOSTICS
+        menu.addItem(.separator())
+        let diagnostics = NSMenuItem(title: "Latency Diagnostics", action: #selector(toggleLatencyDiagnostics(_:)), keyEquivalent: "")
+        diagnostics.target = self
+        diagnostics.state = LatencyDiagnostics.shared.enabled ? .on : .off
+        menu.addItem(diagnostics)
+        if LatencyDiagnostics.shared.enabled {
+            let save = NSMenuItem(title: "Save Last 30 Seconds", action: #selector(saveLatencySnapshot(_:)), keyEquivalent: "")
+            save.target = self
+            menu.addItem(save)
+        }
+#endif
         return menu
     }
+
+#if TATAKIKUN_DIAGNOSTICS
+    @objc func toggleLatencyDiagnostics(_ sender: Any?) { LatencyDiagnostics.shared.enabled.toggle() }
+
+    @objc func saveLatencySnapshot(_ sender: Any?) {
+        if !LatencyDiagnostics.shared.save() { NSSound.beep() }
+    }
+#endif
 
     /// InputMethodKit sends a menu action with a dictionary holding the item, AppKit with the item itself.
     @objc func toggleLanguage(_ sender: Any?) {
@@ -122,9 +164,19 @@ final class InputController: IMKInputController {
 
     /// Shows the typed letters underlined in the document and the candidates under them.
     private func refresh(_ client: IMKTextInput & NSObjectProtocol) {
+#if TATAKIKUN_DIAGNOSTICS
+        let markedStart = DispatchTime.now().uptimeNanoseconds
+#endif
         guard composer.isComposing else {
             client.setMarkedText("", selectionRange: NSRange(location: 0, length: 0), replacementRange: Self.noRange)
+#if TATAKIKUN_DIAGNOSTICS
+            keyTrace?.measure(\.markedText, since: markedStart)
+            let panelStart = DispatchTime.now().uptimeNanoseconds
+#endif
             TatakikunApp.panel.hide()
+#if TATAKIKUN_DIAGNOSTICS
+            keyTrace?.measure(\.panel, since: panelStart)
+#endif
             return
         }
         let marked = NSAttributedString(string: composer.markedText, attributes: [
@@ -132,17 +184,30 @@ final class InputController: IMKInputController {
         ])
         client.setMarkedText(marked, selectionRange: NSRange(location: composer.markedText.utf16.count, length: 0),
                              replacementRange: Self.noRange)
+#if TATAKIKUN_DIAGNOSTICS
+        keyTrace?.measure(\.markedText, since: markedStart)
+#endif
         refreshPanel(client)
     }
 
     private func refreshPanel(_ client: IMKTextInput & NSObjectProtocol) {
+#if TATAKIKUN_DIAGNOSTICS
+        let cursorStart = DispatchTime.now().uptimeNanoseconds
+#endif
         var cursor = NSRect.zero
         client.attributes(forCharacterIndex: 0, lineHeightRectangle: &cursor)
+#if TATAKIKUN_DIAGNOSTICS
+        keyTrace?.measure(\.cursor, since: cursorStart)
+        let panelStart = DispatchTime.now().uptimeNanoseconds
+#endif
         TatakikunApp.panel.show(composer, below: cursor) { [weak self, weak client] row, column in
             guard let self, let client else { return }
             let update = self.composer.choose(row: row, column: column)
             if let text = update.commit { client.insertText(text, replacementRange: Self.noRange) }
             self.refresh(client)
         }
+#if TATAKIKUN_DIAGNOSTICS
+        keyTrace?.measure(\.panel, since: panelStart)
+#endif
     }
 }
