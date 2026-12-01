@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-01T11:56:36Z",
+  "by": "codex/latency-diagnostics",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-ray988",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "本机已安装并启动启用诊断的 v0.6.17，旧版已备份。源码已合并，正式版正在生成发布资产，未推标签。请继续验证 macOS 安装包没有诊断入口，核对两个平台资产及校验文件后发布。提交 a6dae21；130 项 Swift 测试和快照边界测试均通过。",
+      "to": "正式版已在 GitHub 发布，本机已运行启用诊断的版本。用 TextEdit 输入后可从输入法菜单保存最近 30 秒的诊断。安装版手工菜单操作与 Android 真机尚待人工复核。130 项 Swift 测试与快照边界测试通过。"
+    },
+    {
+      "field": "description",
+      "from": "**成果**：开发版启用诊断后，滚动保留最近 30 秒的按键阶段耗时。单键回调超过 50 毫秒时或开发者从菜单手动触发时，可在事后查看本机快照。\n\n**完成条件**：仅保留最近 5 份快照，每份最多 256 KiB，磁盘快照合计最多 1.25 MiB。异步写入。只记录按键序号、时间和阶段耗时，不记录按键字符、候选文字或剪贴板。正式发布构建在编译时排除诊断、菜单和开关。验证自动与手动快照、滚动窗口、保留上限和发布构建。\n\n**备注**：后续诊断源自 A02-acre960 的 macOS 输入延迟测量。\n",
+      "to": "**成果**：开发版启用诊断后，滚动保留最近 30 秒的按键阶段耗时。单键回调超过 50 毫秒时或开发者从菜单手动触发时，可在事后查看本机快照。\n\n**完成条件**：仅保留最近 5 份快照，每份最多 256 KiB，磁盘快照合计最多 1.25 MiB。异步写入。只记录按键序号、时间和阶段耗时，不记录按键字符、候选文字或剪贴板。正式发布构建在编译时排除诊断、菜单和开关。验证自动与手动快照、滚动窗口、保留上限和发布构建。\n\n**备注**：后续诊断源自 A02-acre960 的 macOS 输入延迟测量。\n\n## Evidence\n\n- 2026-12-01, codex/latency-diagnostics: 批准 ap-2mndwp 来自 2026-12-01 聊天。公开正式版 https://github.com/allomos/tatakikun/releases/tag/v0.6.17 指向 5dc3e11；Mac 包 arm64/x86_64 且无诊断代码，Android APK 为 arm64 且签名验证通过。GitHub 四个 SHA-256 与本机一致。本机已启动启用诊断的 v0.6.17，保留原版备份。\n"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex/latency-diagnostics"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "c030a52b395c78daf1606bf97a54ecef778f4fbe43ec094456557cbd7568d7e8",
+    "value": "e5bdf82a4161cdc0320d8c4589dbb49f092e6ada543b412dbdaaeee981e0ed93462c5ea682d275379326cef21def58fb4d20f29fedbfe2ad17293fcf2b9a520b"
+  }
+}

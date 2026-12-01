@@ -3,3 +3,7 @@
 **完成条件**：仅保留最近 5 份快照，每份最多 256 KiB，磁盘快照合计最多 1.25 MiB。异步写入。只记录按键序号、时间和阶段耗时，不记录按键字符、候选文字或剪贴板。正式发布构建在编译时排除诊断、菜单和开关。验证自动与手动快照、滚动窗口、保留上限和发布构建。
 
 **备注**：后续诊断源自 A02-acre960 的 macOS 输入延迟测量。
+
+## Evidence
+
+- 2026-12-01, codex/latency-diagnostics: 批准 ap-2mndwp 来自 2026-12-01 聊天。公开正式版 https://github.com/allomos/tatakikun/releases/tag/v0.6.17 指向 5dc3e11；Mac 包 arm64/x86_64 且无诊断代码，Android APK 为 arm64 且签名验证通过。GitHub 四个 SHA-256 与本机一致。本机已启动启用诊断的 v0.6.17，保留原版备份。

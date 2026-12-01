@@ -4,7 +4,7 @@
   "folders": [
     "tatakikun"
   ],
-  "handoff_note": "本机已安装并启动启用诊断的 v0.6.17，旧版已备份。源码已合并，正式版正在生成发布资产，未推标签。请继续验证 macOS 安装包没有诊断入口，核对两个平台资产及校验文件后发布。提交 a6dae21；130 项 Swift 测试和快照边界测试均通过。",
+  "handoff_note": "正式版已在 GitHub 发布，本机已运行启用诊断的版本。用 TextEdit 输入后可从输入法菜单保存最近 30 秒的诊断。安装版手工菜单操作与 Android 真机尚待人工复核。130 项 Swift 测试与快照边界测试通过。",
   "holder": "codex/latency-diagnostics",
   "id": "A02-ray988",
   "iteration": "I05",
