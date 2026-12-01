@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-01T10:30:52Z",
+  "by": "codex/a02-acre960",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-acre960",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "已测出候选栏在 CPU 压力下的 P95 为 229.4 毫秒，下一步先处理同步拼写服务，再减少词典解码。无需用户操作。196 个按键，无额外压力 P95 48.9 毫秒；测量脚本保存在本机临时目录。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex/a02-acre960"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "03c7a40078a2646d7ed4bd880a2c105a1416d92d22f568a7b17cb98e2e7b5a24",
+    "value": "84c1c8a8a0f2d61a60a20f1f4e9cc89751247d00b581a86e2630a1e9739a886373da6354a4460c64ce30f993a663d8b9898cace629f4e282dcc1341a4c55d605"
+  }
+}

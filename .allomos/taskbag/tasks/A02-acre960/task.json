@@ -4,6 +4,7 @@
   "folders": [
     "tatakikun"
   ],
+  "handoff_note": "已测出候选栏在 CPU 压力下的 P95 为 229.4 毫秒，下一步先处理同步拼写服务，再减少词典解码。无需用户操作。196 个按键，无额外压力 P95 48.9 毫秒；测量脚本保存在本机临时目录。",
   "holder": "codex/a02-acre960",
   "id": "A02-acre960",
   "iteration": "I05",
