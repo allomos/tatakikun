@@ -4,7 +4,7 @@
   "folders": [
     "tatakikun"
   ],
-  "handoff_note": "候选可先显示，再补上英文纠错，按键不再等系统拼写服务。正在复测压力下的长尾和排序，无需用户操作。第一轮 130 项 Swift 测试通过；最终代码已构建，等待最终基准和测试。",
+  "handoff_note": "修复已合并，常见按键明显加快，极端 CPU 饱和仍可能偶发长延迟。请用安装版在 TextEdit 做约三分钟复核，重点查看快速输入时候选跟随和选词。origin/master 包含 0cfa560；P95 无额外压力 19.48→2.91 ms，加压 34.66→20.33 ms；130 项 Swift 测试通过，196 个前缀候选一致，真实猜词加压约 33 ms 到达；完整数据在 docs/candidate-latency.md。",
   "holder": "codex/a02-acre960",
   "id": "A02-acre960",
   "iteration": "I05",

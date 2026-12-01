@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-01T10:49:31Z",
+  "by": "codex/a02-acre960",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-acre960",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "候选可先显示，再补上英文纠错，按键不再等系统拼写服务。正在复测压力下的长尾和排序，无需用户操作。第一轮 130 项 Swift 测试通过；最终代码已构建，等待最终基准和测试。",
+      "to": "修复已合并，常见按键明显加快，极端 CPU 饱和仍可能偶发长延迟。请用安装版在 TextEdit 做约三分钟复核，重点查看快速输入时候选跟随和选词。origin/master 包含 0cfa560；P95 无额外压力 19.48→2.91 ms，加压 34.66→20.33 ms；130 项 Swift 测试通过，196 个前缀候选一致，真实猜词加压约 33 ms 到达；完整数据在 docs/candidate-latency.md。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex/a02-acre960"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "067b3a0b10844c5fa646c045cd6554c94fdbef6d3972e510675e7e5e1f799f59",
+    "value": "ecf8c89f675a2bab6da5eec968115e52496f17bd486ed959ab658cd07d929b3a438943c187d37ff91fcec200cf038b1c8a3c1b687120cf813f41bbe68927bb08"
+  }
+}
