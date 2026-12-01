@@ -4,6 +4,7 @@
   "folders": [
     "tatakikun"
   ],
+  "handoff_note": "本机已安装并启动启用诊断的 v0.6.17，旧版已备份。源码已合并，正式版正在生成发布资产，未推标签。请继续验证 macOS 安装包没有诊断入口，核对两个平台资产及校验文件后发布。提交 a6dae21；130 项 Swift 测试和快照边界测试均通过。",
   "holder": "codex/latency-diagnostics",
   "id": "A02-ray988",
   "iteration": "I05",
