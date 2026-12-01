@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-01T10:49:42Z",
+  "by": "codex/a02-acre960",
+  "via": "alm",
+  "command": "done",
+  "kind": "task",
+  "id": "A02-acre960",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "done"
+    },
+    {
+      "field": "without_human_check",
+      "to": "发布构建、130 项 Swift 测试、完整候选对照及加压下真实拼写选词均已验证；安装版在 TextEdit 中的 InputMethodKit 手感仍留给人工复核。"
+    },
+    {
+      "field": "human_check_steps",
+      "to": "约 3 分钟。最重要的是在 CPU 忙时，确认候选栏仍跟随刚输入的文字。\n\n1. 使用此版本的 macOS 输入法，在 TextEdit 中打开一个空白文档。\n2. 在 CPU 负载较高时快速输入 `chongqizhiqian` 和 `arigatougozaimasu`。按 ↓ 展开，再用数字键选词。确认候选栏跟着当前输入，所选文字正确上屏。\n3. 启用英语词包并输入 `recieve`。适当停顿后，展开列表并确认出现 `receive`。再输入一次并立刻退格或换词，确认旧建议不会出现在新词的候选里。\n4. 如需复现固定负载，按仓库 `docs/candidate-latency.md` 启动本地压力测试并在复核后停止负载进程。\n"
+    },
+    {
+      "field": "exception",
+      "to": {
+        "id": "ex-x5a7s0",
+        "kind": "without_human_check",
+        "why": "发布构建、130 项 Swift 测试、完整候选对照及加压下真实拼写选词均已验证；安装版在 TextEdit 中的 InputMethodKit 手感仍留给人工复核。"
+      }
+    },
+    {
+      "field": "reason",
+      "to": "发布构建、130 项 Swift 测试、完整候选对照及加压下真实拼写选词均已验证；安装版在 TextEdit 中的 InputMethodKit 手感仍留给人工复核。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f9e760dbe1084218a57858f32a9387ad7f40a6066a2aa6a53c18dc1d78befe84",
+    "value": "9e50aee658c9fe10fddffc2f5d391a1e09e6227a6c7d3ca87ed534aaa91a10fa5573ec7d36b5f642a7e8869fd2f7faabca671771acdd9fdcfa9e9fbaed4fc20b"
+  }
+}
