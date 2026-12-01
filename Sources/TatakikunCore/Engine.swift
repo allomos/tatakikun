@@ -130,6 +130,18 @@ public final class Engine {
     public func forgetRecent() { recent = nil }
 
     public func candidates(for input: String, at date: Date = Date()) -> CandidateList {
+        candidates(for: input, at: date, englishCorrections: nil)
+    }
+
+    /// The installed English pack can rank words without waiting for the system spell checker.
+    /// Only the guesses for unknown words need to run separately.
+    func englishCorrectionLookup(for input: String) -> (() -> [String])? {
+        guard input.count >= 3, !turnedOff.contains(.en),
+              let pack = english?.lexicon as? PackEnglish, !pack.isWord(input) else { return nil }
+        return { pack.corrections(for: input) }
+    }
+
+    func candidates(for input: String, at date: Date = Date(), englishCorrections: [String]?) -> CandidateList {
         let lead = recent.flatMap { date.timeIntervalSince($0.at) <= momentumDuration ? $0.language : nil }
         guard !input.isEmpty else { return CandidateList(input: input, firstRow: [], more: []) }
         let raw = Candidate(text: input, kind: .raw, cost: Int.max)
@@ -199,7 +211,7 @@ public final class Engine {
             if row.count >= rowSize { row.removeLast() }
             row.append(ranked.first { $0.text == input } ?? raw)
         }
-        var partial = english?.partialCandidates(for: input) ?? []
+        var partial = english?.partialCandidates(for: input, corrections: englishCorrections) ?? []
         if wordInput { partial += words.flatMap { $0.partialCandidates(for: input) } }
         if letters {
             partial += chinese?.partialCandidates(for: input) ?? []

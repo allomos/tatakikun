@@ -37,9 +37,10 @@ final class CandidatePanel: NSPanel {
         var origin = NSPoint(x: cursor.minX, y: cursor.minY - size.height - 4)
         if origin.y < visible.minY { origin.y = cursor.maxY + 4 }
         origin.x = min(max(origin.x, visible.minX), visible.maxX - size.width)
-        setFrame(NSRect(origin: origin, size: size), display: true)
+        let targetFrame = NSRect(origin: origin, size: size)
+        if frame != targetFrame { setFrame(targetFrame, display: false) }
         content.scrollToSelection()
-        orderFrontRegardless()
+        if !isVisible { orderFrontRegardless() }
     }
 
     func hide() { orderOut(nil) }
@@ -72,14 +73,14 @@ final class PanelContentView: NSView {
     func update(_ composer: Composer, maxWidth: CGFloat = 1000) {
         header = composer.input
         hint = composer.isExpanded ? "↑ 收起  Esc" : (composer.canExpand ? "↓ 更多" : "")
-        candidates.update(composer)
-        let rows = composer.visibleRows.count
-        let visibleHeight = CGFloat(min(max(rows, 1), Self.maxVisibleRows)) * CandidateView.rowHeight + 4
+        let rows = composer.visibleRows
+        candidates.update(rows, selectedRow: composer.selectedRow, selectedColumn: composer.selectedColumn)
+        let visibleHeight = CGFloat(min(max(rows.count, 1), Self.maxVisibleRows)) * CandidateView.rowHeight + 4
         let headerWidth = CandidateView.width(header + "    " + hint, CandidateView.smallFont) + 2 * CandidateView.padding
-        let width = min(max(candidates.frame.width, headerWidth, 160), maxWidth)
+        let width = min(max(candidates.layoutSize.width, headerWidth, 160), maxWidth)
         setFrameSize(NSSize(width: width, height: Self.headerHeight + visibleHeight))
         scroll.frame = NSRect(x: 0, y: Self.headerHeight, width: width, height: visibleHeight)
-        candidates.setFrameSize(NSSize(width: width, height: max(candidates.frame.height, visibleHeight)))
+        candidates.setFrameSize(NSSize(width: width, height: max(candidates.layoutSize.height, visibleHeight)))
         needsDisplay = true
     }
 
@@ -101,6 +102,8 @@ final class PanelContentView: NSView {
 final class CandidateView: NSView {
     private struct Cell { let rect: NSRect; let row: Int; let column: Int; let text: String; let tag: String; let partial: Bool }
     private var cells: [Cell] = []
+    private var laidOutRows: [[Candidate]] = []
+    private(set) var layoutSize = NSSize(width: 2 * CandidateView.padding, height: 4)
     private var selectedRow = 0
     private var selectedColumn = 0
     var onChoose: ((Int, Int) -> Void)?
@@ -109,6 +112,10 @@ final class CandidateView: NSView {
     static let smallFont = NSFont.systemFont(ofSize: 10)
     static let padding: CGFloat = 8
     static let rowHeight: CGFloat = 30
+    private static let numberSize = ("9" as NSString).size(withAttributes: [.font: smallFont])
+    private static let tagWidths = Dictionary(uniqueKeysWithValues: CandidateKind.allCases.map {
+        ($0, width($0.tag, smallFont))
+    })
 
     override var isFlipped: Bool { true }
 
@@ -116,26 +123,27 @@ final class CandidateView: NSView {
 
     var selectedRect: NSRect? { cells.first { $0.row == selectedRow && $0.column == selectedColumn }?.rect }
 
-    func update(_ composer: Composer) {
-        selectedRow = composer.selectedRow
-        selectedColumn = composer.selectedColumn
-        cells = []
+    func update(_ rows: [[Candidate]], selectedRow: Int, selectedColumn: Int) {
+        self.selectedRow = selectedRow
+        self.selectedColumn = selectedColumn
+        needsDisplay = true
+        guard laidOutRows != rows else { return }
+        laidOutRows = rows
+        cells.removeAll(keepingCapacity: true)
         var maxX: CGFloat = 0
-        for (r, row) in composer.visibleRows.enumerated() {
+        for (r, row) in rows.enumerated() {
             var x = Self.padding
             let y = CGFloat(r) * Self.rowHeight + 2
             for (c, cand) in row.enumerated() {
-                let w = Self.width("9", Self.smallFont) + 4 + Self.width(cand.text, Self.textFont) + 3
-                    + Self.width(cand.kind.tag, Self.smallFont) + 14
+                let w = ceil(Self.numberSize.width) + 4 + Self.width(cand.text, Self.textFont) + 3
+                    + Self.tagWidths[cand.kind, default: 0] + 14
                 cells.append(Cell(rect: NSRect(x: x, y: y, width: w, height: Self.rowHeight), row: r, column: c,
                                   text: cand.text, tag: cand.kind.tag, partial: !cand.isExact))
                 x += w
             }
             maxX = max(maxX, x)
         }
-        let rows = composer.visibleRows.count
-        setFrameSize(NSSize(width: maxX + Self.padding, height: CGFloat(rows) * Self.rowHeight + 4))
-        needsDisplay = true
+        layoutSize = NSSize(width: maxX + Self.padding, height: CGFloat(rows.count) * Self.rowHeight + 4)
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -154,7 +162,7 @@ final class CandidateView: NSView {
             var x = cell.rect.minX + 6
             let mid = cell.rect.midY
             let number = cell.row == selectedRow ? "\(cell.column + 1)" : ""
-            let numberSize = ("9" as NSString).size(withAttributes: secondary)
+            let numberSize = Self.numberSize
             (number as NSString).draw(at: NSPoint(x: x, y: mid - numberSize.height / 2), withAttributes: secondary)
             x += numberSize.width + 4
             let color: NSColor = cell.partial ? .secondaryLabelColor : .labelColor

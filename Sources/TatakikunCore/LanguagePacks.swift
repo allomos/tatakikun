@@ -63,11 +63,16 @@ public enum LanguagePacks {
 /// still come from the system spell checker.
 public final class PackEnglish: EnglishLexicon {
     let lexicon: Lexicon
-    private let system = SystemEnglish()
+    private let system: EnglishLexicon
 
-    public init(lexicon: Lexicon) { self.lexicon = lexicon }
+    public convenience init(lexicon: Lexicon) { self.init(lexicon: lexicon, system: SystemEnglish()) }
 
-    public func isWord(_ word: String) -> Bool { !lexicon.exact(word.lowercased()).isEmpty }
+    init(lexicon: Lexicon, system: EnglishLexicon) {
+        self.lexicon = lexicon
+        self.system = system
+    }
+
+    public func isWord(_ word: String) -> Bool { !lexicon.exact(word.lowercased(), limit: 1).isEmpty }
 
     /// Words of three letters or fewer collide with pinyin and romaji most (hen 很, man 慢), so they
     /// cost a little more; typing English just before brings them forward again (momentum).

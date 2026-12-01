@@ -24,6 +24,10 @@ final class DemoTextView: NSTextView {
     private lazy var composer: Composer = {
         let composer = Composer(engine: TatakikunApp.engine)
         composer.offersMarks = true
+        composer.scheduleEnglishCorrections = EnglishCorrections.shared.schedule
+        composer.onCandidatesChanged = { [weak self] in
+            if let self, self.window?.isKeyWindow == true { self.refreshPanel() }
+        }
         composer.textBeforeCursor = { [weak self] in
             guard let self, let text = self.textStorage?.string as NSString? else { return nil }
             return text.substring(to: min(self.selectedRange().location, text.length))
@@ -57,17 +61,21 @@ final class DemoTextView: NSTextView {
             let marked = NSAttributedString(string: composer.markedText, attributes: [.underlineStyle: NSUnderlineStyle.single.rawValue])
             setMarkedText(marked, selectedRange: NSRange(location: composer.markedText.utf16.count, length: 0),
                           replacementRange: markedRangeOrSelection())
-            let start = markedRange().location
-            let cursor = firstRect(forCharacterRange: NSRange(location: start, length: 0), actualRange: nil)
-            TatakikunApp.panel.show(composer, below: cursor) { [weak self] row, column in
-                guard let self else { return }
-                let update = self.composer.choose(row: row, column: column)
-                if let text = update.commit { self.insertText(text, replacementRange: self.markedRangeOrSelection()) }
-                self.refresh()
-            }
+            refreshPanel()
         } else {
             unmarkText()
             TatakikunApp.panel.hide()
+        }
+    }
+
+    private func refreshPanel() {
+        let start = markedRange().location
+        let cursor = firstRect(forCharacterRange: NSRange(location: start, length: 0), actualRange: nil)
+        TatakikunApp.panel.show(composer, below: cursor) { [weak self] row, column in
+            guard let self else { return }
+            let update = self.composer.choose(row: row, column: column)
+            if let text = update.commit { self.insertText(text, replacementRange: self.markedRangeOrSelection()) }
+            self.refresh()
         }
     }
 }

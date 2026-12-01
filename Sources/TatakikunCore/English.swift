@@ -111,13 +111,16 @@ public struct EnglishConverter {
 
     /// Completions of the input (compu → computer) and, for a misspelling, corrections.
     public func partialCandidates(for input: String, limit: Int = 20) -> [Candidate] {
+        partialCandidates(for: input, limit: limit, corrections: nil)
+    }
+
+    func partialCandidates(for input: String, limit: Int = 20, corrections: [String]?) -> [Candidate] {
         var out = lexicon.completionEntries(for: input).filter { $0.word != input }.prefix(limit).map {
             Candidate(text: $0.word, kind: .english, cost: $0.cost, isExact: false)
         }
-        if input.count >= 3, !lexicon.isWord(input) {
-            out += lexicon.corrections(for: input).prefix(5).enumerated().map {
-                Candidate(text: $0.element, kind: .english, cost: 120 + 3 * $0.offset, isExact: false)
-            }
+        let guesses = corrections ?? (input.count >= 3 && !lexicon.isWord(input) ? lexicon.corrections(for: input) : [])
+        out += guesses.prefix(5).enumerated().map {
+            Candidate(text: $0.element, kind: .english, cost: 120 + 3 * $0.offset, isExact: false)
         }
         return out
     }

@@ -55,7 +55,7 @@ public struct WordConverter {
 
     /// Whether some word is typed starting with `input` (or as it).
     func hasWord(startingWith input: String) -> Bool {
-        keys(input).contains { !lexicon.exact($0.key).isEmpty || !lexicon.prefixed($0.key, limit: 1).isEmpty }
+        keys(input).contains { !lexicon.exact($0.key, limit: 1).isEmpty || !lexicon.prefixed($0.key, limit: 1).isEmpty }
     }
 
     /// How a word is typed: lowercase, accents and marks dropped (ñ → n, ç → c, œ → oe), no

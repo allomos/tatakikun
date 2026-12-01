@@ -89,20 +89,39 @@ extension Engine {
             guard let c else { return }
             if best[c.text].map({ c.cost < $0.cost }) ?? true { best[c.text] = c }
         }
-        let letters = Array(input.lowercased())
+        let key = input.lowercased()
+        let letters = Array(key)
         // Reading a sentence for every variant takes long on long inputs: words only there.
         let sentences = letters.count <= Cost.slipSentenceLetters
-        for v in Slip.variants(of: letters) where v.key != String(letters) {
+        // One typo changes only a small part of a word. Reuse exact lookups for the many spans
+        // shared by its variants, including spans that had no match.
+        var chineseMatches: [String: [LexiconEntry]] = [:]
+        var japaneseMatches: [String: [LexiconEntry]] = [:]
+        func exact(_ key: String, in lexicon: Lexicon, cache: inout [String: [LexiconEntry]]) -> [LexiconEntry] {
+            if let cached = cache[key] { return cached }
+            let matches = lexicon.exact(key, limit: 3)
+            cache[key] = matches
+            return matches
+        }
+        for v in Slip.variants(of: letters) where v.key != key {
             if let chinese {
-                for e in chinese.lexicon.exact(v.key).prefix(3) { offer(slip(e.word, .chinese, e.cost, v.cost)) }
-                if sentences, v.sentences, let path = segmentations(Array(v.key), lexicon: chinese.lexicon, count: 1).first, path.words.count > 1,
+                let lexicon = chinese.lexicon
+                for e in exact(v.key, in: lexicon, cache: &chineseMatches) { offer(slip(e.word, .chinese, e.cost, v.cost)) }
+                if sentences, v.sentences, let path = segment(Array(v.key), lexicon: lexicon, exact: {
+                    exact($0, in: lexicon, cache: &chineseMatches)
+                }), path.words.count > 1,
                    path.cost <= Cost.slipSentenceLetter * v.key.count {
                     offer(slip(path.words.joined(), .chinese, path.cost, v.cost))
                 }
             }
             if let japanese, let kana = Romaji.toHiragana(v.key) {
-                for e in japanese.lexicon.exact(kana).prefix(3) { offer(slip(e.word, JapaneseConverter.kind(of: e.word), e.cost, v.cost)) }
-                if sentences, v.sentences, let path = segment(Array(kana), lexicon: japanese.lexicon), path.words.count > 1,
+                let lexicon = japanese.lexicon
+                for e in exact(kana, in: lexicon, cache: &japaneseMatches) {
+                    offer(slip(e.word, JapaneseConverter.kind(of: e.word), e.cost, v.cost))
+                }
+                if sentences, v.sentences, let path = segment(Array(kana), lexicon: lexicon, exact: {
+                    exact($0, in: lexicon, cache: &japaneseMatches)
+                }), path.words.count > 1,
                    path.cost <= Cost.slipSentenceLetter * kana.count * 2 {
                     let text = path.words.joined()
                     offer(slip(text, JapaneseConverter.kind(of: text), path.cost, v.cost))

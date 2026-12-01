@@ -76,3 +76,4 @@ placeholder such as `<ACCOUNT_EMAIL>` and how to look it up.
 
 AI agents whose rule files follow AGENTS.md (`alm guide agent-files`): agent, its file, date.
 - Claude Code: CLAUDE.md (imports AGENTS.md), 2026-10-20
+- Codex: reads AGENTS.md directly. Allomos rules v1 are in ~/.codex/rules/allomos.rules (verified 2026-12-01).

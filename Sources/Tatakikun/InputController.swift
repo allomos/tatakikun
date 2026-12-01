@@ -31,6 +31,7 @@ final class InputController: IMKInputController {
     private lazy var composer: Composer = {
         let composer = Composer(engine: TatakikunApp.engine)
         composer.offersMarks = true
+        composer.scheduleEnglishCorrections = EnglishCorrections.shared.schedule
         return composer
     }()
 
@@ -48,6 +49,9 @@ final class InputController: IMKInputController {
             return false
         }
         composer.textBeforeCursor = { [weak client] in client.flatMap(Self.textBeforeCursor) }
+        composer.onCandidatesChanged = { [weak self, weak client] in
+            if let self, let client { self.refreshPanel(client) }
+        }
         let update = composer.handle(key)
         if let text = update.commit { client.insertText(text, replacementRange: Self.replacing(update.deleteBefore, in: client)) }
         refresh(client)
@@ -128,6 +132,10 @@ final class InputController: IMKInputController {
         ])
         client.setMarkedText(marked, selectionRange: NSRange(location: composer.markedText.utf16.count, length: 0),
                              replacementRange: Self.noRange)
+        refreshPanel(client)
+    }
+
+    private func refreshPanel(_ client: IMKTextInput & NSObjectProtocol) {
         var cursor = NSRect.zero
         client.attributes(forCharacterIndex: 0, lineHeightRectangle: &cursor)
         TatakikunApp.panel.show(composer, below: cursor) { [weak self, weak client] row, column in

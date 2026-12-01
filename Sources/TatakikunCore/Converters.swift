@@ -127,34 +127,41 @@ enum Cost {
 /// With `unknownCost`, a unit no word covers may stand for itself at that cost; `more` gives words
 /// the dictionary does not list as such (conjugated Japanese verbs).
 func segment(_ units: [Character], lexicon: Lexicon, unknownCost: Int? = nil,
-             more: ((String) -> [LexiconEntry])? = nil) -> (words: [String], cost: Int)? {
-    segmentations(units, lexicon: lexicon, unknownCost: unknownCost, count: 1, more: more).first
+             more: ((String) -> [LexiconEntry])? = nil,
+             exact: ((String) -> [LexiconEntry])? = nil) -> (words: [String], cost: Int)? {
+    segmentations(units, lexicon: lexicon, unknownCost: unknownCost, count: 1, more: more, exact: exact).first
 }
 
 /// The `count` lowest-cost ways to cover `units` with dictionary words, cheapest first, each a
 /// different text (chongqizhiqian → 充气之前, 重启之前…): Viterbi keeping the best `count` paths
 /// to every position, trying each span's `count` cheapest words.
 func segmentations(_ units: [Character], lexicon: Lexicon, unknownCost: Int? = nil, count: Int,
-                   more: ((String) -> [LexiconEntry])? = nil) -> [(words: [String], cost: Int)] {
+                   more: ((String) -> [LexiconEntry])? = nil,
+                   exact: ((String) -> [LexiconEntry])? = nil) -> [(words: [String], cost: Int)] {
     let n = units.count
     guard n > 0, count > 0 else { return [] }
-    // Twice as many paths as asked for: different splits of the same text (之前, 之+前) take a place each.
-    let k = 2 * count
+    let wordLimit = 2 * count
+    // Different splits of the same text (之前, 之+前) take a place each. A single cheapest
+    // result only needs the best path to each position, even when extra words are tried.
+    let pathLimit = count == 1 ? 1 : wordLimit
     // paths[j]: the cheapest ways found to cover units[0..<j]: cost, where the last word starts,
     // which path there it continues, and the word.
     typealias Step = (cost: Int, from: Int, path: Int, word: String)
     var paths = [[Step]](repeating: [], count: n + 1)
     paths[0] = [(0, 0, 0, "")]
     func offer(_ step: Step, at j: Int) {
-        guard paths[j].count < k || step.cost < paths[j][k - 1].cost else { return }
+        guard paths[j].count < pathLimit || step.cost < paths[j][pathLimit - 1].cost else { return }
         let at = paths[j].firstIndex { $0.cost > step.cost } ?? paths[j].count
         paths[j].insert(step, at: at)
-        if paths[j].count > k { paths[j].removeLast() }
+        if paths[j].count > pathLimit { paths[j].removeLast() }
     }
     for i in 0..<n where !paths[i].isEmpty {
-        for j in (i + 1)...min(n, i + lexicon.maxKeyLength) {
+        for j in (i + 1)..<min(n + 1, i + lexicon.maxKeyLength + 1) {
             let span = String(units[i..<j])
-            let words = (lexicon.exact(span).prefix(k) + (more?(span).prefix(k) ?? [])).sorted { $0.cost < $1.cost }.prefix(k)
+            let matches = exact?(span).prefix(wordLimit) ?? lexicon.exact(span, limit: wordLimit)[...]
+            let words = more.map {
+                (matches + $0(span).prefix(wordLimit)).sorted { $0.cost < $1.cost }.prefix(wordLimit)
+            } ?? matches
             guard !words.isEmpty else { continue }
             for (p, before) in paths[i].enumerated() {
                 for e in words { offer((before.cost + e.cost + (i == 0 ? 0 : Cost.perWord(e.word)), i, p, e.word), at: j) }
@@ -181,7 +188,7 @@ func segmentations(_ units: [Character], lexicon: Lexicon, unknownCost: Int? = n
 /// The most common words with any of these abbreviations.
 func abbreviated(_ keys: [String], in lexicon: Lexicon, limit: Int, extraCost: Int = 0,
                  kind: (String) -> CandidateKind) -> [Candidate] {
-    keys.flatMap { lexicon.abbreviated($0).prefix(limit) }
+    keys.flatMap { lexicon.abbreviated($0, limit: limit) }
         .sorted { $0.cost < $1.cost }
         .prefix(limit)
         .map { Candidate(text: $0.word, kind: kind($0.word), cost: $0.cost + Cost.abbreviation + extraCost) }
@@ -315,9 +322,9 @@ public struct JapaneseConverter {
         guard chars.count >= 2 else { return [] }
         var out: [Candidate] = []
         for i in 1..<chars.count {
-            let family = lexicon.exact(Self.familyNameMark + String(chars[..<i])).prefix(3)
+            let family = lexicon.exact(Self.familyNameMark + String(chars[..<i]), limit: 3)
             guard !family.isEmpty else { continue }
-            let given = lexicon.exact(Self.givenNameMark + String(chars[i...])).prefix(6)
+            let given = lexicon.exact(Self.givenNameMark + String(chars[i...]), limit: 6)
             for f in family {
                 for g in given { out.append(Candidate(text: f.word + g.word, kind: .kanji, cost: Cost.fullName + (f.cost + g.cost) / 2)) }
             }

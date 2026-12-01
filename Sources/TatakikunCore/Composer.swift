@@ -60,6 +60,11 @@ public final class Composer {
     public var columns = 9
     /// The text before the cursor in the document, when the application tells it.
     public var textBeforeCursor: (() -> String?)?
+    /// Optional scheduler for the English pack's blocking spell-checker lookup. Deliver its
+    /// completion on the same thread as handle(_:). Other candidates are ready synchronously.
+    public var scheduleEnglishCorrections: ((@escaping () -> [String], @escaping ([String]) -> Void) -> Void)?
+    /// Called when deferred corrections change the candidates for the current input.
+    public var onCandidatesChanged: (() -> Void)?
     /// The script of what was inserted last.
     public private(set) var lastScript = TextScript.latin
     /// When on (the Mac), a punctuation key with other forms opens them as candidates (「 【 [ 『
@@ -77,6 +82,7 @@ public final class Composer {
     private var built: (input: String, text: String, picks: Int, byHand: Bool)?
     /// Whether the last key inserted an English word followed by a space of its own.
     private var spaceAdded = false
+    private var inputRevision: UInt64 = 0
     static let closingPunctuation: Set<Character> = [",", ".", "!", "?", ";", ":", ")", "]", "}"]
 
     public init(engine: Engine) { self.engine = engine }
@@ -221,18 +227,52 @@ public final class Composer {
     }
 
     private func setInput(_ s: String) {
+        inputRevision &+= 1
         isMark = false
         input = s
-        list = engine.candidates(for: s)
-        rows = list.firstRow.isEmpty ? [] : [list.firstRow]
-        var rest = list.more[...]
-        while !rest.isEmpty {
-            rows.append(Array(rest.prefix(columns)))
-            rest = rest.dropFirst(columns)
-        }
+        let scheduler = scheduleEnglishCorrections
+        let deferCorrections = scheduler != nil && engine.english?.lexicon is PackEnglish
+        let date = Date()
+        list = engine.candidates(for: s, at: date, englishCorrections: deferCorrections ? [] : nil)
+        rows = candidateRows(for: list)
         isExpanded = false
         selectedRow = 0
         selectedColumn = 0
+        if let scheduler, let lookup = engine.englishCorrectionLookup(for: s) {
+            let revision = inputRevision
+            scheduler(lookup) { [weak self] corrections in
+                guard let self, self.inputRevision == revision, !self.isMark, !corrections.isEmpty,
+                      !self.engine.turnedOff.contains(.en) else { return }
+                self.applyEnglishCorrections(corrections, at: date)
+            }
+        }
+    }
+
+    private func candidateRows(for candidates: CandidateList) -> [[Candidate]] {
+        var result = candidates.firstRow.isEmpty ? [] : [candidates.firstRow]
+        var rest = candidates.more[...]
+        while !rest.isEmpty {
+            result.append(Array(rest.prefix(columns)))
+            rest = rest.dropFirst(columns)
+        }
+        return result
+    }
+
+    private func applyEnglishCorrections(_ corrections: [String], at date: Date) {
+        let updated = engine.candidates(for: input, at: date, englishCorrections: corrections)
+        guard updated.firstRow != list.firstRow || updated.more != list.more else { return }
+        let newRows = candidateRows(for: updated)
+        // An explicit selection stays on the same word, even when the new entries change its position.
+        if isExpanded || selectedColumn != 0, let text = selected?.text {
+            let visible = isExpanded ? newRows[...] : newRows.prefix(1)
+            guard let row = visible.firstIndex(where: { $0.contains { $0.text == text } }),
+                  let column = visible[row].firstIndex(where: { $0.text == text }) else { return }
+            selectedRow = row
+            selectedColumn = column
+        }
+        list = updated
+        rows = newRows
+        onCandidatesChanged?()
     }
 
     /// With `spaceAfter` (chosen with Space), an English candidate or the letters as typed is

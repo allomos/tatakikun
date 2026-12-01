@@ -26,6 +26,19 @@ final class LexiconTests: XCTestCase {
         check(Lexicon(entries: entries, abbreviated: abbr))
     }
 
+    func testPrefixLimitPreservesTiesByKeyLengthAndWord() {
+        let lex = Lexicon(entries: [
+            .init(key: "a", word: "exact", cost: 1),
+            .init(key: "aa", word: "z", cost: 3),
+            .init(key: "aa", word: "cheapest", cost: 2),
+            .init(key: "aaa", word: "a", cost: 3),
+            .init(key: "aé", word: "b", cost: 3),
+            .init(key: "ab", word: "a", cost: 5),
+        ])
+        XCTAssertEqual(lex.prefixed("a", limit: 2).map(\.word), ["cheapest", "b"])
+        XCTAssertEqual(lex.exact("aa", limit: 1), Array(lex.exact("aa").prefix(1)))
+    }
+
     func testFileRoundTrip() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tatakikun-test-\(UUID()).ttkd")
         defer { try? FileManager.default.removeItem(at: url) }

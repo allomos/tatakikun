@@ -1,0 +1,107 @@
+# Candidate latency on macOS
+
+Run the benchmark in release mode using the same language packs for both revisions.
+It types every prefix in a corpus of 23 words and phrases, for 196 keystrokes per
+pass. The corpus includes one-letter completions, typo variants, Chinese and
+Japanese sentences, and Arabizi digits. Pack languages are all enabled so the
+results also cover combinations beyond the default language settings.
+
+The benchmark measures from `Composer.handle` through `PanelContentView.update`.
+The optimized panel mode uses the same background spell-check scheduler as the
+input controller. Deferred replies are measured separately from the first
+candidate list. InputMethodKit IPC and the WindowServer are outside these timings.
+
+## Reproduce the comparison
+
+Build the release products in both checkouts. Use absolute paths for
+`benchmark_source` (the script in the fixed checkout) and `packs` (the shared
+`build/packs`), and choose a distinct absolute `binary` path for each revision.
+Run the following from the checkout being measured.
+
+```sh
+swift build -c release --product TatakikunEngine
+swiftc -O -I .build/release -L .build/release -lTatakikunEngine \
+  -Xlinker -rpath -Xlinker "$PWD/.build/release" \
+  Sources/Tatakikun/CandidatePanel.swift "$benchmark_source" -o "$binary"
+"$binary" "$packs" 2 panel --app-qos
+```
+
+In the fixed checkout, add `-D DEFER_CORRECTIONS` and
+`Sources/Tatakikun/EnglishCorrections.swift` to the `swiftc` command. The first
+corpus pass warms the caches. Each printed line contains the typed prefix,
+composition nanoseconds, and panel-layout nanoseconds. Calculate total latency
+by adding the composition and panel-layout columns for each keystroke. Run the
+binaries in the order baseline, fixed, fixed, baseline to limit drift.
+`--app-qos` uses the user-interactive scheduling class of an app's main thread.
+In panel mode, `--thread-cpu` appends a fourth column with the CPU time consumed
+by that thread. [Apple's Quality of Service guide](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/PrioritizeWorkAtTheTaskLevel.html)
+
+Repeat the sequence with twice as many busy workers as logical CPUs. This shell
+block exits the workers when the comparison finishes:
+
+```sh
+(
+  pids=()
+  trap 'kill "${pids[@]}" 2>/dev/null; wait' EXIT
+  for ((i = 0; i < 2 * $(sysctl -n hw.logicalcpu); i++)); do
+    yes >/dev/null &
+    pids+=("$!")
+  done
+  sleep 1
+  for binary in "$baseline" "$fixed" "$fixed" "$baseline"; do
+    "$binary" "$packs" 2 panel --app-qos
+  done
+)
+```
+
+For candidate parity, run both binaries as `"$binary" "$packs" 1 parity` and
+diff their output. This includes the entire first row and expanded list with
+costs, order and flags, using synchronous spell-check results for both revisions.
+
+## Results for A02-acre960
+
+Apple silicon Mac with eight logical CPUs, macOS 27.2.1. Baseline source at
+`7cc6b53`. Each version produced 784 measured keystrokes in each condition.
+Times are for composition plus panel layout.
+
+| Condition | Version | P50 | P95 | P99 | Maximum |
+| --- | --- | ---: | ---: | ---: | ---: |
+| No added load | Baseline | 9.30 ms | 19.48 ms | 25.55 ms | 47.62 ms |
+| No added load | Fixed | 1.02 ms | 2.91 ms | 5.19 ms | 7.06 ms |
+| 16 busy workers | Baseline | 14.99 ms | 34.66 ms | 97.62 ms | 196.43 ms |
+| 16 busy workers | Fixed | 1.18 ms | 20.33 ms | 49.72 ms | 468.42 ms |
+
+The 468 ms maximum was an outlier. In a separate 980-key run under the same
+pressure, the slowest key took 134 ms of elapsed time and 4.6 ms of main-thread
+CPU time. The second slowest took 105 ms elapsed and 7.8 ms of CPU time. Elapsed
+time under contention includes waiting or time when the thread is off CPU.
+The measurements show a faster typical key, with visible pauses still possible
+at saturation.
+
+A sample of the original CLI under background load found at least 956 of 1,731
+main-thread samples inside the synchronous system spelling-suggestion call.
+Tatakikun now defers that call on macOS when the English pack is active. Local
+completions, other languages and candidate selection can proceed immediately.
+In the stressed live-speller check, the English-only composition displayed its
+initial candidates and added and selected `receive` about 33 ms after typing
+`recieve`. The test ran the production scheduler and real macOS spelling service.
+
+The other hot paths were repeated dictionary searches while segmenting typo
+variants, decoding matches beyond what the callers use, and repeated text
+measurement in the panel. The full ordered candidate lists, including costs
+and flags, were identical for all 196 input prefixes with synchronous spelling.
+`swift test` passed all 130 tests with the packs installed for the test checkout.
+
+## Manual check (about 3 minutes)
+
+1. Build and start the demo with
+   `TATAKIKUN_PACKS=build/packs .build/release/Tatakikun --demo`.
+2. **Check rapid typing under CPU load.** Type `chongqizhiqian` and
+   `arigatougozaimasu`. Confirm the candidate bar follows the current input,
+   then use Down and the number keys to expand and choose a result.
+3. With the English pack enabled, type `recieve`, pause for the system spell
+   checker, and look for `receive` in the expanded list. Repeat and immediately
+   backspace or start another word. The old suggestions should stay out of the
+   new list.
+4. Quit the demo and stop the load workers. To check InputMethodKit integration,
+   repeat the same steps in TextEdit with this build installed as the input method.

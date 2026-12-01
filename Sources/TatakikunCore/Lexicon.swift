@@ -68,37 +68,52 @@ public final class Lexicon {
     public var count: Int { keys.count }
 
     /// Words typed exactly as `key`, most common first.
-    public func exact(_ key: String) -> [LexiconEntry] { equal(Array(key.utf8), in: keys) }
+    public func exact(_ key: String) -> [LexiconEntry] { exact(key, limit: .max) }
+
+    func exact(_ key: String, limit: Int) -> [LexiconEntry] { equal(Array(key.utf8), in: keys, limit: limit) }
 
     /// Words whose abbreviation is `abbreviation`, most common first.
-    public func abbreviated(_ abbreviation: String) -> [LexiconEntry] { equal(Array(abbreviation.utf8), in: abbreviations) }
+    public func abbreviated(_ abbreviation: String) -> [LexiconEntry] { abbreviated(abbreviation, limit: .max) }
+
+    func abbreviated(_ abbreviation: String, limit: Int) -> [LexiconEntry] {
+        equal(Array(abbreviation.utf8), in: abbreviations, limit: limit)
+    }
 
     /// Words whose key starts with `prefix` (excluding exact matches), most common first.
     public func prefixed(_ prefix: String, limit: Int) -> [LexiconEntry] {
-        guard !prefix.isEmpty else { return [] }
+        guard !prefix.isEmpty, limit > 0 else { return [] }
         let p = Array(prefix.utf8)
-        var found: [LexiconEntry] = []
         let start = lowerBound(p, in: keys)
-        var i = start
+        var matches: [(record: UnsafePointer<UInt8>, cost: Int)] = []
         // Look at a bounded number of records so very short prefixes stay fast.
-        while i < keys.count, i - start < 8000 {
+        for i in start..<min(keys.count, start + 8000) {
             let r = record(i, in: keys)
             guard hasPrefix(r, p) else { break }
-            if compareKey(r, p) != 0 { found.append(entry(r)) }
-            i += 1
+            if r[p.count] != 9 { matches.append((r, recordCost(r, after: wordEnd(r, keyLength: keyLength(r))))) }
         }
-        // Most common first; of equally common words, the shorter (closer to what was typed).
+        // Reject expensive matches before decoding their strings. Keep all ties at the cutoff so
+        // the existing tie-breaks by character count and word still see every eligible record.
+        if matches.count > limit {
+            matches.sort { $0.cost < $1.cost }
+            let cutoff = matches[limit - 1].cost
+            if let end = matches[limit...].firstIndex(where: { $0.cost > cutoff }) {
+                matches.removeSubrange(end...)
+            }
+        }
+        var found = matches.map { entry($0.record) }
         found.sort { $0.cost != $1.cost ? $0.cost < $1.cost : ($0.key.count, $0.word) < ($1.key.count, $1.word) }
         return Array(found.prefix(limit))
     }
 
     // MARK: Reading records
 
-    private func equal(_ k: [UInt8], in s: Section) -> [LexiconEntry] {
+    private func equal(_ k: [UInt8], in s: Section, limit: Int) -> [LexiconEntry] {
         var out: [LexiconEntry] = []
         var i = lowerBound(k, in: s)
-        while i < s.count, compareKey(record(i, in: s), k) == 0 {
-            out.append(entry(record(i, in: s)))
+        while i < s.count, out.count < limit {
+            let r = record(i, in: s)
+            guard compareKey(r, k) == 0 else { break }
+            out.append(entry(r))
             i += 1
         }
         return out
@@ -117,13 +132,20 @@ public final class Lexicon {
 
     /// The record's key against `k`, byte by byte (no memcmp: the C library is not imported everywhere).
     private func compareKey(_ r: UnsafePointer<UInt8>, _ k: [UInt8]) -> Int {
-        let n = keyLength(r)
-        for i in 0..<min(n, k.count) where r[i] != k[i] { return Int(r[i]) - Int(k[i]) }
-        return n - k.count
+        for i in k.indices {
+            let byte = r[i]
+            if byte == 9 { return -1 }
+            if byte != k[i] { return Int(byte) - Int(k[i]) }
+        }
+        return r[k.count] == 9 ? 0 : 1
     }
 
     private func hasPrefix(_ r: UnsafePointer<UInt8>, _ p: [UInt8]) -> Bool {
-        keyLength(r) >= p.count && p.indices.allSatisfy { r[$0] == p[$0] }
+        for i in p.indices {
+            let byte = r[i]
+            if byte == 9 || byte != p[i] { return false }
+        }
+        return true
     }
 
     private func lowerBound(_ k: [UInt8], in s: Section) -> Int {
@@ -135,16 +157,25 @@ public final class Lexicon {
         return lo
     }
 
+    private func wordEnd(_ r: UnsafePointer<UInt8>, keyLength: Int) -> Int {
+        var end = keyLength + 1
+        while r[end] != 9 { end += 1 }
+        return end
+    }
+
+    private func recordCost(_ r: UnsafePointer<UInt8>, after wordEnd: Int) -> Int {
+        var cost = 0
+        var i = wordEnd + 1
+        while r[i] != 10 { cost = cost * 10 + Int(r[i] - 48); i += 1 }
+        return cost
+    }
+
     private func entry(_ r: UnsafePointer<UInt8>) -> LexiconEntry {
         let k = keyLength(r)
-        var w = k + 1
-        while r[w] != 9 { w += 1 }
-        var cost = 0
-        var c = w + 1
-        while r[c] != 10 { cost = cost * 10 + Int(r[c] - 48); c += 1 }
+        let w = wordEnd(r, keyLength: k)
         return LexiconEntry(key: String(decoding: UnsafeBufferPointer(start: r, count: k), as: UTF8.self),
                             word: String(decoding: UnsafeBufferPointer(start: r + k + 1, count: w - k - 1), as: UTF8.self),
-                            cost: cost)
+                            cost: recordCost(r, after: w))
     }
 
     // MARK: Writing
