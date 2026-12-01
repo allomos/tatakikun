@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-01T11:12:00Z",
+  "by": "codex/latency-diagnostics",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A02-ray988",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "ready",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "codex/latency-diagnostics"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "codex",
+        "app_session_id": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+        "by": "codex/latency-diagnostics",
+        "folder": ".",
+        "id": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+        "kind": "desktop"
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "codex/a02-ray988"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "62685a90de05ec6cd75a140ed9d15a8e6a0e0d413270e43d5e4c51f76353f8b6",
+    "value": "14f32e8789b15b360edb0420ebdb16f4e5a685f10b3d2c49791859687310d9af4cf65892838f41dad8b68e0d1f92c7a412df0a987e70a03b83f547c84a92fc05"
+  }
+}
