@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-01T11:16:54Z",
+  "by": "codex/latency-diagnostics",
+  "via": "alm",
+  "command": "classify",
+  "kind": "task",
+  "id": "A02-ray988",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "change_type",
+      "to": "normal"
+    },
+    {
+      "field": "risk",
+      "to": "high"
+    },
+    {
+      "field": "touches",
+      "to": [
+        "production"
+      ]
+    },
+    {
+      "field": "reason",
+      "to": "H1、H2：依用户授权在 GitHub 发布签名和校验后的正式资产，并替换本机现有 macOS 输入法。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "a5fefac4726eb7ce13c47381cb795f0d3a7391cb389183ad138a1b122181e53c",
+    "value": "83a60cebf723d81e92ca51da62615628aa93fc5af84e1f013d9ca7595df79694e2284ad42be4d89bcf4c6cc40d2b99ce83bc1ff8418522d672cfdafae255cc06"
+  }
+}
