@@ -27,7 +27,12 @@ fi
 mkdir -p "$OUT/root-app"
 cp -R build/Tatakikun.app "$OUT/root-app/"
 pkgbuild --analyze --root "$OUT/root-app" "$OUT/app.plist" >/dev/null
-/usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$OUT/app.plist"
+# Some versions of pkgbuild omit the default relocation key from the analysis.
+if /usr/libexec/PlistBuddy -c "Print :0:BundleIsRelocatable" "$OUT/app.plist" >/dev/null 2>&1; then
+    /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$OUT/app.plist"
+else
+    /usr/libexec/PlistBuddy -c "Add :0:BundleIsRelocatable bool false" "$OUT/app.plist"
+fi
 pkgbuild --root "$OUT/root-app" --component-plist "$OUT/app.plist" --install-location "/Library/Input Methods" \
     --identifier com.tatakikun.inputmethod.Tatakikun --version "$VERSION" \
     --scripts App/Installer/scripts "$OUT/packages/app.pkg"
