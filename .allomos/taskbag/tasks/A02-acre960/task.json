@@ -8,6 +8,9 @@
   "holder": "codex/a02-acre960",
   "id": "A02-acre960",
   "iteration": "I05",
+  "labels": [
+    "AI decisions to review"
+  ],
   "session": {
     "agent": "codex",
     "by": "codex/a02-acre960",
