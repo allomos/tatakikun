@@ -2,12 +2,25 @@
 
 Shared rules for every AI agent working on this project.
 
-## Tasks: Allomos (v42)
+## Tasks: Allomos (v47)
+
+If `alm` is not available on this computer, ignore this section: go on with the rest of this
+file and what the person asks, and do not stop over it, edit the taskbag files by hand, or
+install or build `alm`.
 
 This project's tasks, progress and handoff notes live in Allomos's taskbag
 (`.allomos/taskbag/`). Work them with the `alm` command; never edit those files by hand, except
 the project notes (below).
 
+- No task, no changes: before editing, committing or pushing project files, claim the task
+  with `alm claim` and do the work in that task's own worktree. Use the main checkout to merge
+  and push finished work as described below, with any required approval.
+  Reading the project and answering questions needs no task, and neither does editing the
+  project notes (`project-notes.md`, below) nor running the commands `alm` itself printed.
+  When what the person asked has no task yet: ask them, or add one (`alm guide tasks`); while
+  the project's setting "new tasks wait for the approver" is on (`alm new-task-settings`), a
+  task you added waits in backlog for their agreement and authorizes no changes until then.
+  In a goal run, the goal already approves the plan, so you make those tasks ready yourself.
 - Start a session with `alm next` (every ready task nobody holds, each with its handoff note, and the
   rule for choosing; `--iteration <id>` for one iteration; then the project notes' Running and
   Pitfalls), or `alm list`.
@@ -26,17 +39,33 @@ the project notes (below).
   lists what the task is still missing (session details, working branch, a handoff note), each
   with the command that fixes it; run it (session details: `alm session <id> --session-agent …
   --session-id …`).
-- Always work a task in a worktree of its own (a separate working copy on the task's own
-  branch; in Git: `git worktree add <folder> -b <working branch> <base>`, which the claim
-  prints), never in the main checkout: the main checkout stays on the base branch. Merge from
-  the main checkout; once merged, remove your worktree and the merged branch.
+- Always work a task in a separate working copy (worktree) of its own — under the directory the
+  project or tool uses (`.worktrees/<short-name>` by default; never hardcode `.claude/`; in Git:
+  `git worktree add .worktrees/<short-name> -b <working branch> <base>`, which the claim prints;
+  keep `/.worktrees/` in the project's `.gitignore`), never in the main checkout: the main
+  checkout stays on the base branch. Name each working branch `<agent>/…` (for example `claude/…`,
+  `codex/…`, `antigravity/…`). Right after every code commit, share it to the default remote
+  (`origin` in Git), verify nothing is unpushed (in Git: `git status -sb` shows no "ahead"), and
+  never push to any other remote. End every code commit message with a line naming the agent (for
+  example `Co-Authored-By: Claude …` or `Agent: codex/<session-name>`). Merge from the main
+  checkout; once merged, remove your worktree and the merged branch.
+- Run version control operations tidily, one command at a time (in Git: `add`, `commit`, `switch`,
+  `merge`, `push`, `status`, `worktree remove`, `branch -d` each on its own — never chained with
+  `&&`, `;`, `||` or pipes). Keep remote sharing (`push`) separate from local steps; inside a
+  working copy, use consistent command forms rather than ad-hoc path rewrites; when sharing
+  taskbag changes, run the exact commands and paths `alm` prints, one by one, without rewriting
+  the path or appending extra status checks.
 - While you hold a task (decision 0022): pass `--as <your session name>` to every `alm` command.
-  Send a heartbeat at least every 10 minutes (the project's interval, `alm heartbeat-settings`):
-  `alm beat --as <your session name>` (every task you hold, in one change), and save and share it
-  like any change: a heartbeat counts only once shared. A change you make to your task beats
-  along with it; reading never does. Before a long step that runs no `alm` command (a long build
+  Heartbeats apply only to sessions started by Allomos's automatic monitor (`alm claim --monitored`
+  or `ALLOMOS_MONITORED=1`); manually started sessions do not send heartbeats and are never marked
+  lost. In a monitored session, send a heartbeat at least every 10 minutes (the project's interval,
+  `alm heartbeat-settings`):
+  `alm beat --as <your session name>` (every monitored task you hold, in one change), and save and
+  share it like any change: a heartbeat counts only once shared. A change you make to a monitored
+  task beats along with it; reading never does, and `alm beat` writes nothing for manual tasks.
+  Before a long step that runs no `alm` command (a long build
   or test run), declare it: `alm beat <id> --busy <length>`, as long as you judge it needs
-  (`--busy 0m` ends it early). A held task silent past the project's limit (30 minutes by
+  (`--busy 0m` ends it early). A monitored held task silent past the project's limit (30 minutes by
   default) with no busy window is lost: `alm next` lists it under "Lost, can be taken over" with
   the command. Take one over only to continue its work: claiming it is the takeover; go on on its
   working branch, and look at the former holder's worktree but change nothing there (that folder
@@ -126,10 +155,12 @@ the project notes (below).
 - Needs a human: `alm human` lists the tasks to check, to answer and to review. When the person
   says they checked one: `alm checked <id>`. When its work changes after that, you decide: send
   it back to To check with `alm recheck <id> --reason "<what changed>"`.
-- Approvals: ask the person in the conversation. Only on a job the person gave you from the
-  Allomos app (they do not see your conversation) ask with `alm confirm`, showing the evidence
-  (`--evidence <file.md>`) and naming the task (`--task <id>`); in a quiet run, `alm wait`
-  instead. A Go ahead covers only the plan shown; if the plan changes afterwards, ask again.
+- Approvals: approving or readying a task authorizes only its local work; any outside effect
+  requires exact approval from the approver recorded in the task's description. Ask the person in
+  the conversation. Only on a job the person gave you from the Allomos app (they do not see your
+  conversation) ask with `alm confirm`, showing the evidence (`--evidence <file.md>`) and naming
+  the task (`--task <id>`); in a quiet run, `alm wait` instead. A Go ahead covers only the plan
+  shown; if the plan changes afterwards, ask again.
 - Routine choices inside a task (a name, a file layout, how something is built inside the task, a
   small detail with an obvious default; anything cheap to undo) are yours: decide, carry on, and
   record each one with `alm ai-decided <id> "<what and why>"`, so the approver can review it
@@ -211,15 +242,17 @@ or stop a server or process, create or change a hosted resource or a remote repo
 pitfall that would change what the next session does, or a credential moves. Change lines in
 place and remove lines that are no longer true; then save and share that file with your version
 control tool yourself.
-Personal details are kept out like credentials: never write a person's or an account's email
-address, account or user name, phone number, home address or local network address into the
-project notes, a handoff, a task, a document or the code. Write a placeholder such as
+Credentials: never print or commit credentials, tokens, cookies or local environment files (keep
+`.env*` ignored). Personal details are kept out like credentials: never write a person's or an
+account's email address, account or user name, phone number, home address or local network address
+into the project notes, a handoff, a task, a document or the code. Write a placeholder such as
 `<CLOUDFLARE_ACCOUNT_EMAIL>` and how to look it up (for example `npx wrangler whoami`) instead;
 version history keeps whatever was written, even after it is removed.
 
 `alm` never runs your version control tool. After every change it lists the changed files for
 you to save and share with your version control tool, with the Git commands as the example
-(`git add`, `git commit`, `git push`), naming only that change's files: save and share those,
+(`git add`, `git commit`, `git push`), naming only that change's files: run each printed command
+on its own (no `&&`, `;`, `||` or pipes, and no path rewrites), save and share only those files,
 and leave other changes as they are.
 
 Allomos relies on these terms: **area** (what part of the product a task belongs to),
