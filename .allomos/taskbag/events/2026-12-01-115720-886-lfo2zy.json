@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-01T11:57:20Z",
+  "by": "codex/latency-diagnostics",
+  "via": "alm",
+  "command": "wait",
+  "kind": "task",
+  "id": "A02-ray988",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "waiting"
+    },
+    {
+      "field": "waiting_on",
+      "to": "人工复核：在 TextEdit 选本机 Tatakikun，输入几个测试键，再从输入法菜单点 Save Last 30 Seconds，确认本机诊断目录生成新 CSV。另在 arm64 Android 真机验证正式 APK 的升级和选词。正式发布和本机安装均已完成，资产和签名已自动校验。"
+    },
+    {
+      "field": "reason",
+      "to": "人工复核：在 TextEdit 选本机 Tatakikun，输入几个测试键，再从输入法菜单点 Save Last 30 Seconds，确认本机诊断目录生成新 CSV。另在 arm64 Android 真机验证正式 APK 的升级和选词。正式发布和本机安装均已完成，资产和签名已自动校验。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "cfaa3b04f99400af111dd071049cd1c339f1ac1bbe9bd663bb9938e4daac17e6",
+    "value": "f3af9fd5cef495efa7f019cd6f23eb24e08c1a8f795c897687c5c3745c9add770093a4b20d45c48c407c552271f2a7473c9bb66bce84df4a3e1b7957552dd70a"
+  }
+}
