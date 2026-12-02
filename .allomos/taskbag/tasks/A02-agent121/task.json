@@ -16,6 +16,7 @@
     "id": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
     "kind": "desktop"
   },
-  "state": "in_progress",
-  "title": "本机输入卡顿快照能定位面板慢在哪一步，并反馈保存结果"
+  "state": "waiting",
+  "title": "本机输入卡顿快照能定位面板慢在哪一步，并反馈保存结果",
+  "waiting_on": "人工复核：切换到 Tatakikun 后查看菜单显示 Diagnostics build 2，输入几键后点 Save Last 30 Seconds，确认出现保存提示。安装、自动测试和合并已完成。"
 }
