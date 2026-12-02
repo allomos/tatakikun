@@ -4,8 +4,17 @@
   "folders": [
     "tatakikun"
   ],
+  "holder": "codex/latency-snapshots",
   "id": "A02-agent121",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "codex",
+    "app_session_id": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "by": "codex/latency-snapshots",
+    "folder": ".",
+    "id": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "kind": "desktop"
+  },
+  "state": "in_progress",
   "title": "本机输入卡顿快照能定位面板慢在哪一步，并反馈保存结果"
 }
