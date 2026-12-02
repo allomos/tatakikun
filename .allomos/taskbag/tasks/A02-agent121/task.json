@@ -1,0 +1,11 @@
+{
+  "area": "A02",
+  "difficulty": 3,
+  "folders": [
+    "tatakikun"
+  ],
+  "id": "A02-agent121",
+  "iteration": "I05",
+  "state": "backlog",
+  "title": "本机输入卡顿快照能定位面板慢在哪一步，并反馈保存结果"
+}

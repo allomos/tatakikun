@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-02T02:09:35Z",
+  "by": "codex/latency-snapshots",
+  "via": "alm",
+  "command": "add task",
+  "kind": "task",
+  "id": "A02-agent121",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.87"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "title",
+      "to": "本机输入卡顿快照能定位面板慢在哪一步，并反馈保存结果"
+    },
+    {
+      "field": "area",
+      "to": "A02"
+    },
+    {
+      "field": "folders",
+      "to": [
+        "tatakikun"
+      ]
+    },
+    {
+      "field": "difficulty",
+      "to": 3
+    },
+    {
+      "field": "state",
+      "to": "backlog"
+    },
+    {
+      "field": "description",
+      "to": "**成果**：诊断版把候选面板布局、窗口位置、滚动和显示分开计时，记录经过时间和主线程 CPU 时间，以及面板是否首次显示、展开或移动。自动快照标记触发按键，保留前 30 秒并补记约 2 秒后续事件。手动保存反馈成功、无数据、写入中或失败。\n\n**完成条件**：快照记录触发类型、实际覆盖时间、行数、截断、按键总数、超过 50 ms 的次数和最慢按键。自动保存冷却期间也统计慢键，既有 CSV 继续可读。诊断仅保存在本机，不含输入、候选文字或剪贴板。保留最近 5 份，每份最多 256 KiB，正式发布构建排除诊断。验证后编译并替换本机诊断版，保留旧版以便回滚，本机构建可与当前 0.6.17 诊断版区分。\n\n**备注**：源自 A02-ray988 安装后采集的快照。本次用户请求本机安装。按项目流程，推送新任务的记录和分支需确认。\n"
+    },
+    {
+      "field": "base_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "ee20e95b1df8ed2384c0244891541df637d8bf3b071a78ce17bd2867d3563e00",
+    "value": "4ed7cfc2dee69c8b74b4f345e291485c09c81ba81450708c6e0baa26d9dbb013829cae1a4d5dce3688228bd45fdf68c30ef8e7e8a9460aa12e8d9a0e751f380b"
+  }
+}
