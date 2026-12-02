@@ -61,7 +61,7 @@ final class InputController: IMKInputController {
             keyTrace = previousTrace
             if let trace { recorder.record(trace.finish()) }
         }
-        let composeStart = DispatchTime.now().uptimeNanoseconds
+        let composeStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
         composer.textBeforeCursor = { [weak client] in client.flatMap(Self.textBeforeCursor) }
         composer.onCandidatesChanged = { [weak self, weak client] in
@@ -70,7 +70,7 @@ final class InputController: IMKInputController {
         let update = composer.handle(key)
 #if TATAKIKUN_DIAGNOSTICS
         trace?.measure(\.compose, since: composeStart)
-        let commitStart = DispatchTime.now().uptimeNanoseconds
+        let commitStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
         if let text = update.commit { client.insertText(text, replacementRange: Self.replacing(update.deleteBefore, in: client)) }
 #if TATAKIKUN_DIAGNOSTICS
@@ -122,6 +122,12 @@ final class InputController: IMKInputController {
         }
 #if TATAKIKUN_DIAGNOSTICS
         menu.addItem(.separator())
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
+        let buildLabel = NSMenuItem(title: "Tatakikun \(version) · Diagnostics build \(build)",
+                                   action: nil, keyEquivalent: "")
+        buildLabel.isEnabled = false
+        menu.addItem(buildLabel)
         let diagnostics = NSMenuItem(title: "Latency Diagnostics", action: #selector(toggleLatencyDiagnostics(_:)), keyEquivalent: "")
         diagnostics.target = self
         diagnostics.state = LatencyDiagnostics.shared.enabled ? .on : .off
@@ -139,7 +145,19 @@ final class InputController: IMKInputController {
     @objc func toggleLatencyDiagnostics(_ sender: Any?) { LatencyDiagnostics.shared.enabled.toggle() }
 
     @objc func saveLatencySnapshot(_ sender: Any?) {
-        if !LatencyDiagnostics.shared.save() { NSSound.beep() }
+        let status = LatencySnapshotStatus.shared
+        let request = LatencyDiagnostics.shared.save { result in
+            switch result {
+            case let .success(url): status.show("Snapshot saved", detail: url.path)
+            case .failure: status.show("Snapshot could not be saved", detail: "Check the Tatakikun diagnostics folder.")
+            }
+        }
+        switch request {
+        case .accepted: status.show("Saving latency snapshot…")
+        case .busy: status.show("A latency snapshot is already being collected or saved.")
+        case .noData: status.show("No recent keys to save", detail: "Type a few keys with Tatakikun and try again.")
+        case .disabled: status.show("Latency diagnostics are off.")
+        }
     }
 #endif
 
@@ -165,17 +183,18 @@ final class InputController: IMKInputController {
     /// Shows the typed letters underlined in the document and the candidates under them.
     private func refresh(_ client: IMKTextInput & NSObjectProtocol) {
 #if TATAKIKUN_DIAGNOSTICS
-        let markedStart = DispatchTime.now().uptimeNanoseconds
+        let markedStart = keyTrace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
         guard composer.isComposing else {
             client.setMarkedText("", selectionRange: NSRange(location: 0, length: 0), replacementRange: Self.noRange)
 #if TATAKIKUN_DIAGNOSTICS
             keyTrace?.measure(\.markedText, since: markedStart)
-            let panelStart = DispatchTime.now().uptimeNanoseconds
+            let panelStart = keyTrace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
             TatakikunApp.panel.hide()
 #if TATAKIKUN_DIAGNOSTICS
             keyTrace?.measure(\.panel, since: panelStart)
+            keyTrace?.measure(\.panelVisibility, since: panelStart)
 #endif
             return
         }
@@ -192,13 +211,16 @@ final class InputController: IMKInputController {
 
     private func refreshPanel(_ client: IMKTextInput & NSObjectProtocol) {
 #if TATAKIKUN_DIAGNOSTICS
-        let cursorStart = DispatchTime.now().uptimeNanoseconds
+        let cursorStart = keyTrace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
         var cursor = NSRect.zero
         client.attributes(forCharacterIndex: 0, lineHeightRectangle: &cursor)
 #if TATAKIKUN_DIAGNOSTICS
         keyTrace?.measure(\.cursor, since: cursorStart)
-        let panelStart = DispatchTime.now().uptimeNanoseconds
+        let panelStart = keyTrace.map { _ in LatencyDiagnostics.Timing.now() }
+        let previousTrace = TatakikunApp.panel.diagnosticsTrace
+        TatakikunApp.panel.diagnosticsTrace = keyTrace
+        defer { TatakikunApp.panel.diagnosticsTrace = previousTrace }
 #endif
         TatakikunApp.panel.show(composer, below: cursor) { [weak self, weak client] row, column in
             guard let self, let client else { return }

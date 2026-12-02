@@ -109,20 +109,26 @@ and flags, were identical for all 196 input prefixes with synchronous spelling.
 ## Capture an intermittent stall on this Mac
 
 The optional diagnostics build includes **Latency Diagnostics** in the input
-menu. Enable it before testing. A key callback over 50 ms saves a snapshot, at
-most once per 30 seconds automatically. **Save Last 30 Seconds** also saves the
-window on demand. The reports are CSV files under
+menu. The menu also shows the application version and diagnostics build number.
+Enable diagnostics before testing. A key callback over 50 ms saves a snapshot
+with the prior 30 seconds and the next two seconds, at most once per 30 seconds
+automatically. **Save Last 30 Seconds** saves the history on demand and reports
+the local file path, an empty history, an in-progress capture, or a write error. The reports are CSV files under
 `~/Library/Application Support/Tatakikun/Latency Diagnostics`. Once written,
 they stay there until replaced by newer snapshots. The five newest are kept,
 with at most 256 KiB in each. The in-memory history holds at most 4,096 events
 from the most recent 30 seconds.
 
-Reports contain numeric timing only. The header records the local capture
-timestamp as Unix milliseconds. Each row gives the key sequence number, age,
-wall time, thread CPU time, and the time spent in composition, insertion,
-marked text, cursor lookup and panel updates, all in nanoseconds. Timing ends
-at the end of the input method callback. Events delayed before the callback
-and final WindowServer rendering are outside this capture.
+Reports include numeric timings and flags for whether the panel opened, moved
+or was expanded. Format 2 retains the original CSV columns and adds wall and
+thread CPU times for layout, positioning, scrolling and visibility calls.
+The header records the trigger sequence number, time coverage, row count,
+ring and file truncation, and peak latency by stage. In format 2, subtract
+`age_ns` from `window_end_unix_ms`, after converting units, for approximate key
+start time. Use matching `session` IDs to compare cumulative key and slow-key
+counts between snapshots, including keys recorded during the automatic cooldown.
+Timing ends at the end of the input method callback. Events delayed before the
+callback and final WindowServer rendering are outside this capture.
 
 The official installer builds without the diagnostics compiler flag. For an
 optimized diagnostic executable on a development machine, use a separate

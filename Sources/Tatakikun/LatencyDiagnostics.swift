@@ -2,7 +2,7 @@
 import Foundation
 import os
 
-/// Used on the input method's main thread. The writer only receives immutable numeric samples.
+/// The input method records numeric timings on its main thread. The writer receives a frozen copy.
 final class LatencyDiagnostics {
     static let shared = LatencyDiagnostics(
         directory: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -15,40 +15,85 @@ final class LatencyDiagnostics {
     static let maximumBytes = 256 * 1024
     static let retained = 5
 
+    struct Timing {
+        var wall: UInt64 = 0
+        var cpu: UInt64 = 0
+
+        static func now() -> Timing {
+            Timing(wall: DispatchTime.now().uptimeNanoseconds,
+                   cpu: clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID))
+        }
+    }
+
     struct Sample {
         var sequence: UInt64 = 0
         var start: UInt64
+        var finished: UInt64 = 0
         var wall: UInt64
         var cpu: UInt64
-        var compose: UInt64 = 0
-        var commit: UInt64 = 0
-        var markedText: UInt64 = 0
-        var cursor: UInt64 = 0
-        var panel: UInt64 = 0
+        var compose = Timing()
+        var commit = Timing()
+        var markedText = Timing()
+        var cursor = Timing()
+        var panel = Timing()
+        var panelLayout = Timing()
+        var panelPosition = Timing()
+        var panelScroll = Timing()
+        var panelVisibility = Timing()
+        var panelOpened = false
+        var panelExpanded = false
+        var panelMoved = false
     }
 
     final class Trace {
-        var sample = Sample(start: DispatchTime.now().uptimeNanoseconds, wall: 0, cpu: 0)
-        private let cpuStart = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        private let start = Timing.now()
+        lazy var sample = Sample(start: start.wall, wall: 0, cpu: 0)
 
-        func measure(_ stage: WritableKeyPath<Sample, UInt64>, since start: UInt64) {
-            sample[keyPath: stage] += DispatchTime.now().uptimeNanoseconds - start
+        func measure(_ stage: WritableKeyPath<Sample, Timing>, since start: Timing?) {
+            guard let start else { return }
+            let end = Timing.now()
+            sample[keyPath: stage].wall += end.wall - start.wall
+            sample[keyPath: stage].cpu += end.cpu - start.cpu
         }
 
         func finish() -> Sample {
-            sample.wall = DispatchTime.now().uptimeNanoseconds - sample.start
-            sample.cpu = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - cpuStart
+            let end = Timing.now()
+            sample.wall = end.wall - start.wall
+            sample.cpu = end.cpu - start.cpu
             return sample
         }
     }
 
+    struct Totals {
+        var keys: UInt64 = 0
+        var slowKeys: UInt64 = 0
+        var peak: Sample?
+    }
+
+    struct Snapshot {
+        let samples: [Sample]
+        let end: UInt64
+        let anchor: UInt64
+        let captured: Date
+        let trigger: Sample?
+        let ringTruncated: Bool
+        let totals: Totals
+    }
+
+    enum SaveRequest: Equatable { case accepted, noData, busy, disabled }
+
     private let directory: URL
-    private let writer: DispatchQueue
+    private let writer = DispatchQueue(label: "com.tatakikun.latency-diagnostics", qos: .utility)
     private let defaults: UserDefaults
+    private let postWindow: UInt64
     private var ring = [Sample?](repeating: nil, count: slots)
     private var next = 0
     private var sequence: UInt64 = 0
+    private var totals = Totals()
+    private var session = UUID()
+    private var latestDropped: UInt64?
     private var lastAutomatic: UInt64?
+    private var pendingTrigger: Sample?
     private let logger = Logger(subsystem: "com.tatakikun.inputmethod.Tatakikun", category: "LatencyDiagnostics")
     private var writePending = false
 
@@ -58,15 +103,19 @@ final class LatencyDiagnostics {
             if !enabled {
                 ring = [Sample?](repeating: nil, count: Self.slots)
                 next = 0
+                totals = Totals()
+                session = UUID()
+                latestDropped = nil
                 lastAutomatic = nil
+                pendingTrigger = nil
             }
         }
     }
 
-    init(directory: URL, defaults: UserDefaults = .standard) {
+    init(directory: URL, defaults: UserDefaults = .standard, postWindow: UInt64 = 2_000_000_000) {
         self.directory = directory
         self.defaults = defaults
-        writer = DispatchQueue(label: "com.tatakikun.latency-diagnostics", qos: .utility)
+        self.postWindow = postWindow
         enabled = defaults.bool(forKey: Self.preference)
     }
 
@@ -77,55 +126,128 @@ final class LatencyDiagnostics {
         var sample = sample
         sequence += 1
         sample.sequence = sequence
+        sample.finished = now
+        totals.keys += 1
+        if sample.wall > Self.slowKey { totals.slowKeys += 1 }
+        if sample.wall > (totals.peak?.wall ?? 0) { totals.peak = sample }
+        if let evicted = ring[next] { latestDropped = evicted.finished }
         ring[next] = sample
         next = (next + 1) % Self.slots
-        if sample.wall > Self.slowKey, lastAutomatic.map({ now - $0 >= Self.window }) ?? true,
-           save(at: now, trigger: "slow_key") {
-            lastAutomatic = now
+        guard sample.wall > Self.slowKey, pendingTrigger == nil, !writePending,
+              lastAutomatic.map({ now >= $0 && now - $0 >= Self.window }) ?? true else { return }
+        let captured = Date()
+        lastAutomatic = now
+        pendingTrigger = sample
+        DispatchQueue.main.asyncAfter(deadline: .now() + .nanoseconds(Int(postWindow))) { [self] in
+            guard pendingTrigger?.sequence == sample.sequence else { return }
+            pendingTrigger = nil
+            let snapshot = capture(at: captured, anchor: now, end: now + postWindow, trigger: sample)
+            enqueue(snapshot, session: session)
         }
     }
 
     @discardableResult
-    func save(at now: UInt64 = DispatchTime.now().uptimeNanoseconds, trigger: String = "manual") -> Bool {
-        guard enabled, !writePending else { return false }
-        let samples = (ring[next...] + ring[..<next]).compactMap { $0 }.filter {
-            now >= $0.start && now - $0.start <= Self.window
-        }
-        guard !samples.isEmpty else { return false }
-        writePending = true
-        let captured = Date()
-        writer.async { [self] in
-            defer { DispatchQueue.main.async { self.writePending = false } }
-            do {
-                try Self.write(samples, at: now, captured: captured, trigger: trigger, to: directory)
-            } catch {
-                logger.error("Could not save latency snapshot (code \((error as NSError).code)).")
-            }
-        }
-        return true
+    func save(at now: UInt64 = DispatchTime.now().uptimeNanoseconds,
+              completion: ((Result<URL, Error>) -> Void)? = nil) -> SaveRequest {
+        guard enabled else { return .disabled }
+        guard !writePending, pendingTrigger == nil else { return .busy }
+        let snapshot = capture(at: Date(), anchor: now, end: now, trigger: nil)
+        guard !snapshot.samples.isEmpty else { return .noData }
+        enqueue(snapshot, session: session, completion: completion)
+        return .accepted
     }
 
-    static func write(_ samples: [Sample], at now: UInt64, captured: Date, trigger: String, to directory: URL) throws {
+    private func capture(at captured: Date, anchor: UInt64, end: UInt64, trigger: Sample?) -> Snapshot {
+        let start = anchor >= Self.window ? anchor - Self.window : 0
+        var samples = (ring[next...] + ring[..<next]).compactMap { $0 }.filter {
+            $0.finished >= start && $0.finished <= end
+        }
+        if let trigger, !samples.contains(where: { $0.sequence == trigger.sequence }) {
+            samples.insert(trigger, at: 0)
+        }
+        return Snapshot(samples: samples, end: end, anchor: anchor, captured: captured, trigger: trigger,
+                        ringTruncated: latestDropped.map { $0 >= start } ?? false, totals: totals)
+    }
+
+    private func enqueue(_ snapshot: Snapshot, session: UUID, completion: ((Result<URL, Error>) -> Void)? = nil) {
+        writePending = true
+        writer.async { [self] in
+            let result = Result { try Self.write(snapshot, session: session, to: directory) }
+            if case let .failure(error) = result {
+                logger.error("Could not save latency snapshot (code \((error as NSError).code)).")
+            }
+            DispatchQueue.main.async { [self] in
+                writePending = false
+                completion?(result)
+            }
+        }
+    }
+
+    @discardableResult
+    static func write(_ snapshot: Snapshot, session: UUID, to directory: URL) throws -> URL {
         let files = FileManager.default
         try files.createDirectory(at: directory, withIntermediateDirectories: true,
                                   attributes: [.posixPermissions: 0o700])
-        let millis = Int64(captured.timeIntervalSince1970 * 1000)
-        var data = Data("# captured_unix_ms=\(millis) trigger=\(trigger)\nsequence,age_ns,wall_ns,cpu_ns,compose_ns,commit_ns,marked_text_ns,cursor_ns,panel_ns\n".utf8)
-        var rows: [String] = []
-        var byteCount = data.count
-        for s in samples.reversed() {
-            let row = "\(s.sequence),\(now - s.start),\(s.wall),\(s.cpu),\(s.compose),\(s.commit),\(s.markedText),\(s.cursor),\(s.panel)\n"
-            guard byteCount + row.utf8.count <= maximumBytes else { break }
-            byteCount += row.utf8.count
-            rows.append(row)
+        let millis = Int64(snapshot.captured.timeIntervalSince1970 * 1000)
+        let endMillis = millis + Int64((snapshot.end - snapshot.anchor) / 1_000_000)
+        let baseColumns = "sequence,age_ns,wall_ns,cpu_ns,compose_ns,commit_ns,marked_text_ns,cursor_ns,panel_ns"
+        let extraColumns = "compose_cpu_ns,commit_cpu_ns,marked_text_cpu_ns,cursor_cpu_ns,panel_cpu_ns,panel_layout_ns,panel_layout_cpu_ns,panel_position_ns,panel_position_cpu_ns,panel_scroll_ns,panel_scroll_cpu_ns,panel_visibility_ns,panel_visibility_cpu_ns,panel_opened,panel_expanded,panel_moved"
+
+        func row(_ s: Sample) -> String {
+            let values: [UInt64] = [
+                s.sequence, snapshot.end - min(snapshot.end, s.start), s.wall, s.cpu,
+                s.compose.wall, s.commit.wall, s.markedText.wall, s.cursor.wall, s.panel.wall,
+                s.compose.cpu, s.commit.cpu, s.markedText.cpu, s.cursor.cpu, s.panel.cpu,
+                s.panelLayout.wall, s.panelLayout.cpu, s.panelPosition.wall, s.panelPosition.cpu,
+                s.panelScroll.wall, s.panelScroll.cpu, s.panelVisibility.wall, s.panelVisibility.cpu,
+                s.panelOpened ? 1 : 0, s.panelExpanded ? 1 : 0, s.panelMoved ? 1 : 0,
+            ]
+            return values.map { String($0) }.joined(separator: ",") + "\n"
         }
-        for row in rows.reversed() { data.append(contentsOf: row.utf8) }
-        let name = "Latency-\(millis)-\(UUID().uuidString).csv"
-        try data.write(to: directory.appendingPathComponent(name), options: .atomic)
+
+        let triggerSequence = snapshot.trigger?.sequence
+        var rows: [(sample: Sample, text: String)] = []
+        // Keep the trigger even if dense activity exceeds the export budget. Leave space for metadata.
+        var byteCount = 2048
+        if let trigger = snapshot.trigger {
+            let text = row(trigger)
+            rows.append((trigger, text))
+            byteCount += text.utf8.count
+        }
+        for sample in snapshot.samples.reversed() where sample.sequence != triggerSequence {
+            let text = row(sample)
+            guard byteCount + text.utf8.count <= maximumBytes else { break }
+            byteCount += text.utf8.count
+            rows.append((sample, text))
+        }
+        rows.sort { $0.sample.sequence < $1.sample.sequence }
+        let first = rows.map(\.sample.start).min() ?? snapshot.end
+        let last = rows.map(\.sample.finished).max() ?? first
+        let peak = snapshot.samples.max { $0.wall < $1.wall }
+        func peakStage(_ sample: Sample?) -> String {
+            guard let sample else { return "-" }
+            return [("compose", sample.compose.wall), ("commit", sample.commit.wall),
+                    ("marked_text", sample.markedText.wall), ("cursor", sample.cursor.wall), ("panel", sample.panel.wall)]
+                .max { $0.1 < $1.1 }.flatMap { $0.1 > 0 ? $0.0 : nil } ?? "-"
+        }
+        let slow = snapshot.samples.filter { $0.wall > slowKey }.count
+        let trigger = triggerSequence.map(String.init) ?? "-"
+        let header = [
+            "# captured_unix_ms=\(millis) trigger=\(snapshot.trigger == nil ? "manual" : "slow_key") format=2 session=\(session)",
+            "trigger_sequence=\(trigger) window_end_unix_ms=\(endMillis) coverage_ns=\(last - min(first, last)) rows=\(rows.count) window_keys=\(snapshot.samples.count) window_slow_keys=\(slow)",
+            "ring_truncated=\(snapshot.ringTruncated ? 1 : 0) file_truncated=\(rows.count < snapshot.samples.count ? 1 : 0)",
+            "window_peak_sequence=\(peak?.sequence ?? 0) window_peak_ns=\(peak?.wall ?? 0) window_peak_stage=\(peakStage(peak))",
+            "session_keys=\(snapshot.totals.keys) session_slow_keys=\(snapshot.totals.slowKeys) session_peak_sequence=\(snapshot.totals.peak?.sequence ?? 0) session_peak_ns=\(snapshot.totals.peak?.wall ?? 0) session_peak_stage=\(peakStage(snapshot.totals.peak))",
+        ].joined(separator: " ")
+        var data = Data("\(header)\n\(baseColumns),\(extraColumns)\n".utf8)
+        for entry in rows { data.append(contentsOf: entry.text.utf8) }
+        let url = directory.appendingPathComponent("Latency-\(millis)-\(UUID().uuidString).csv")
+        try data.write(to: url, options: .atomic)
         let snapshots = try files.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
             .filter { $0.lastPathComponent.hasPrefix("Latency-") && $0.pathExtension == "csv" }
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
         for expired in snapshots.dropFirst(retained) { try files.removeItem(at: expired) }
+        return url
     }
 }
 #endif

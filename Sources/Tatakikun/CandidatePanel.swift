@@ -6,6 +6,9 @@ import TatakikunCore
 final class CandidatePanel: NSPanel {
     private let background = NSVisualEffectView()
     let content = PanelContentView()
+#if TATAKIKUN_DIAGNOSTICS
+    weak var diagnosticsTrace: LatencyDiagnostics.Trace?
+#endif
 
     init() {
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
@@ -28,19 +31,49 @@ final class CandidatePanel: NSPanel {
     /// `onChoose` is called with the row and column of a clicked candidate.
     func show(_ composer: Composer, below cursor: NSRect, onChoose: @escaping (Int, Int) -> Void) {
         guard composer.isComposing else { hide(); return }
+#if TATAKIKUN_DIAGNOSTICS
+        let trace = diagnosticsTrace
+        let screenStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
+#endif
         let screen = NSScreen.screens.first { $0.frame.intersects(cursor) } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 10_000, height: 10_000)
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.measure(\.panelPosition, since: screenStart)
+        let layoutStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
+#endif
         content.update(composer, maxWidth: visible.width - 20)
         content.candidates.onChoose = onChoose
         let size = content.frame.size
         background.frame = NSRect(origin: .zero, size: size)
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.measure(\.panelLayout, since: layoutStart)
+        let positionStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
+#endif
         var origin = NSPoint(x: cursor.minX, y: cursor.minY - size.height - 4)
         if origin.y < visible.minY { origin.y = cursor.maxY + 4 }
         origin.x = min(max(origin.x, visible.minX), visible.maxX - size.width)
         let targetFrame = NSRect(origin: origin, size: size)
-        if frame != targetFrame { setFrame(targetFrame, display: false) }
+        let previousFrame = frame
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.sample.panelMoved = previousFrame.origin != targetFrame.origin
+        trace?.sample.panelExpanded = composer.isExpanded
+#endif
+        if previousFrame != targetFrame { setFrame(targetFrame, display: false) }
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.measure(\.panelPosition, since: positionStart)
+        let scrollStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
+#endif
         content.scrollToSelection()
-        if !isVisible { orderFrontRegardless() }
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.measure(\.panelScroll, since: scrollStart)
+        let visibilityStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
+#endif
+        let wasHidden = !isVisible
+        if wasHidden { orderFrontRegardless() }
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.sample.panelOpened = wasHidden
+        trace?.measure(\.panelVisibility, since: visibilityStart)
+#endif
     }
 
     func hide() { orderOut(nil) }

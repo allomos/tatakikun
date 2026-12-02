@@ -4,7 +4,7 @@ What every session must know, whatever its task. Keep it short, and change lines
 
 ## Running
 
-- Tatakikun v0.6.17 diagnostic build runs as the existing user login item with latency diagnostics enabled (2026-12-01). The prior app is saved in Tatakikun/Backups under the user Application Support folder.
+- Tatakikun v0.6.17 Diagnostics build 2 runs as the existing user login item with latency diagnostics enabled (2026-12-02). It writes format 2 snapshots. Build 1 is saved in Tatakikun/Backups under the user Application Support folder.
 - Android emulators stopped (2026-10-26).
 
 ## Pitfalls
