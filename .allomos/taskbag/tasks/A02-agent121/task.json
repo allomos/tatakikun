@@ -4,7 +4,7 @@
   "folders": [
     "tatakikun"
   ],
-  "handoff_note": "诊断快照改进已通过验证，下一步替换本机诊断版。无需用户操作。快照仍保留旧 CSV 列，新增阶段 CPU 时间、触发键及窗口统计；130 项 Swift 测试通过，普通构建排除诊断。",
+  "handoff_note": "本机已运行启用诊断的 0.6.17 build 2，菜单可查看构建号。请在真实输入法菜单手动保存一次并确认反馈和 format=2 CSV。代码已合并 origin/master（47ffdd0）；定向快照测试、130 项 Swift 测试及普通构建隔离检查均通过，build 1 可回滚。",
   "holder": "codex/latency-snapshots",
   "id": "A02-agent121",
   "iteration": "I05",
