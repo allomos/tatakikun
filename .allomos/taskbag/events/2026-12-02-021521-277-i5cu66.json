@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-02T02:15:21Z",
+  "by": "codex/latency-snapshots",
+  "via": "alm",
+  "command": "approve",
+  "kind": "task",
+  "id": "A02-agent121",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.87"
+  },
+  "for": "p-ug6c2u",
+  "approval": "ap-2c0l1t",
+  "changes": [
+    {
+      "field": "approval",
+      "to": {
+        "approver": "p-ug6c2u",
+        "at": "2026-12-02T02:15:21Z",
+        "channel": "chat",
+        "id": "ap-2c0l1t",
+        "scope": {
+          "plan": "description",
+          "plan_sha256": "a2b000be132d6439f3b9ea6f8bef8b19df45acca2ce61b8667d456160abe9a2b",
+          "tasks": [
+            "A02-agent121"
+          ]
+        },
+        "words": "做吧。然后编译安装一个版本到本地。另外我怎么看tatakikun当前的版本？"
+      }
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "33d3beb6117713567d77843d9fee5c40b94a6ac278c53859caffaa9215c654b3",
+    "value": "622b2d6d9139c8ead51081d69268cdb08005ecf96a3d064ba689f8d272d4f8af3a96f66c9c94a80380de057f7204d2800f4c81a60e8d98891fa5f44314c7530d"
+  }
+}
