@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-02T02:16:23Z",
+  "by": "codex/latency-snapshots",
+  "via": "alm",
+  "command": "effect",
+  "kind": "task",
+  "id": "A02-agent121",
+  "agent": "codex",
+  "actor": {
+    "session": "01a230d0-a325-79e3-92a8-d4a93e3e11e7",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "default",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.87"
+  },
+  "for": "p-ug6c2u",
+  "approval": "ap-2c0l1t",
+  "changes": [
+    {
+      "field": "effect",
+      "from": {
+        "action": "安装并启动 Tatakikun 0.6.17 Diagnostics build 2",
+        "approval": "ap-2c0l1t",
+        "id": "ef-81anka",
+        "rollback": "用 App Support 中保存的原应用恢复，重新注册并重载原登录服务。",
+        "target": "本机用户级 Tatakikun 输入法"
+      },
+      "to": {
+        "action": "安装并启动 Tatakikun 0.6.17 Diagnostics build 2",
+        "approval": "ap-2c0l1t",
+        "id": "ef-81anka",
+        "result": "用户级 0.6.17 Diagnostics build 2 已安装，重新注册并重载原服务。验证新进程、签名、构建号和诊断启用状态，保留 build 1 回滚副本和原有数据。",
+        "rollback": "用 App Support 中保存的原应用恢复，重新注册并重载原登录服务。",
+        "target": "本机用户级 Tatakikun 输入法"
+      }
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "5da9179ab4b8c3848c217f2e7585f781e7e5e1dd65424c02c2936f2ef91cafce",
+    "value": "5c9f1f06e2d5325bde2342feebab1e6cbaea38931d31e02aadccb103a1ed7588e23a9708730b0e04946e5d3f52019496926c150581d51cbb1ac8d3f3500eaa0d"
+  }
+}
