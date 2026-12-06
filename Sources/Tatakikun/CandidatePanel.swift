@@ -28,8 +28,10 @@ final class CandidatePanel: NSPanel {
     }
 
     /// Shows the composer's candidates below `cursor` (a rectangle in screen coordinates);
-    /// `onChoose` is called with the row and column of a clicked candidate.
-    func show(_ composer: Composer, below cursor: NSRect, onChoose: @escaping (Int, Int) -> Void) {
+    /// `onChoose` is called with the row and column of a clicked candidate, and
+    /// `onToggleSingleCharacter` when the 单字 button is clicked.
+    func show(_ composer: Composer, below cursor: NSRect, onChoose: @escaping (Int, Int) -> Void,
+              onToggleSingleCharacter: @escaping () -> Void = {}) {
         guard composer.isComposing else { hide(); return }
 #if TATAKIKUN_DIAGNOSTICS
         let trace = diagnosticsTrace
@@ -43,6 +45,7 @@ final class CandidatePanel: NSPanel {
 #endif
         content.update(composer, maxWidth: visible.width - 20)
         content.candidates.onChoose = onChoose
+        content.onToggleSingleCharacter = onToggleSingleCharacter
         let size = content.frame.size
         background.frame = NSRect(origin: .zero, size: size)
 #if TATAKIKUN_DIAGNOSTICS
@@ -85,9 +88,17 @@ final class PanelContentView: NSView {
     private let scroll = NSScrollView()
     private var header = ""
     private var hint = ""
+    /// Called when the 单字 button is clicked. The button shows while the panel is expanded: 单字 mode
+    /// is on when the button is filled with the accent colour, off when it is only outlined.
+    var onToggleSingleCharacter: (() -> Void)?
+    private var singleOn = false
+    private var showsSingleButton = false
+    private var singleButton = NSRect.zero
 
     static let headerHeight: CGFloat = 20
     static let maxVisibleRows = 6
+    static let singleTitle = "单字"
+    static let buttonHeight: CGFloat = 15
 
     override var isFlipped: Bool { true }
 
@@ -105,16 +116,37 @@ final class PanelContentView: NSView {
 
     func update(_ composer: Composer, maxWidth: CGFloat = 1000) {
         header = composer.input
-        hint = composer.isExpanded ? "↑ 收起  Esc" : (composer.canExpand ? "↓ 更多" : "")
+        singleOn = composer.singleCharacterOnly
+        showsSingleButton = composer.isExpanded
+        // Folded, the button is out of reach: the hint says 单字 mode is still on.
+        hint = composer.isExpanded ? "↑ 收起  Esc" : (composer.canExpand ? "↓ 更多" : "") + (singleOn ? "  单字" : "")
         let rows = composer.visibleRows
         candidates.update(rows, selectedRow: composer.selectedRow, selectedColumn: composer.selectedColumn)
         let visibleHeight = CGFloat(min(max(rows.count, 1), Self.maxVisibleRows)) * CandidateView.rowHeight + 4
-        let headerWidth = CandidateView.width(header + "    " + hint, CandidateView.smallFont) + 2 * CandidateView.padding
+        let headerWidth = CandidateView.width(header + "    " + hint, CandidateView.smallFont)
+            + (showsSingleButton ? Self.buttonWidth + 8 : 0) + 2 * CandidateView.padding
         let width = min(max(candidates.layoutSize.width, headerWidth, 160), maxWidth)
         setFrameSize(NSSize(width: width, height: Self.headerHeight + visibleHeight))
         scroll.frame = NSRect(x: 0, y: Self.headerHeight, width: width, height: visibleHeight)
         candidates.setFrameSize(NSSize(width: width, height: max(candidates.layoutSize.height, visibleHeight)))
+        singleButton = showsSingleButton ? Self.buttonRect(in: width, hint: hint) : .zero
         needsDisplay = true
+    }
+
+    /// The 单字 button: its title with room to click beside it.
+    static var buttonWidth: CGFloat { CandidateView.width(singleTitle, CandidateView.smallFont) + 12 }
+
+    /// Where the button sits in a header `width` wide: at the right, left of the hint.
+    static func buttonRect(in width: CGFloat, hint: String) -> NSRect {
+        let hintWidth = CandidateView.width(hint, CandidateView.smallFont)
+        return NSRect(x: width - CandidateView.padding - hintWidth - (hintWidth > 0 ? 10 : 0) - buttonWidth,
+                      y: (headerHeight - buttonHeight) / 2, width: buttonWidth, height: buttonHeight)
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        guard showsSingleButton else { return }
+        let p = convert(event.locationInWindow, from: nil)
+        if singleButton.insetBy(dx: -4, dy: -2).contains(p) { onToggleSingleCharacter?() }
     }
 
     func scrollToSelection() {
@@ -127,6 +159,30 @@ final class PanelContentView: NSView {
         (header as NSString).draw(at: NSPoint(x: CandidateView.padding, y: 4), withAttributes: attrs)
         let hintWidth = CandidateView.width(hint, CandidateView.smallFont)
         (hint as NSString).draw(at: NSPoint(x: bounds.width - hintWidth - CandidateView.padding, y: 4), withAttributes: attrs)
+        if showsSingleButton { drawSingleButton() }
+    }
+
+    /// The 单字 button, filled with the accent colour while the mode is on and only outlined while it
+    /// is off, so which way it is set reads at a glance.
+    private func drawSingleButton() {
+        let path = NSBezierPath(roundedRect: singleButton, xRadius: 4, yRadius: 4)
+        if singleOn {
+            NSColor.controlAccentColor.setFill()
+            path.fill()
+        } else {
+            NSColor.quaternaryLabelColor.setFill()
+            path.fill()
+            NSColor.separatorColor.setStroke()
+            path.stroke()
+        }
+        let attrs: [NSAttributedString.Key: Any] = [
+            .font: CandidateView.smallFont,
+            .foregroundColor: singleOn ? NSColor.white : NSColor.secondaryLabelColor,
+        ]
+        let title = Self.singleTitle as NSString
+        let size = title.size(withAttributes: attrs)
+        title.draw(at: NSPoint(x: singleButton.midX - size.width / 2, y: singleButton.midY - size.height / 2),
+                   withAttributes: attrs)
     }
 }
 
