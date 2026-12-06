@@ -1,16 +1,17 @@
 # Builds the engine and tatakikun-cli on Windows and runs the engine tests there against the real
 # dictionaries (A02-pit507). The dictionaries and language packs are made on a Mac (they come from
 # its ICU data) and handed to the Windows job. The program, with the Swift runtime DLLs it needs
-# and the language packs, is kept as the run's artifact "tatakikun-cli-windows-x64".
+# and the language packs, is kept as "tatakikun-cli-windows-x64". The installable TSF package
+# is uploaded separately as "tatakikun-ime-windows-x64".
 name: Windows
 
 on:
   push:
     branches: [master]
     # Only what can change the build or the tests: not the taskbag, not the docs.
-    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'scripts/**', '.github/workflows/windows.yml']
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'scripts/**', 'windows/**', '.github/workflows/windows.yml']
   pull_request:
-    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'scripts/**', '.github/workflows/windows.yml']
+    paths: ['Sources/**', 'Tests/**', 'Package.swift', 'scripts/**', 'windows/**', '.github/workflows/windows.yml']
   workflow_dispatch:
 
 # A newer push makes an older run of the same branch pointless.
@@ -78,3 +79,14 @@ jobs:
         with:
           name: tatakikun-cli-windows-x64
           path: dist/tatakikun-cli
+
+      - name: Build the TSF input method
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSINSTALL=%%i"
+          call "%VSINSTALL%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          pwsh -NoProfile -File windows/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tatakikun-ime-windows-x64
+          path: dist/tatakikun-ime
