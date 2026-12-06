@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T14:31:19Z",
+  "by": "codex-mule860",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "from": [
+        "AI decisions to review"
+      ],
+      "to": [
+        "AI decisions to review",
+        "locally verified by agent"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f5e99df87abe039de8f31d38fe49c4513c271c847898e7bdabc005818ef4d3a4",
+    "value": "c94efb57fe96858973614b9e776dd9a2c8b5d1a4ae9191b20f386964d4403ee1327d801ba658899533faeff2ba8b6c8b1d68f1071ca489091a8d97736b7e8702"
+  }
+}
