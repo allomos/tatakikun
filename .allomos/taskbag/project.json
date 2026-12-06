@@ -27,6 +27,9 @@
       "name": "AI decisions to review",
       "meaning": "An agent decided things here that wait for review.",
       "built_in": true
+    },
+    {
+      "name": "基线验证通过，等待 CSV 格式批准"
     }
   ],
   "project_folders": [

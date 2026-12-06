@@ -9,7 +9,7 @@
   ],
   "handoff_note": "已读前置任务并定位快照写入和组词计时入口。现有 format 2 尚无仓库内读取器。运行模式为安静模式，由发起监测的人在本会话启动时选定。先用本机进程验证可采集的诊断信号，再提交保留旧列的 format 3 提案供批准。工作分支 codex/a02-token706。",
   "heartbeat": {
-    "at": "2026-12-06T15:30:55Z",
+    "at": "2026-12-06T15:31:16Z",
     "busy_until": "2026-12-06T15:34:20Z",
     "by": "codex/a02-token706",
     "doing": "验证 format 2 基线和本机线程采样",
@@ -19,7 +19,8 @@
   "id": "A02-token706",
   "iteration": "I05",
   "labels": [
-    "AI decisions to review"
+    "AI decisions to review",
+    "基线验证通过，等待 CSV 格式批准"
   ],
   "session": {
     "agent": "codex",
