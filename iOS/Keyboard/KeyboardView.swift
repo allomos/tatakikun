@@ -135,6 +135,11 @@ final class KeyboardView: UIView {
         ])
         bar.onChoose = { [weak self] column in self?.choose(row: 0, column: column) }
         bar.onToggle = { [weak self] in self?.send(self?.composer.isExpanded == true ? .escape : .down) }
+        bar.onToggleSingleCharacter = { [weak self] in
+            guard let self else { return }
+            self.composer.toggleSingleCharacter()
+            self.refresh()
+        }
         more.onChoose = { [weak self] row, column in self?.choose(row: row, column: column) }
         keys.onKey = { [weak self] key in self?.send(key) }
         keys.onSymbol = { [weak self] text in self?.typeSymbol(text) }
@@ -269,7 +274,7 @@ final class KeyboardView: UIView {
         }
         let selected = composer.selectedRow == 0 ? composer.selectedColumn : nil
         bar.show(composer.rows.first ?? [], input: composer.input, selected: selected,
-                 canExpand: composer.canExpand, expanded: composer.isExpanded)
+                 canExpand: composer.canExpand, expanded: composer.isExpanded, singleOn: composer.singleCharacterOnly)
         if composer.isComposing { clipOpen = false }
         bar.showTools(!composer.isComposing, chip: clipOpen ? nil : Shared.clips.chip())
         more.isHidden = !composer.isExpanded

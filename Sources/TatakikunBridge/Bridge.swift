@@ -31,6 +31,7 @@ struct State: Encodable {
     let selectedColumn: Int
     let expanded: Bool
     let canExpand: Bool
+    let singleCharacterOnly: Bool
 }
 
 func state(_ k: Keyboard, _ update: ComposerUpdate) -> UnsafeMutablePointer<CChar>? {
@@ -38,7 +39,8 @@ func state(_ k: Keyboard, _ update: ComposerUpdate) -> UnsafeMutablePointer<CCha
     let s = State(handled: update.handled, commit: update.commit, input: c.input,
                   rows: c.visibleRows.map { $0.map { State.Item(text: $0.text, kind: $0.kind.tag, exact: $0.isExact) } },
                   selectedRow: c.selectedRow, selectedColumn: c.selectedColumn,
-                  expanded: c.isExpanded, canExpand: c.canExpand)
+                  expanded: c.isExpanded, canExpand: c.canExpand,
+                  singleCharacterOnly: c.singleCharacterOnly)
     guard let data = try? JSONEncoder().encode(s) else { return nil }
     return strdupBytes(Array(data))
 }
@@ -111,6 +113,14 @@ public func ttk_key(_ handle: UnsafeMutableRawPointer, _ kind: Int32, _ scalar: 
 public func ttk_choose(_ handle: UnsafeMutableRawPointer, _ row: Int32, _ column: Int32) -> UnsafeMutablePointer<CChar>? {
     let k = Unmanaged<Keyboard>.fromOpaque(handle).takeUnretainedValue()
     return state(k, k.composer.choose(row: Int(row), column: Int(column)))
+}
+
+/// Refreshes the candidates in place after tapping 单字.
+@_cdecl("ttk_toggle_single_character")
+public func ttk_toggle_single_character(_ handle: UnsafeMutableRawPointer) -> UnsafeMutablePointer<CChar>? {
+    let k = Unmanaged<Keyboard>.fromOpaque(handle).takeUnretainedValue()
+    k.composer.toggleSingleCharacter()
+    return state(k, ComposerUpdate(handled: true))
 }
 
 /// Ends composing (the keyboard is closed or the field changes): inserts what is typed.

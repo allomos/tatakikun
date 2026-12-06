@@ -41,6 +41,39 @@ final class KeyboardUITests: XCTestCase {
         XCTAssertFalse(text.isEmpty)
     }
 
+    func testSingleCharacterToggleStaysAvailableWhileTyping() {
+        let expand = app.buttons["expand"]
+        let single = app.buttons["singleCharacter"]
+        type("nihao")
+        XCTAssertTrue(app.buttons["你好"].exists)
+        XCTAssertFalse(single.exists)
+        expand.tap()
+        XCTAssertEqual(single.value as? String, "关闭")
+        single.tap()
+        XCTAssertEqual(single.value as? String, "开启")
+        XCTAssertFalse(app.buttons["你好"].exists)
+        XCTAssertTrue(app.buttons["你"].exists)
+        XCTAssertEqual(text, "nihao")
+        attach("single character on")
+
+        expand.tap()
+        app.buttons["return"].tap()
+        type("qwzx")
+        XCTAssertEqual(single.value as? String, "开启")
+        XCTAssertTrue(single.isHittable)
+        XCTAssertTrue(app.buttons["qwzx"].exists)
+        single.tap()
+        XCTAssertFalse(single.exists)
+        app.buttons["return"].tap()
+        XCTAssertEqual(text, "nihaoqwzx")
+
+        type("nihao")
+        XCTAssertTrue(app.buttons["你好"].exists)
+        expand.tap()
+        XCTAssertEqual(single.value as? String, "关闭")
+        attach("single character off")
+    }
+
     func testRomajiAndReturnKeepsLetters() {
         type("arigatou")
         XCTAssertTrue(app.buttons["ありがとう"].waitForExistence(timeout: 3))

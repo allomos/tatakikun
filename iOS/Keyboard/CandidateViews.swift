@@ -24,6 +24,7 @@ private func candidateButton(_ candidate: Candidate, selected: Bool) -> UIButton
 final class CandidateBar: UIView {
     var onChoose: ((Int) -> Void)?
     var onToggle: (() -> Void)?
+    var onToggleSingleCharacter: (() -> Void)?
     var onClipboard: (() -> Void)?
     var onChip: (() -> Void)?
     /// While nothing is typed: the clipboard button and the chip with the latest copy.
@@ -32,6 +33,8 @@ final class CandidateBar: UIView {
     private let scroll = UIScrollView()
     private let stack = UIStackView()
     private let toggle = UIButton(type: .system)
+    private let singleCharacter = UIButton(type: .system)
+    private lazy var singleWidth = singleCharacter.widthAnchor.constraint(equalToConstant: 0)
     /// A short line in place of the candidates (Ctrl+C without Full Access), until the next key.
     private let notice = UILabel()
 
@@ -82,8 +85,11 @@ final class CandidateBar: UIView {
         toggle.titleLabel?.font = .systemFont(ofSize: 20)
         toggle.accessibilityIdentifier = "expand"
         toggle.addAction(UIAction { [weak self] _ in self?.onToggle?() }, for: .touchUpInside)
-        for v in [scroll, stack, toggle] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false }
+        singleCharacter.accessibilityIdentifier = "singleCharacter"
+        singleCharacter.addAction(UIAction { [weak self] _ in self?.onToggleSingleCharacter?() }, for: .touchUpInside)
+        for v in [scroll, stack, singleCharacter, toggle] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false }
         addSubview(scroll)
+        addSubview(singleCharacter)
         addSubview(toggle)
         scroll.addSubview(stack)
         bringSubviewToFront(tools)   // over the (empty) candidate strip, which would take its taps
@@ -91,7 +97,11 @@ final class CandidateBar: UIView {
             scroll.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4),
             scroll.topAnchor.constraint(equalTo: topAnchor),
             scroll.bottomAnchor.constraint(equalTo: bottomAnchor),
-            scroll.trailingAnchor.constraint(equalTo: toggle.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: singleCharacter.leadingAnchor),
+            singleCharacter.trailingAnchor.constraint(equalTo: toggle.leadingAnchor),
+            singleCharacter.topAnchor.constraint(equalTo: topAnchor, constant: 2),
+            singleCharacter.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -2),
+            singleWidth,
             toggle.trailingAnchor.constraint(equalTo: trailingAnchor),
             toggle.topAnchor.constraint(equalTo: topAnchor),
             toggle.bottomAnchor.constraint(equalTo: bottomAnchor),
@@ -106,7 +116,7 @@ final class CandidateBar: UIView {
 
     required init?(coder: NSCoder) { fatalError() }
 
-    func show(_ row: [Candidate], input: String, selected: Int?, canExpand: Bool, expanded: Bool) {
+    func show(_ row: [Candidate], input: String, selected: Int?, canExpand: Bool, expanded: Bool, singleOn: Bool) {
         stack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         for (i, candidate) in row.enumerated() {
             let button = candidateButton(candidate, selected: i == selected)
@@ -116,7 +126,23 @@ final class CandidateBar: UIView {
         scroll.contentOffset = .zero
         toggle.setTitle(expanded ? "⌃" : "⌄", for: .normal)
         toggle.isHidden = !canExpand && !expanded
+        // While the filter is on, the button stays within reach even with only the typed letters left.
+        showSingleCharacter(visible: !input.isEmpty && (expanded || singleOn), on: singleOn)
         notice.isHidden = true
+    }
+
+    private func showSingleCharacter(visible: Bool, on: Bool) {
+        singleCharacter.isHidden = !visible
+        singleWidth.constant = visible ? 52 : 0
+        guard visible else { return }
+        var config = on ? UIButton.Configuration.tinted() : .plain()
+        config.attributedTitle = AttributedString("单字", attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15)]))
+        config.cornerStyle = .capsule
+        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4)
+        singleCharacter.configuration = config
+        singleCharacter.accessibilityValue = on ? "开启" : "关闭"
+        if on { singleCharacter.accessibilityTraits.insert(.selected) }
+        else { singleCharacter.accessibilityTraits.remove(.selected) }
     }
 
     func showNotice(_ text: String) {

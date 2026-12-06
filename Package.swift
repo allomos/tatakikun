@@ -14,7 +14,7 @@ var targets: [Target] = [
     .target(name: "TatakikunCore"),
     .target(name: "TatakikunBridge", dependencies: ["TatakikunCore"]),
     .executableTarget(name: "tatakikun-cli", dependencies: ["TatakikunCore"]),
-    .testTarget(name: "TatakikunCoreTests", dependencies: ["TatakikunCore"]),
+    .testTarget(name: "TatakikunCoreTests", dependencies: ["TatakikunCore", "TatakikunBridge"]),
 ]
 #if os(macOS)
 products += [

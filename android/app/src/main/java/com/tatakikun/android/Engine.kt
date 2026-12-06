@@ -15,6 +15,7 @@ data class State(
     val selectedColumn: Int,
     val expanded: Boolean,
     val canExpand: Boolean,
+    val singleCharacterOnly: Boolean,
 ) {
     val composing get() = input.isNotEmpty()
 
@@ -40,6 +41,7 @@ data class State(
                 selectedColumn = o.getInt("selectedColumn"),
                 expanded = o.getBoolean("expanded"),
                 canExpand = o.getBoolean("canExpand"),
+                singleCharacterOnly = o.getBoolean("singleCharacterOnly"),
             )
         }
     }
@@ -55,6 +57,7 @@ class Engine(packs: String, data: String) {
     fun setTurnedOff(languages: Set<String>) { if (handle != 0L) setTurnedOff(handle, languages.sorted().joinToString(",")) }
     fun key(kind: Int, char: Int = 0) = State.parse(key(handle, kind, char))
     fun choose(row: Int, column: Int) = State.parse(choose(handle, row, column))
+    fun toggleSingleCharacter() = if (isOpen) State.parse(toggleSingleCharacter(handle)) else null
     fun finish() = State.parse(finish(handle))
     /** What each punctuation key types now (",": "，" after Chinese, "," after English), for the keys to show. */
     fun marks(): Map<String, String> {
@@ -79,6 +82,7 @@ class Engine(packs: String, data: String) {
         @JvmStatic private external fun setTurnedOff(handle: Long, languages: String)
         @JvmStatic private external fun key(handle: Long, kind: Int, scalar: Int): ByteArray?
         @JvmStatic private external fun choose(handle: Long, row: Int, column: Int): ByteArray?
+        @JvmStatic private external fun toggleSingleCharacter(handle: Long): ByteArray?
         @JvmStatic private external fun finish(handle: Long): ByteArray?
         @JvmStatic private external fun marks(handle: Long): ByteArray?
     }

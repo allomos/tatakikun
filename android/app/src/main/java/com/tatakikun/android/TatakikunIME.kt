@@ -113,6 +113,10 @@ class TatakikunIME : InputMethodService(), KeyboardView.Listener {
         engine?.choose(row, column)?.let { apply(it) }
     }
 
+    override fun onToggleSingleCharacter() {
+        engine?.toggleSingleCharacter()?.let { apply(it) }
+    }
+
     override fun onPasteText(text: String) {
         val ic = currentInputConnection ?: return
         if (composing) engine?.finish()?.let { apply(it) }
