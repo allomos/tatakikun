@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T14:33:39Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "shared",
+  "kind": "project",
+  "id": "tatakikun",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "shared_through",
+      "to": "events/2026-12-06-143306-851-f8umfo.json"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "522ca57f74ce852215c27842b73faac0467f96dc7cbfd12cc011baa9b6308ada",
+    "value": "5f52e0ac2f6664b45c6270984c0d2c7c08471935955b00029ecea1babc186f41510a523ccb0fc1e7d4e4cfa6ad6be8eba3262d6b30dade93a17ea046a44e1303"
+  }
+}
