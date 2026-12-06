@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-06T14:33:06Z",
+  "by": "p-ug6c2u",
+  "via": "app",
+  "command": "describe",
+  "kind": "task",
+  "id": "A01-09",
+  "actor": {
+    "person": "p-ug6c2u"
+  },
+  "changes": [
+    {
+      "field": "description",
+      "from": "**Outcome.** 在 Windows 上安装 Tatakikun,在任何应用里键入字母就得到和 macOS 版一样的英中日混合候选。\n\n**Done means.**\n- 在 Windows 上安装后能切换到 Tatakikun 并在常用应用里输入。\n- 拼音、罗马字、英文、首字母、不完全匹配的候选与 macOS 版一致。\n- 候选选择、上屏、学习功能可用。\n\n**Notes.**\n- 平台接入方式:Windows 输入法框架(TSF)。\n- 待人决定(暂不执行,用户 2026-10-20 要求只添加任务):是否要做、优先级和时间;转换引擎/词库怎样跨平台共用(会改动现有架构);发布渠道及可能的费用(如开发者账号、应用商店)。\n",
+      "to": "**Outcome.** 在 Windows 上安装 Tatakikun,在任何应用里键入字母就得到和 macOS 版一样的英中日混合候选。\n\n**Done means.**\n- 在 Windows 上安装后能切换到 Tatakikun 并在常用应用里输入。\n- 拼音、罗马字、英文、首字母、不完全匹配的候选与 macOS 版一致。\n- 候选选择、上屏、学习功能可用。\n\n**Notes.**\n- 平台接入方式:Windows 输入法框架(TSF)。\n- 待人决定(暂不执行,用户 2026-10-20 要求只添加任务):是否要做、优先级和时间;转换引擎/词库怎样跨平台共用(会改动现有架构);发布渠道及可能的费用(如开发者账号、应用商店)。\n- 根据./winvm 找到使用windows 虚拟机的方法\n"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "97b03cca1e62f11df25f97a3ee82571b4f34be72f381df79dffd41f1ea792de7",
+    "value": "cb23edac7006ba44aa12ef47d2e4dddf0f98b7873a00d73ba91356c472d50b178d59d31125f6f70e2290f54924d8f702c2a0d61244558e7b45e35e385bc94503"
+  }
+}
