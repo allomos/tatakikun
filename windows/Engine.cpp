@@ -38,13 +38,18 @@ bool Engine::Open() {
     if (dll_) return engine_ != nullptr;
     const auto home = std::filesystem::path(ModulePath()).parent_path();
     if (home.empty()) return false;
-    dll_ = LoadLibraryExW((home / L"TatakikunEngine.dll").c_str(), nullptr,
+    const auto library = home / L"TatakikunEngine.dll";
+    dll_ = LoadLibraryExW(library.c_str(), nullptr,
                          LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
     if (!dll_) return false;
     const auto create = reinterpret_cast<Create>(GetProcAddress(dll_, "ttk_create"));
     destroy_ = reinterpret_cast<Destroy>(GetProcAddress(dll_, "ttk_destroy"));
     apply_ = reinterpret_cast<ApplyEdit>(GetProcAddress(dll_, "ttk_windows_edit"));
     if (!create || !destroy_ || !apply_) return false;
+    // Swift may keep runtime worker threads after the last keyboard object is destroyed.
+    // Keep the code they run mapped until the host process exits.
+    HMODULE resident = nullptr;
+    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN, library.c_str(), &resident)) return false;
 
     PWSTR local = nullptr;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &local))) {

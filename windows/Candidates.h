@@ -18,6 +18,8 @@ private:
     int lineHeight_ = 0;
     int columnWidth_ = 0;
     int padding_ = 0;
+    int firstRow_ = 0;
+    int visibleRows_ = 0;
     int row_ = 0;
     int column_ = 0;
     std::vector<std::vector<std::wstring>> rows_;

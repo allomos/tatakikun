@@ -54,11 +54,18 @@ void Candidates::Show(const Edit& edit, HWND owner, RECT caret) {
     column_ = edit.column;
     MONITORINFO monitor{sizeof(monitor)};
     GetMonitorInfoW(MonitorFromRect(&caret, MONITOR_DEFAULTTONEAREST), &monitor);
+    // Keep the selected row on screen when the expanded list has hundreds of candidates.
+    const int roomBelow = monitor.rcWork.bottom - caret.bottom;
+    const int roomAbove = caret.top - monitor.rcWork.top;
+    const int capacity = std::max(1, (std::max(roomBelow, roomAbove) - 2) / lineHeight_);
+    visibleRows_ = std::min(static_cast<int>(rows_.size()), capacity);
+    firstRow_ = std::clamp(row_ - visibleRows_ + 1, 0, static_cast<int>(rows_.size()) - visibleRows_);
     int cols = 1;
     int measured = 0;
     const auto dc = GetDC(window_);
     const auto previous = SelectObject(dc, font_);
-    for (auto& row : rows_) {
+    for (int index = firstRow_; index < firstRow_ + visibleRows_; ++index) {
+        auto& row = rows_[index];
         cols = std::max(cols, static_cast<int>(row.size()));
         for (size_t i = 0; i < row.size(); ++i) {
             row[i] = std::to_wstring(i + 1) + L"  " + row[i];
@@ -72,7 +79,7 @@ void Candidates::Show(const Edit& edit, HWND owner, RECT caret) {
     columnWidth_ = std::max(1, std::min(measured + 2 * padding_,
                                        static_cast<int>(monitor.rcWork.right - monitor.rcWork.left - 2) / cols));
     const int width = columnWidth_ * cols + 2;
-    const int height = lineHeight_ * static_cast<int>(rows_.size()) + 2;
+    const int height = lineHeight_ * visibleRows_ + 2;
     const int x = std::max(static_cast<int>(monitor.rcWork.left),
                           std::min(static_cast<int>(caret.left), static_cast<int>(monitor.rcWork.right) - width));
     const int y = caret.bottom + height <= monitor.rcWork.bottom
@@ -94,7 +101,7 @@ LRESULT CALLBACK Candidates::Procedure(HWND window, UINT message, WPARAM w, LPAR
         return 0;
     }
     if (panel && message == WM_LBUTTONUP && panel->lineHeight_ && panel->columnWidth_) {
-        const int row = GET_Y_LPARAM(l) / panel->lineHeight_;
+        const int row = panel->firstRow_ + GET_Y_LPARAM(l) / panel->lineHeight_;
         const int col = GET_X_LPARAM(l) / panel->columnWidth_;
         if (row >= 0 && row < static_cast<int>(panel->rows_.size()) && col >= 0 &&
             col < static_cast<int>(panel->rows_[row].size())) panel->select_(row, col);
@@ -109,11 +116,12 @@ void Candidates::Paint() {
     FillRect(dc, &paint.rcPaint, GetSysColorBrush(COLOR_WINDOW));
     const auto previous = SelectObject(dc, font_);
     SetBkMode(dc, TRANSPARENT);
-    for (size_t row = 0; row < rows_.size(); ++row) {
+    for (int position = 0; position < visibleRows_; ++position) {
+        const int row = firstRow_ + position;
         for (size_t col = 0; col < rows_[row].size(); ++col) {
-            RECT rect{static_cast<LONG>(col * columnWidth_), static_cast<LONG>(row * lineHeight_),
-                      static_cast<LONG>((col + 1) * columnWidth_), static_cast<LONG>((row + 1) * lineHeight_)};
-            const bool selected = row == static_cast<size_t>(row_) && col == static_cast<size_t>(column_);
+            RECT rect{static_cast<LONG>(col * columnWidth_), static_cast<LONG>(position * lineHeight_),
+                      static_cast<LONG>((col + 1) * columnWidth_), static_cast<LONG>((position + 1) * lineHeight_)};
+            const bool selected = row == row_ && col == static_cast<size_t>(column_);
             if (selected) FillRect(dc, &rect, GetSysColorBrush(COLOR_HIGHLIGHT));
             SetTextColor(dc, GetSysColor(selected ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT));
             rect.left += padding_;

@@ -43,7 +43,7 @@ public func ttk_windows_edit(
         result = composer.handle(bridgeKey(command, scalar))
     }
     func report(_ commit: UnsafePointer<CChar>?) {
-        composer.input.withCString {
+        composer.markedText.withCString {
             edit(context, commit, $0, Int32(result.deleteBefore),
                  Int32(composer.selectedRow), Int32(composer.selectedColumn))
         }
