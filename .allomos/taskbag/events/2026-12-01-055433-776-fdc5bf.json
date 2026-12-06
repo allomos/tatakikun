@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "alm": "0.1.86",
+    "effort": "medium",
+    "model": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "session": "31d36d5d-cb4b-4a70-894a-2eb034e6df09"
+  },
+  "agent": "claude",
+  "at": "2026-12-01T05:54:33Z",
+  "by": "claude/tatakikun-share",
+  "changes": [
+    {
+      "field": "key",
+      "to": {
+        "added": "2026-12-01T05:54:33Z",
+        "algorithm": "ed25519",
+        "key": "k-12fc0202d33e3222",
+        "owner": "p-ug6c2u",
+        "public_key": "c2c350bd0e233165030de4162e00be942013625cc4ee3101a52069c4703a0847"
+      }
+    }
+  ],
+  "command": "add key",
+  "for": "p-ug6c2u",
+  "id": "tatakikun",
+  "kind": "project",
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "1021c27b541ebdd8c869032fe845ffd212eddf900398b9016241b4bca5d610fe",
+    "value": "7d3d72cf95c551e2862f68accc4a55920bd740689997cda18b83f980c809338840a0ad85e3ea2718620075264b654011bf3c1b0240690cdee7e657ffbfc1720b"
+  },
+  "via": "alm"
+}

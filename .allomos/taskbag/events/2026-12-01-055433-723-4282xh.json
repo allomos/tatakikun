@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-01T05:54:33Z",
+  "by": "claude/tatakikun-share",
+  "via": "alm",
+  "command": "shared",
+  "kind": "project",
+  "id": "tatakikun",
+  "agent": "claude",
+  "actor": {
+    "session": "31d36d5d-cb4b-4a70-894a-2eb034e6df09",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.86"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "shared_through",
+      "to": "events/2026-10-23-234521-069-00t9au.json"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": null,
+    "value": "54e7bc37c83d05d078ed6ddf47229db915842c792a482b7abc729f3766c60ee42179880be3ac7aa19f25bbab3f4f9311972a35697bce414ae5eee47485ebe909"
+  }
+}
