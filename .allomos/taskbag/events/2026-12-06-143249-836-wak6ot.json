@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-06T14:32:49Z",
+  "by": "codex-mule860",
+  "via": "alm",
+  "command": "done",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "done"
+    },
+    {
+      "field": "without_human_check",
+      "to": "两端构建及任务相关自动检查已完成，按项目约定保留真机界面检查。"
+    },
+    {
+      "field": "human_check_steps",
+      "to": "约 5 分钟，在 iOS 和 Android 各检查一遍。最重要的是确认候选只剩原输入时，仍能点「单字」关闭。\n\n1. 在可输入文字的应用打开 Tatakikun，输入 `nihao` 并展开候选。确认「单字」在展开箭头旁。开启时按钮有底色，原输入保留，「你好」消失，「你」仍可选。关闭后「你好」恢复。\n2. 再次开启，收起面板并上屏。继续输入 `qwzx`，确认只剩原输入也能直接关闭「单字」，且输入内容还在。\n3. 再次开启，试输 `hon` 和 `nihon`。确认 `hon` 保留「本」「ほん」「ホン」，`nihon` 不显示对应多字词的「にほん」。\n"
+    },
+    {
+      "field": "exception",
+      "to": {
+        "id": "ex-n1ek9u",
+        "kind": "without_human_check",
+        "why": "两端构建及任务相关自动检查已完成，按项目约定保留真机界面检查。"
+      }
+    },
+    {
+      "field": "reason",
+      "to": "两端构建及任务相关自动检查已完成，按项目约定保留真机界面检查。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "8a2048db16828b3fcec841186be11e7f5984cea3550cc7886b7d8e0b32aab2e1",
+    "value": "0f69fe330a84563c9053a206bef9953d8948717c1113e9fd0a0735877d9ce5538a5b96ab87daaf9a4d08cb42fd27561af4dd0c657712e621b0105557a34bc801"
+  }
+}
