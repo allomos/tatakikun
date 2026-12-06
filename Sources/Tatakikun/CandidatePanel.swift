@@ -4,7 +4,6 @@ import TatakikunCore
 /// A floating, non-activating panel under the text: a horizontal bar of candidates that expands
 /// downward into more rows, which scroll when there are more than fit.
 final class CandidatePanel: NSPanel {
-    private let background = NSVisualEffectView()
     let content = PanelContentView()
 #if TATAKIKUN_DIAGNOSTICS
     weak var diagnosticsTrace: LatencyDiagnostics.Trace?
@@ -18,13 +17,7 @@ final class CandidatePanel: NSPanel {
         hasShadow = true
         hidesOnDeactivate = false
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        background.material = .popover
-        background.state = .active
-        background.wantsLayer = true
-        background.layer?.cornerRadius = 8
-        background.layer?.masksToBounds = true
-        background.addSubview(content)
-        contentView = background
+        contentView = content
     }
 
     /// Shows the composer's candidates below `cursor` (a rectangle in screen coordinates);
@@ -47,7 +40,6 @@ final class CandidatePanel: NSPanel {
         content.candidates.onChoose = onChoose
         content.onToggleSingleCharacter = onToggleSingleCharacter
         let size = content.frame.size
-        background.frame = NSRect(origin: .zero, size: size)
 #if TATAKIKUN_DIAGNOSTICS
         trace?.measure(\.panelLayout, since: layoutStart)
         let positionStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
@@ -82,6 +74,28 @@ final class CandidatePanel: NSPanel {
     func hide() { orderOut(nil) }
 }
 
+/// Solid colours keep the text contrast independent of the window behind the panel.
+private struct CandidatePanelPalette {
+    let background: NSColor
+    let text: NSColor
+    let secondaryText: NSColor
+
+    init(_ appearance: NSAppearance) {
+        let dark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        background = Self.gray(dark ? 0.16 : 0.97)
+        text = Self.gray(dark ? 0.96 : 0.12)
+        secondaryText = Self.gray(dark ? 0.80 : 0.30)
+    }
+
+    var selection: NSColor {
+        background.blended(withFraction: 0.16, of: .controlAccentColor) ?? background
+    }
+
+    private static func gray(_ white: CGFloat) -> NSColor {
+        NSColor(srgbRed: white, green: white, blue: white, alpha: 1)
+    }
+}
+
 /// The input as typed (with a hint when more candidates are available) above the candidate rows.
 final class PanelContentView: NSView {
     let candidates = CandidateView()
@@ -104,6 +118,9 @@ final class PanelContentView: NSView {
 
     override init(frame: NSRect) {
         super.init(frame: frame)
+        wantsLayer = true
+        layer?.cornerRadius = 8
+        layer?.masksToBounds = true
         scroll.documentView = candidates
         scroll.drawsBackground = false
         scroll.hasVerticalScroller = true
@@ -158,30 +175,36 @@ final class PanelContentView: NSView {
         else { candidates.scroll(.zero) }
     }
 
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
+        candidates.needsDisplay = true
+    }
+
     override func draw(_ dirtyRect: NSRect) {
-        let attrs: [NSAttributedString.Key: Any] = [.font: CandidateView.smallFont, .foregroundColor: NSColor.secondaryLabelColor]
+        let palette = CandidatePanelPalette(effectiveAppearance)
+        palette.background.setFill()
+        dirtyRect.fill()
+        let attrs: [NSAttributedString.Key: Any] = [.font: CandidateView.smallFont, .foregroundColor: palette.secondaryText]
         (header as NSString).draw(at: NSPoint(x: CandidateView.padding, y: 4), withAttributes: attrs)
         let hintWidth = CandidateView.width(hint, CandidateView.smallFont)
         (hint as NSString).draw(at: NSPoint(x: bounds.width - hintWidth - CandidateView.padding, y: 4), withAttributes: attrs)
-        if showsSingleButton { drawSingleButton() }
+        if showsSingleButton { drawSingleButton(palette) }
     }
 
-    /// The 单字 button, filled with the accent colour while the mode is on and only outlined while it
-    /// is off, so which way it is set reads at a glance.
-    private func drawSingleButton() {
+    /// The 单字 button is filled when the mode is on and outlined when it is off.
+    private func drawSingleButton(_ palette: CandidatePanelPalette) {
         let path = NSBezierPath(roundedRect: singleButton, xRadius: 4, yRadius: 4)
         if singleOn {
-            NSColor.controlAccentColor.setFill()
+            palette.text.setFill()
             path.fill()
         } else {
-            NSColor.quaternaryLabelColor.setFill()
-            path.fill()
-            NSColor.separatorColor.setStroke()
+            palette.secondaryText.setStroke()
             path.stroke()
         }
         let attrs: [NSAttributedString.Key: Any] = [
             .font: CandidateView.smallFont,
-            .foregroundColor: singleOn ? NSColor.white : NSColor.secondaryLabelColor,
+            .foregroundColor: singleOn ? palette.background : palette.secondaryText,
         ]
         let title = Self.singleTitle as NSString
         let size = title.size(withAttributes: attrs)
@@ -245,11 +268,12 @@ final class CandidateView: NSView {
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        let secondary: [NSAttributedString.Key: Any] = [.font: Self.smallFont, .foregroundColor: NSColor.secondaryLabelColor]
-        let tag: [NSAttributedString.Key: Any] = [.font: Self.smallFont, .foregroundColor: NSColor.tertiaryLabelColor]
+        let palette = CandidatePanelPalette(effectiveAppearance)
+        let secondary: [NSAttributedString.Key: Any] = [.font: Self.smallFont, .foregroundColor: palette.secondaryText]
+        let selection = palette.selection
         for cell in cells where cell.rect.intersects(dirtyRect) {
             if cell.row == selectedRow && cell.column == selectedColumn {
-                NSColor.controlAccentColor.withAlphaComponent(0.25).setFill()
+                selection.setFill()
                 NSBezierPath(roundedRect: cell.rect.insetBy(dx: 2, dy: 1), xRadius: 5, yRadius: 5).fill()
             }
             var x = cell.rect.minX + 6
@@ -258,12 +282,12 @@ final class CandidateView: NSView {
             let numberSize = Self.numberSize
             (number as NSString).draw(at: NSPoint(x: x, y: mid - numberSize.height / 2), withAttributes: secondary)
             x += numberSize.width + 4
-            let color: NSColor = cell.partial ? .secondaryLabelColor : .labelColor
+            let color = cell.partial ? palette.secondaryText : palette.text
             let main: [NSAttributedString.Key: Any] = [.font: Self.textFont, .foregroundColor: color]
             let textSize = (cell.text as NSString).size(withAttributes: main)
             (cell.text as NSString).draw(at: NSPoint(x: x, y: mid - textSize.height / 2), withAttributes: main)
             x += textSize.width + 3
-            (cell.tag as NSString).draw(at: NSPoint(x: x, y: mid - 2), withAttributes: tag)
+            (cell.tag as NSString).draw(at: NSPoint(x: x, y: mid - 2), withAttributes: secondary)
         }
     }
 }
@@ -275,13 +299,8 @@ extension PanelContentView {
         view.appearance = NSAppearance(named: appearance)
         view.update(composer)
         view.scrollToSelection()
-        let box = NSView(frame: view.frame)
-        box.appearance = view.appearance
-        box.wantsLayer = true
-        box.layer?.backgroundColor = (appearance == .darkAqua ? NSColor(white: 0.18, alpha: 1) : NSColor(white: 0.96, alpha: 1)).cgColor
-        box.addSubview(view)
-        let rep = box.bitmapImageRepForCachingDisplay(in: box.bounds)!
-        box.cacheDisplay(in: box.bounds, to: rep)
+        let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds)!
+        view.cacheDisplay(in: view.bounds, to: rep)
         try rep.representation(using: .png, properties: [:])!.write(to: url)
     }
 }
