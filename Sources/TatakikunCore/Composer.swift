@@ -95,6 +95,33 @@ public final class Composer {
     /// The rows to show: just the bar, or all of them when expanded.
     public var visibleRows: [[Candidate]] { isExpanded ? rows : Array(rows.prefix(1)) }
     public var canExpand: Bool { rows.count > 1 }
+    /// 单字 mode: only single Chinese characters and single Japanese kanji (with the kana reading a
+    /// single kanji). Kept on the engine, so every text field shows the same mode; it stays on over
+    /// what is typed and inserted until turned off.
+    public var singleCharacterOnly: Bool { engine.singleCharacterOnly }
+
+    /// Turns 单字 mode on or off, keeping the letters typed, whether the panel is open and, where it
+    /// still exists, the highlighted candidate.
+    public func setSingleCharacterOnly(_ on: Bool) {
+        guard engine.singleCharacterOnly != on else { return }
+        engine.singleCharacterOnly = on
+        // Choosing the marks of a punctuation key: its candidates are the marks themselves, not words.
+        if isMark || !isComposing { return }
+        let wasExpanded = isExpanded
+        let kept = selected?.text
+        setInput(input)
+        if wasExpanded { isExpanded = canExpand }
+        guard let kept else { return }
+        let visible: [Int] = isExpanded ? Array(rows.indices) : (rows.isEmpty ? [] : [0])
+        if let row = visible.first(where: { r in rows[r].contains(where: { $0.text == kept }) }),
+           let column = rows[row].firstIndex(where: { $0.text == kept }) {
+            selectedRow = row
+            selectedColumn = column
+        }
+    }
+
+    /// The panel's 单字 button.
+    public func toggleSingleCharacter() { setSingleCharacterOnly(!engine.singleCharacterOnly) }
 
     public func handle(_ key: Key) -> ComposerUpdate {
         let afterAddedSpace = spaceAdded

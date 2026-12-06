@@ -57,6 +57,10 @@ public final class Engine {
     /// Also offer what the letters would give after one slip of the fingers (see `slipCandidates`):
     /// small phone keys are easy to miss, and so is a key on a computer keyboard.
     public var nearbyKeyCorrections = true
+    /// 单字 mode, the candidate panel's toggle: only single Chinese characters and single Japanese
+    /// kanji are offered, with the kana that spell a single kanji's reading (see `SingleCharacter`).
+    /// Sticky: it stays on over what is typed and inserted, until it is turned off again.
+    public var singleCharacterOnly = false
     /// The language of the last inserted word and when it was inserted (see `noteInserted`).
     public private(set) var recent: (language: Language, at: Date)?
     /// How long the last word's language keeps leading.
@@ -179,6 +183,9 @@ public final class Engine {
             found += (customWords?.words(for: input) ?? []).map { Candidate(text: $0.word, kind: $0.kind, cost: Cost.customWord) }
         }
         found = found.filter { isOn($0.kind) }.map { leaning(learned($0, input), lead) }
+        // 单字 mode: single characters only, so the words of two characters or more are out of the
+        // whole list, the bar and the expanded rows alike.
+        if singleCharacterOnly { found = SingleCharacter.keep(found, japanese: japanese) }
         var ranked = Self.dedupe(found.sorted { $0.cost < $1.cost })
         if let lead, let i = ranked.firstIndex(where: { Language($0.kind) == lead && !$0.isGuess }) {
             ranked.insert(ranked.remove(at: i), at: 0)
@@ -217,6 +224,7 @@ public final class Engine {
             partial += chinese?.partialCandidates(for: input) ?? []
         }
         if romaji { partial += japanese?.partialCandidates(for: input) ?? [] }
+        if singleCharacterOnly { partial = SingleCharacter.keep(partial, japanese: japanese) }
         let sortedPartial = Self.dedupe(partial.map { leaning(learned($0, input), lead) }.sorted { $0.cost < $1.cost })
         if ranked.isEmpty {
             // Nothing matches all the letters yet (zhongg, arigat): show the best completions in the bar.
@@ -224,7 +232,9 @@ public final class Engine {
         }
         // Symbols the letters name (maru → ○ ◎ ●): the first in the bar after the best words, the
         // others first in the expanded list.
-        let symbols = symbolCandidates(for: input).filter { s in !row.contains { $0.text == s.text } }
+        // 单字 mode leaves the symbols out: ○ is one character but not one 字.
+        let symbols = singleCharacterOnly ? []
+            : symbolCandidates(for: input).filter { s in !row.contains { $0.text == s.text } }
         if let symbol = symbols.first {
             row.insert(symbol, at: min(row.count, 3))
             if row.count > rowSize, let i = row.lastIndex(where: { $0.text != input && $0 != symbol }) { row.remove(at: i) }

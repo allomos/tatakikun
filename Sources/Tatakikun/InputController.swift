@@ -222,12 +222,18 @@ final class InputController: IMKInputController {
         TatakikunApp.panel.diagnosticsTrace = keyTrace
         defer { TatakikunApp.panel.diagnosticsTrace = previousTrace }
 #endif
-        TatakikunApp.panel.show(composer, below: cursor) { [weak self, weak client] row, column in
+        TatakikunApp.panel.show(composer, below: cursor, onChoose: { [weak self, weak client] row, column in
             guard let self, let client else { return }
             let update = self.composer.choose(row: row, column: column)
             if let text = update.commit { client.insertText(text, replacementRange: Self.noRange) }
             self.refresh(client)
-        }
+        }, onToggleSingleCharacter: { [weak self, weak client] in
+            // The panel's 单字 button: the letters stay typed, the candidates change to single
+            // characters, and the panel stays as open as it was.
+            guard let self, let client else { return }
+            self.composer.toggleSingleCharacter()
+            self.refresh(client)
+        })
 #if TATAKIKUN_DIAGNOSTICS
         keyTrace?.measure(\.panel, since: panelStart)
 #endif
