@@ -110,7 +110,8 @@ public final class Composer {
         let wasExpanded = isExpanded
         let kept = selected?.text
         setInput(input)
-        if wasExpanded { isExpanded = canExpand }
+        // Keep the toggle in the expanded panel even if the filter leaves only one row.
+        if wasExpanded { isExpanded = on || canExpand }
         guard let kept else { return }
         let visible: [Int] = isExpanded ? Array(rows.indices) : (rows.isEmpty ? [] : [0])
         if let row = visible.first(where: { r in rows[r].contains(where: { $0.text == kept }) }),
