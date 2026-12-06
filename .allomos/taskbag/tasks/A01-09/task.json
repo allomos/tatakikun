@@ -1,14 +1,8 @@
 {
   "area": "A01",
   "handoff_note": "Windows 输入法已合入 master，x64 和 ARM64 安装包均已生成并校验。批准者约花 5 分钟，在 Windows 桌面按检查步骤用记事本和 Edge 核对 Win+Space 切换、候选面板、上屏和学习。两种架构的 142 项引擎测试均通过，ARM64 另通过安装、COM 加载和注销。虚拟机无活动桌面，已关机，未取得桌面截图。macOS 沙箱中仍有与基线相同的 36 项失败，新桥接测试通过。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。合并提交 24bdc02 与 0443030，x64 工作流 47665222328，工作区 build 下保存了两个安装包。",
-  "heartbeat": {
-    "at": "2026-12-06T15:21:50Z",
-    "busy_until": "2026-12-06T15:26:46Z",
-    "by": "codex-a01-09",
-    "doing": "x64 引擎测试已通过，核对 TSF 安装包产物",
-    "doing_at": "2026-12-06T15:20:46Z"
-  },
   "holder": "codex-a01-09",
+  "human_check_steps": "# Windows 实机检查（约 5 分钟）\n\n最重要的是在记事本和浏览器里用 Win+Space 切到 Tatakikun，然后确认选中的候选真的进入文本框。\n\n1. 下载适合当前机器的安装包。ARM64 机器使用工作区的 `build/tatakikun-ime-windows-arm64.zip`。[GitHub Actions x64 安装包](https://github.com/allomos/tatakikun/actions/runs/47665222328/artifacts/15994269973)。解压整个安装包，按包内 README 从管理员 PowerShell 运行 `install.ps1`。\n2. 打开 Windows 记事本，按 **Win+Space**，在 **English (United States)** 下选 **Tatakikun**。键入 `woaini`，用数字选「我爱你」。键入 `watashi`，用方向键和空格选「私」。键入 `hello` 并用空格上屏。确认三种语言的文本出现在同一文档。\n3. 在 Edge 网页的文本框键入 `bj` 和 `compu`，确认可看到「北京」和 “computer”。按 **↓** 展开并点击一个候选。确认面板留在光标附近，点击后焦点留在文本框，而且只插入选中的内容。\n4. 连续几次选择 `woaini` 的同一个较低排名候选（例如「我爱昵」）。关闭并重新打开记事本，键入相同字母，检查该候选是否提前。切回其他键盘，检查退出 Tatakikun 后原键盘能立即正常输入。\n",
   "id": "A01-09",
   "iteration": "I05",
   "labels": [
@@ -23,6 +17,7 @@
     "kind": "terminal",
     "monitored": true
   },
-  "state": "in_progress",
-  "title": "Windows 版:在 Windows 上用 Tatakikun 输入英中日混合候选"
+  "state": "done",
+  "title": "Windows 版:在 Windows 上用 Tatakikun 输入英中日混合候选",
+  "without_human_check": "两种架构已构建并通过自动化测试，剩下的是在有活动桌面的 Windows 机器里检查设置、候选面板和常用应用。"
 }

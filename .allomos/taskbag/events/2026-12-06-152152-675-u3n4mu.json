@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-06T15:21:52Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "done",
+  "kind": "task",
+  "id": "A01-09",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "done"
+    },
+    {
+      "field": "without_human_check",
+      "to": "两种架构已构建并通过自动化测试，剩下的是在有活动桌面的 Windows 机器里检查设置、候选面板和常用应用。"
+    },
+    {
+      "field": "human_check_steps",
+      "to": "# Windows 实机检查（约 5 分钟）\n\n最重要的是在记事本和浏览器里用 Win+Space 切到 Tatakikun，然后确认选中的候选真的进入文本框。\n\n1. 下载适合当前机器的安装包。ARM64 机器使用工作区的 `build/tatakikun-ime-windows-arm64.zip`。[GitHub Actions x64 安装包](https://github.com/allomos/tatakikun/actions/runs/47665222328/artifacts/15994269973)。解压整个安装包，按包内 README 从管理员 PowerShell 运行 `install.ps1`。\n2. 打开 Windows 记事本，按 **Win+Space**，在 **English (United States)** 下选 **Tatakikun**。键入 `woaini`，用数字选「我爱你」。键入 `watashi`，用方向键和空格选「私」。键入 `hello` 并用空格上屏。确认三种语言的文本出现在同一文档。\n3. 在 Edge 网页的文本框键入 `bj` 和 `compu`，确认可看到「北京」和 “computer”。按 **↓** 展开并点击一个候选。确认面板留在光标附近，点击后焦点留在文本框，而且只插入选中的内容。\n4. 连续几次选择 `woaini` 的同一个较低排名候选（例如「我爱昵」）。关闭并重新打开记事本，键入相同字母，检查该候选是否提前。切回其他键盘，检查退出 Tatakikun 后原键盘能立即正常输入。\n"
+    },
+    {
+      "field": "exception",
+      "to": {
+        "id": "ex-hmgswk",
+        "kind": "without_human_check",
+        "why": "两种架构已构建并通过自动化测试，剩下的是在有活动桌面的 Windows 机器里检查设置、候选面板和常用应用。"
+      }
+    },
+    {
+      "field": "reason",
+      "to": "两种架构已构建并通过自动化测试，剩下的是在有活动桌面的 Windows 机器里检查设置、候选面板和常用应用。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "bf08bca1c4958ac0489eec25e2e9d8a85e633bef7db77308e009fe0672b27310",
+    "value": "f8663df0b86b83ba0b23678a5265fe842de0da1214fefdff1cc3f195a1f43d1a246c643a4e33063039cbaacce0ca5770f7c59bfff2fa26cc271aac026324cd09"
+  }
+}
