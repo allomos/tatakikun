@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T14:29:46Z",
+  "by": "p-ug6c2u",
+  "via": "app",
+  "command": "ready",
+  "kind": "task",
+  "id": "A01-09",
+  "actor": {
+    "person": "p-ug6c2u"
+  },
+  "changes": [
+    {
+      "field": "state",
+      "from": "waiting",
+      "to": "ready"
+    },
+    {
+      "field": "waiting_on",
+      "from": "等这个人决定 Windows 版的发布渠道:代码签名证书,还是 Microsoft Store(两种都要花钱)。"
+    },
+    {
+      "field": "who",
+      "from": "the person"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "57bcab295c737020f5a0e9fcf4ab2dbadd0425aa3d6d6d5a7c9d9978944749d7",
+    "value": "fc7a863b86d86605698246fc46ce9356250825d6a28205d8b5eda72a7aaeeb47500553f593e1cf9f89d2f45392288b1e2772125bde250b405bace91775a46105"
+  }
+}

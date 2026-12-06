@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-06T14:29:25Z",
+  "by": "p-ug6c2u",
+  "via": "app",
+  "command": "ready",
+  "kind": "task",
+  "id": "A02-token706",
+  "actor": {
+    "person": "p-ug6c2u"
+  },
+  "changes": [
+    {
+      "field": "state",
+      "from": "backlog",
+      "to": "ready"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "2f1c08e4a92f8b370f17b7f5b7a004ba22c7a490ab15de8d6fea504084a7f8f7",
+    "value": "2be4818c63a45177282db7d590bdbd80c2c7e54b41119a3019eabdeddc8960f5d1af0ff8662f7f79678c444921a8164ed6f6c5e5932be3601f572e80a9008a01"
+  }
+}

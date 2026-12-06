@@ -9,6 +9,6 @@
   ],
   "id": "A02-token706",
   "iteration": "I05",
-  "state": "backlog",
+  "state": "ready",
   "title": "卡顿快照能看出慢的那一步是在等 CPU 还是在算"
 }
