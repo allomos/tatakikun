@@ -1,0 +1,11 @@
+{
+  "area": "A02",
+  "difficulty": 2,
+  "folders": [
+    "tatakikun"
+  ],
+  "id": "A02-humble627",
+  "iteration": "I05",
+  "state": "backlog",
+  "title": "一次超过 500 毫秒的卡顿一定留下一份可查的快照"
+}
