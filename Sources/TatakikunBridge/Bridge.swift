@@ -89,23 +89,25 @@ public func ttk_set_turned_off(_ handle: UnsafeMutableRawPointer, _ languages: U
 @_cdecl("ttk_key")
 public func ttk_key(_ handle: UnsafeMutableRawPointer, _ kind: Int32, _ scalar: UInt32) -> UnsafeMutablePointer<CChar>? {
     let k = Unmanaged<Keyboard>.fromOpaque(handle).takeUnretainedValue()
+    return state(k, k.composer.handle(bridgeKey(kind, scalar)))
+}
+
+func bridgeKey(_ kind: Int32, _ scalar: UInt32) -> Key {
     let c = Character(Unicode.Scalar(scalar) ?? " ")
-    let key: Key
     switch kind {
-    case 0: key = .letter(c)
-    case 1: key = .digit(c.wholeNumberValue ?? 0)
-    case 2: key = .backspace
-    case 3: key = .escape
-    case 4: key = .space
-    case 5: key = .enter
-    case 6: key = .left
-    case 7: key = .right
-    case 8: key = .up
-    case 9: key = .down
-    case 10: key = .tab
-    default: key = .other(c)
+    case 0: return .letter(c)
+    case 1: return .digit(c.wholeNumberValue ?? 0)
+    case 2: return .backspace
+    case 3: return .escape
+    case 4: return .space
+    case 5: return .enter
+    case 6: return .left
+    case 7: return .right
+    case 8: return .up
+    case 9: return .down
+    case 10: return .tab
+    default: return .other(c)
     }
-    return state(k, k.composer.handle(key))
 }
 
 /// A candidate tapped in the bar (row 0) or the rows below it.
