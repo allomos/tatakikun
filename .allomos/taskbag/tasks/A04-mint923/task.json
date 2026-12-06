@@ -9,7 +9,8 @@
   "id": "A04-mint923",
   "iteration": "I05",
   "labels": [
-    "AI decisions to review"
+    "AI decisions to review",
+    "locally verified by agent"
   ],
   "session": {
     "agent": "codex",

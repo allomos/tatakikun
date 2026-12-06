@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T14:19:14Z",
+  "by": "codex/a04-mint923-single-row",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bb2-481c-7f81-8488-b2802920d22c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "from": [
+        "AI decisions to review"
+      ],
+      "to": [
+        "AI decisions to review",
+        "locally verified by agent"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "9cf8cabcff98e7269b582defbe08a7746b5e913ee0e30462ff290b2e14fc20e8",
+    "value": "ea0b6369cdea67a81a0c14871f241d896039152c0f9d20112e5f6b851204d7b406e8266a9f4f5841d357f9305411ee1205d180ef9c1a7ba8638da3423e160b0d"
+  }
+}
