@@ -117,9 +117,13 @@ final class PanelContentView: NSView {
     func update(_ composer: Composer, maxWidth: CGFloat = 1000) {
         header = composer.input
         singleOn = composer.singleCharacterOnly
-        showsSingleButton = composer.isExpanded
-        // Folded, the button is out of reach: the hint says 单字 mode is still on.
-        hint = composer.isExpanded ? "↑ 收起  Esc" : (composer.canExpand ? "↓ 更多" : "") + (singleOn ? "  单字" : "")
+        // If there is no second row to open, keep the active toggle available in the folded panel.
+        showsSingleButton = composer.isExpanded || (singleOn && !composer.canExpand && !composer.isMark)
+        if composer.isExpanded {
+            hint = "↑ 收起  Esc"
+        } else {
+            hint = (composer.canExpand ? "↓ 更多" : "") + (singleOn && !showsSingleButton ? "  单字" : "")
+        }
         let rows = composer.visibleRows
         candidates.update(rows, selectedRow: composer.selectedRow, selectedColumn: composer.selectedColumn)
         let visibleHeight = CGFloat(min(max(rows.count, 1), Self.maxVisibleRows)) * CandidateView.rowHeight + 4

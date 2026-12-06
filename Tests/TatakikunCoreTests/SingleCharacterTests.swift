@@ -121,6 +121,30 @@ final class SingleCharacterTests: XCTestCase {
         XCTAssertEqual(c.selected?.text, kept, "back to the full list on the same candidate")
     }
 
+    func testToggleStaysExpandedWhenOnlyOneRowRemains() {
+        let lexicon = Lexicon(entries: [
+            .init(key: "huoche", word: "火车", cost: 20),
+            .init(key: "huoche", word: "货车", cost: 30),
+            .init(key: "huo", word: "火", cost: 10),
+        ])
+        let engine = Engine(chinese: lexicon, japanese: nil, english: nil, rowSize: 2)
+        let c = Composer(engine: engine)
+        for letter in "huoche" { _ = c.handle(.letter(letter)) }
+        _ = c.handle(.down)
+        XCTAssertTrue(c.isExpanded)
+        let fullList = c.visibleRows
+
+        c.toggleSingleCharacter()
+        XCTAssertEqual(c.input, "huoche")
+        XCTAssertEqual(c.visibleRows.map { $0.map(\.text) }, [["火", "huoche"]])
+        XCTAssertTrue(c.isExpanded, "the button must stay reachable with just one row")
+
+        c.toggleSingleCharacter()
+        XCTAssertFalse(c.singleCharacterOnly)
+        XCTAssertTrue(c.isExpanded)
+        XCTAssertEqual(c.visibleRows, fullList)
+    }
+
     /// Picking one single character leaves the rest of the letters to go on typing, still in 单字 mode
     /// (nihao → 你, then the single characters for hao).
     func testChoosingASingleCharacterGoesOnTyping() throws {
