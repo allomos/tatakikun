@@ -1,8 +1,8 @@
 {
   "area": "A01",
-  "handoff_note": "Engine decided by the person 2026-10-22: stay with Swift everywhere (option a); switch the engine to FoundationEssentials (A02-mantle732); check the Android build and size (A02-island506) and the Windows build via GitHub Actions plus a GitHub pre-release the person tests on their own Windows PC, since there is no Windows VM (A02-pit507). If either check fails badly, switch to Rust for all platforms, not Kotlin. Person said: do not implement now.",
+  "handoff_note": "已认领并建好独立工作树，接下来把现有 Swift 转换引擎接入 Windows TSF。暂时无须批准者操作。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。已启动本机 Windows 11 ARM64 测试虚拟机，工作分支 codex/a01-09-windows。",
   "heartbeat": {
-    "at": "2026-12-06T14:33:14Z",
+    "at": "2026-12-06T14:35:19Z",
     "busy_until": "2026-12-06T14:53:14Z",
     "by": "codex-a01-09"
   },
