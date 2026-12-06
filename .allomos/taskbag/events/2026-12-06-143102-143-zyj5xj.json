@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T14:31:02Z",
+  "by": "codex-mule860",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "两端把「单字」放在展开箭头旁，开启时显示有底色的胶囊并提供无障碍状态。开启后继续输入时，即使只剩原输入一项，按钮也一直可点。按项目约定留待真机检查，本次未截图。"
+    },
+    {
+      "field": "labels",
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "0b91c45e15acfbf3991dbab8cd9776bff76081f2ab0a2d0fc22d709dcafd7efe",
+    "value": "db5afd87a7b9c49efbd152d80da9ec8e35f4f2d9ca010a59085979739584e4035e22325922b47872ab235f1a3cd9fd0314b7f9b5aa3d9758c5a9e61789644e0a"
+  }
+}
