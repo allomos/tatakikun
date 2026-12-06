@@ -1,5 +1,8 @@
 {
   "area": "A02",
+  "blocked_by": [
+    "A02-humble627"
+  ],
   "difficulty": 3,
   "folders": [
     "tatakikun"
