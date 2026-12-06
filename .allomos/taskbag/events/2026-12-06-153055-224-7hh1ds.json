@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-06T15:30:55Z",
+  "by": "codex/a02-token706",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "组词的整进程 CPU 时间拟用 CLOCK_PROCESS_CPUTIME_ID 测量，缺页和磁盘读入仍用 proc_pid_rusage。未改快照：本机约 600 毫秒忙循环中，进程 CPU 时钟增加约 600 毫秒，proc_pid_rusage 的 CPU 计数只增加约 14 毫秒。取样只覆盖诊断组词阶段，线程状态由后台采集。",
+      "kind": "principle"
+    },
+    {
+      "field": "labels",
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "584081ccde76d7781e62b2b6361ede81d2e3294bd12822fdc41f6d0ac10b7702",
+    "value": "867d20b0713039e26deece846e9588047fee5f274c7d643a2db027410a97fa67fbdb6133adae3c1e9c2bea3a923a21c9517326d73db7862fa5e547d5c4bb830a"
+  }
+}
