@@ -4,8 +4,9 @@
   "folders": [
     "tatakikun"
   ],
+  "handoff_note": "iOS 候选栏已拆出独立文件并通过 iOS SDK 类型检查。无需人工介入，接着完成两端单字按钮和桥接验证。Run mode: quiet，由启动换肩监测的人于 2026-12-06 选择。工作分支 codex/mule860，已推送拆分提交 05e1f35。",
   "heartbeat": {
-    "at": "2026-12-06T14:22:08Z",
+    "at": "2026-12-06T14:25:59Z",
     "busy_until": "2026-12-06T14:42:08Z",
     "by": "codex-mule860"
   },

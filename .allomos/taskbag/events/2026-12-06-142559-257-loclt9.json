@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-06T14:25:59Z",
+  "by": "codex-mule860",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "iOS 候选栏已拆出独立文件并通过 iOS SDK 类型检查。无需人工介入，接着完成两端单字按钮和桥接验证。Run mode: quiet，由启动换肩监测的人于 2026-12-06 选择。工作分支 codex/mule860，已推送拆分提交 05e1f35。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex-mule860"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "8819430bc6c08c7551722343714eb67665d69532a347440aaa526e42eb266c4c",
+    "value": "a1379e01619a945c712fc5f57cafbc2fdefcf685bace1f361f7eddf58346705e72afa0f93ac15a902b58b54ecbad490bdfb451da3d262c04aedb50632360e107"
+  }
+}
