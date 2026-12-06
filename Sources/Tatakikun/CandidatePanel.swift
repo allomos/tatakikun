@@ -102,8 +102,7 @@ final class PanelContentView: NSView {
     private let scroll = NSScrollView()
     private var header = ""
     private var hint = ""
-    /// Called when the 单字 button is clicked. The button shows while the panel is expanded: 单字 mode
-    /// is on when the button is filled with the accent colour, off when it is only outlined.
+    /// Called when the 单字 button is clicked. The button is filled when 单字 mode is on.
     var onToggleSingleCharacter: (() -> Void)?
     private var singleOn = false
     private var showsSingleButton = false
