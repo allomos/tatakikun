@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T05:25:06Z",
+  "via": "alm",
+  "command": "describe",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "9997b64e-1acc-4851-84fd-08184430ede0",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "description",
+      "from": "**成果**：每份快照除了主线程 CPU，还记录整进程（或候选生成所在线程）的 CPU 与运行状态，一份快照就能区分：主线程在等 CPU、在等系统调用、还是真的在算。\n\n**完成条件**：复现一次组词阶段墙钟远大于 CPU 的慢键，快照指出属于哪一类；旧 CSV 仍可解析（format 递增）；自动测试覆盖新字段；正式发布构建仍排除诊断。\n\n**备注**：来自本机 5 份快照的分析：组词阶段 969 ms 墙钟里只有 355 ms 是主线程 CPU；组字中的键 68% 的时间主线程不在跑，不在组字的键只有 15%。核心是纯 Swift、无锁无 IPC（对客用 App 的 IPC 已单独计在 marked_text 与 cursor），所以最可能是等 CPU 或内核等待。可用 proc_pid_rusage（进程 CPU、页错误、runnable 时间）区分。承接 A02-agent121。\n",
+      "to": "**成果**：每份快照除了主线程 CPU，还记录整进程（或候选生成所在线程）的 CPU、缺页与运行状态，一份快照就能区分：主线程在等 CPU、在等设备换页、还是真的在算。\n\n**完成条件**：复现一次组词阶段墙钟远大于 CPU 的慢键，快照指出属于哪一类；旧 CSV 仍可解析（format 递增）；自动测试覆盖新字段；正式发布构建仍排除诊断。\n\n**备注**：来自本机 5 份快照的分析。组词阶段 969 ms 墙钟里只有 355 ms 是主线程 CPU；组字中的键 68% 的时间主线程不在跑，不在组字的键只有 15%。已排除两条：核心是纯 Swift、无锁无阻塞调用；对客用 App 的 IPC 已单独计在 marked_text 与 cursor，合计只占 76 ms。本机当时的状态指向机器本身缺内存：交换区 8.6 GB / 9.2 GB 已用、空闲物理内存约 109 MB（16 GB 机器）、12 亿次页重激活、WindowServer 占 54% CPU；输入法自身常驻只有 40 MB。所以最可能是换页与 CPU 争用。proc_pid_rusage 可给出进程 CPU、缺页、磁盘 I/O 与上下文切换，用来分类。承接 A02-agent121。\n"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "a057b3f6876dbf0368c6bbf9b49954a4f847c39724f06d57de8e71e0f135838b",
+    "value": "d7769ee04ec18aa782c2dca8ac7a6de00c3bb6144fd3f8719ff674f162fbf8dcdf4eb373ad7ed80dd6a11ce5e336a47369ef7abad29a08580c55250a6c035102"
+  }
+}
