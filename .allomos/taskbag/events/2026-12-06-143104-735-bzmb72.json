@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T14:31:04Z",
+  "by": "codex-mule860",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "file-size: iOS/Keyboard/KeyboardView.swift: 1201 → 1011 行（不含测试）；将候选栏和候选网格移至 CandidateViews.swift，键盘主文件仅接线。用 SourceSizeTests 保持 1000 行上限和已缩短的旧文件基线。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f318cf398fa7fb64ac0eaa63791566a654a88307a56919732506fc11f032de7f",
+    "value": "9481afca0acf8040f642a7bb14aa799f1c49c57b74e1e984a9fa483fc78bf89dacc03ebc14a7b2785af468d93948336b3f45f390a25823c07e4d330a81f61506"
+  }
+}
