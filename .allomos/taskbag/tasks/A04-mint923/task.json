@@ -4,8 +4,17 @@
   "folders": [
     "tatakikun"
   ],
+  "holder": "claude/a04-mint923",
   "id": "A04-mint923",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "claude-code",
+    "app_session_id": "local_932c8efb-b248-4612-a91b-4fd217acca4d",
+    "by": "claude/a04-mint923",
+    "folder": ".",
+    "id": "local_932c8efb-b248-4612-a91b-4fd217acca4d",
+    "kind": "desktop"
+  },
+  "state": "in_progress",
   "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选"
 }
