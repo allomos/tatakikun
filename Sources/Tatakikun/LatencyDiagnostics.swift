@@ -11,6 +11,7 @@ final class LatencyDiagnostics {
     static let preference = "TatakikunLatencyDiagnosticsEnabled"
     static let window: UInt64 = 30_000_000_000
     static let slowKey: UInt64 = 50_000_000
+    static let stalledKey: UInt64 = 500_000_000
     static let slots = 4096
     static let maximumBytes = 256 * 1024
     static let retained = 5
@@ -93,9 +94,10 @@ final class LatencyDiagnostics {
     private var session = UUID()
     private var latestDropped: UInt64?
     private var lastAutomatic: UInt64?
+    private var lastStall: UInt64?
     private var pendingTrigger: Sample?
     private let logger = Logger(subsystem: "com.tatakikun.inputmethod.Tatakikun", category: "LatencyDiagnostics")
-    private var writePending = false
+    private var pendingWrites = 0
 
     var enabled: Bool {
         didSet {
@@ -107,6 +109,7 @@ final class LatencyDiagnostics {
                 session = UUID()
                 latestDropped = nil
                 lastAutomatic = nil
+                lastStall = nil
                 pendingTrigger = nil
             }
         }
@@ -133,8 +136,17 @@ final class LatencyDiagnostics {
         if let evicted = ring[next] { latestDropped = evicted.finished }
         ring[next] = sample
         next = (next + 1) % Self.slots
-        guard sample.wall > Self.slowKey, pendingTrigger == nil, !writePending,
-              lastAutomatic.map({ now >= $0 && now - $0 >= Self.window }) ?? true else { return }
+        // A stall takes priority over the ordinary cooldown and any capture already in flight.
+        if sample.wall > Self.stalledKey, Self.cooldownElapsed(since: lastStall, now: now) {
+            lastStall = now
+            lastAutomatic = now
+            pendingTrigger = nil
+            let snapshot = capture(at: Date(), anchor: now, end: now, trigger: sample)
+            enqueue(snapshot, session: session)
+            return
+        }
+        guard sample.wall > Self.slowKey, pendingTrigger == nil, pendingWrites == 0,
+              Self.cooldownElapsed(since: lastAutomatic, now: now) else { return }
         let captured = Date()
         lastAutomatic = now
         pendingTrigger = sample
@@ -150,11 +162,16 @@ final class LatencyDiagnostics {
     func save(at now: UInt64 = DispatchTime.now().uptimeNanoseconds,
               completion: ((Result<URL, Error>) -> Void)? = nil) -> SaveRequest {
         guard enabled else { return .disabled }
-        guard !writePending, pendingTrigger == nil else { return .busy }
+        guard pendingWrites == 0, pendingTrigger == nil else { return .busy }
         let snapshot = capture(at: Date(), anchor: now, end: now, trigger: nil)
         guard !snapshot.samples.isEmpty else { return .noData }
         enqueue(snapshot, session: session, completion: completion)
         return .accepted
+    }
+
+    private static func cooldownElapsed(since last: UInt64?, now: UInt64) -> Bool {
+        guard let last else { return true }
+        return now >= last && now - last >= window
     }
 
     private func capture(at captured: Date, anchor: UInt64, end: UInt64, trigger: Sample?) -> Snapshot {
@@ -170,14 +187,14 @@ final class LatencyDiagnostics {
     }
 
     private func enqueue(_ snapshot: Snapshot, session: UUID, completion: ((Result<URL, Error>) -> Void)? = nil) {
-        writePending = true
+        pendingWrites += 1
         writer.async { [self] in
             let result = Result { try Self.write(snapshot, session: session, to: directory) }
             if case let .failure(error) = result {
                 logger.error("Could not save latency snapshot (code \((error as NSError).code)).")
             }
             DispatchQueue.main.async { [self] in
-                writePending = false
+                pendingWrites -= 1
                 completion?(result)
             }
         }

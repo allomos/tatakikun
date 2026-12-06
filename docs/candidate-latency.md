@@ -112,7 +112,11 @@ The optional diagnostics build includes **Latency Diagnostics** in the input
 menu. The menu also shows the application version and diagnostics build number.
 Enable diagnostics before testing. A key callback over 50 ms saves a snapshot
 with the prior 30 seconds and the next two seconds, at most once per 30 seconds
-automatically. **Save Last 30 Seconds** saves the history on demand and reports
+automatically. A callback over 500 ms captures its row and the preceding
+history as soon as the callback completes, with a separate 30-second cooldown
+for stalls. It replaces any ordinary slow-key capture waiting for follow-up
+events, restarts the ordinary cooldown, and queues the CSV behind any write
+already in progress. **Save Last 30 Seconds** saves the history on demand and reports
 the local file path, an empty history, an in-progress capture, or a write error. The reports are CSV files under
 `~/Library/Application Support/Tatakikun/Latency Diagnostics`. Once written,
 they stay there until replaced by newer snapshots. The five newest are kept,
