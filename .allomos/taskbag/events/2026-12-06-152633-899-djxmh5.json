@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T15:26:33Z",
+  "by": "codex/a02-humble627",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A02-humble627",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf2-9ba2-76b2-a2cd-0d0e1a5dd1ed",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "from": [
+        "AI decisions to review"
+      ],
+      "to": [
+        "AI decisions to review",
+        "locally verified by agent"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "fb1cdb3e9e09c5765b0b87158e4fa318e185294a48d5dd3fd46ac6741cfe2910",
+    "value": "cdf1dc9f214a4dd32ac101d36913dbfcbff0d99f28419437da0ced7aad7b6a9ebca1e274204492e87c173c468073b914c7942a7d6cf099739ae7e0658575300f"
+  }
+}
