@@ -54,6 +54,6 @@ try {
 }
 foreach ($lang in 'en', 'zh', 'ja') {
     New-Item -ItemType Directory -Force "$Output/packs/$lang" | Out-Null
-    Copy-Item "$Packs/$lang/*" "$Output/packs/$lang" -Force
+    Copy-Item "$Packs/$lang/$lang.ttkd", "$Packs/$lang/LICENSE.txt" "$Output/packs/$lang" -Force
 }
 Copy-Item "$PSScriptRoot/install.ps1", "$PSScriptRoot/README.md" $Output -Force
