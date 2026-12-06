@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-06T14:33:14Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A01-09",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "ready",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "codex-a01-09"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "codex",
+        "by": "codex-a01-09",
+        "folder": ".",
+        "id": "01a24bc5-a415-70b0-b552-0384af576641",
+        "kind": "terminal",
+        "monitored": true
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "codex/a01-09-windows"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "522ca57f74ce852215c27842b73faac0467f96dc7cbfd12cc011baa9b6308ada",
+    "value": "2e968dbcc4a98dfe4925e1e8456021fe3dc0f90eb354f8dc7ee53e081bf2b5e1be2ab22e6fa563bc4ef264f6a67982c653072321116b230b1406359668b5310a"
+  }
+}

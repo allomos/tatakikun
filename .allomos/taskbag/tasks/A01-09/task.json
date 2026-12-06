@@ -1,8 +1,22 @@
 {
   "area": "A01",
   "handoff_note": "Engine decided by the person 2026-10-22: stay with Swift everywhere (option a); switch the engine to FoundationEssentials (A02-mantle732); check the Android build and size (A02-island506) and the Windows build via GitHub Actions plus a GitHub pre-release the person tests on their own Windows PC, since there is no Windows VM (A02-pit507). If either check fails badly, switch to Rust for all platforms, not Kotlin. Person said: do not implement now.",
+  "heartbeat": {
+    "at": "2026-12-06T14:33:14Z",
+    "busy_until": "2026-12-06T14:53:14Z",
+    "by": "codex-a01-09"
+  },
+  "holder": "codex-a01-09",
   "id": "A01-09",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "codex",
+    "by": "codex-a01-09",
+    "folder": ".",
+    "id": "01a24bc5-a415-70b0-b552-0384af576641",
+    "kind": "terminal",
+    "monitored": true
+  },
+  "state": "in_progress",
   "title": "Windows 版:在 Windows 上用 Tatakikun 输入英中日混合候选"
 }
