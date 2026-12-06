@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T15:24:47Z",
+  "by": "codex/a02-humble627",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A02-humble627",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf2-9ba2-76b2-a2cd-0d0e1a5dd1ed",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "超过 500 毫秒的按键在回调结束时立即固定最近 30 秒的明细，并排队后台写入；同类快照单独冷却 30 秒。它替换仍在等待后续事件的普通自动快照并重启普通冷却，使关键按键先被保留。CSV 继续使用 format=2 和现有触发标记。"
+    },
+    {
+      "field": "labels",
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "62335c8d32a43055c2d4b9191a30472d805568dac6d615a5fc6cb23282a4fa94",
+    "value": "617e79f73ff0784d9acad4e00d7f18878c35dc7009297cb794af083ef0308763761666eb2bd61161971c325f06a6f6f9d33dd8751f61d949b191f6a2ef8f1601"
+  }
+}
