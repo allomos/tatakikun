@@ -6,6 +6,7 @@
   ],
   "handoff_note": "单字筛选只剩一行时仍能直接关闭；已合并并推送 master。可在演示窗口用 computer 复核，约 2 分钟，重点检查再点一次就恢复多行候选。已复跑 139 项测试，全部通过；另检查了展开、收起和关闭三个离屏状态。实际输入法手点待人工检查。代码提交 09e4ae6，合并提交 de4df37。iOS/Android 界面任务 A04-mule860 已就绪。",
   "holder": "codex/a04-mint923-single-row",
+  "human_check_steps": "约 2 分钟，最重要的是第 2 步，检查候选只剩一行时，仍能关闭单字模式并恢复完整候选。\n\n1. 在 macOS 演示窗口输入 `computer` 并按 ↓ 展开，确认有多行候选。点击「单字」后，应只剩一行，蓝色按钮仍在。\n2. 直接再点一次「单字」，确认按钮变灰，多行候选立即恢复，输入仍是 `computer`。\n3. 再开启「单字」，按 ↑ 收起面板。确认只剩一行时蓝色按钮仍可点击关闭。\n\n在仓库根目录用 `swift build` 构建，再用 `TATAKIKUN_PACKS=build/packs .build/debug/Tatakikun --demo` 启动演示窗口。\n",
   "id": "A04-mint923",
   "iteration": "I05",
   "labels": [
@@ -19,6 +20,7 @@
     "id": "01a24bb2-481c-7f81-8488-b2802920d22c",
     "kind": "desktop"
   },
-  "state": "in_progress",
-  "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选"
+  "state": "done",
+  "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选",
+  "without_human_check": "已验证 139 项单元测试和三种离屏状态；已安装输入法中的实际鼠标点击留待人工验收。"
 }
