@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-06T15:31:39Z",
+  "by": "codex/a02-token706",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "已读前置任务并定位快照写入和组词计时入口。现有 format 2 尚无仓库内读取器。运行模式为安静模式，由发起监测的人在本会话启动时选定。先用本机进程验证可采集的诊断信号，再提交保留旧列的 format 3 提案供批准。工作分支 codex/a02-token706。",
+      "to": "已验证这台 Mac 能用线程状态和 CPU 时间区分受控的等待与计算。请批准保留旧列、在尾部追加诊断列的 CSV format 3，然后接着实现。运行模式为安静模式，由发起监测的人在本会话启动时选定。format 2 快照测试通过，普通 release 构建通过且二进制无诊断菜单、偏好和 CSV 标记。诊断探针中，约 608 毫秒主动等待只消耗约 0.17 毫秒主线程 CPU，48 次均采到等待；约 600 毫秒忙循环消耗约 599 毫秒主线程 CPU，进程时钟约 600 毫秒，proc_pid_rusage 的 CPU 增量约 14 毫秒。未复现真实 CPU 争用或换页；Mach 的 RUNNING 同时包含正在执行与可运行，进程级 page-in 只作相关证据，无法唯一归因时应标未知。批准后在诊断条件编译内，在 compose 边界对 CLOCK_PROCESS_CPUTIME_ID、proc_pid_rusage 的 page-in/读取字节做差，并用后台有界取样补充主线程状态，失败或样本不足留空；保留现有 file/ring 上限和触发规则。需补 format 2 与 3 解析回归、慢键分类和普通版排除检查。工作树 .worktrees/a02-token706，分支 codex/a02-token706，无应用代码改动。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex/a02-token706"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "0e49fc0412f2f08bef2db91756e05c77079f59744ecbc977540add16b0b00cd1",
+    "value": "1069f7c92bf1d47826725bb1b13c1562a9a45ab3c0b39e6db15a2d6588d61ca56337e5d4c9a395f6d9a8392a35b27aed7bef71b931ae2ea125e984033d4a4202"
+  }
+}
