@@ -8,6 +8,9 @@
   "holder": "claude/a02-ray988-close",
   "id": "A02-ray988",
   "iteration": "I05",
+  "labels": [
+    "locally verified by human"
+  ],
   "session": {
     "agent": "claude-code",
     "app_session_id": "local_b4caf133-b4f5-42ca-b142-fce46e815433",
