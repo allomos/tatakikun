@@ -4,7 +4,7 @@
   "folders": [
     "tatakikun"
   ],
-  "handoff_note": "单字模式已做完并合并进 master：候选面板展开时右上角有\"单字\"按钮，点一下候选只剩单字（中文单个汉字；日语单个汉字，加上正好是一个汉字读音的假名，如 ほん／ホン＝本），再点一下恢复完整候选；输入字母、面板展开状态和高亮都保持。你要做的只有一件事：按检查步骤（见任务的检查步骤，约 3 分钟）在演示窗口里试一遍，重点看日语那条口径是不是你要的（第 3 步），尤其确认 にほん 这类两字连读假名被滤掉是否符合预期。真实输入法里的手点没有做（要安装到本机），已用 --without-human-check 结束，等你的检查。改动在引擎层，iOS/Android 的界面按钮没做（引擎层已就绪，建议另开一个任务）。技术细节：分支 claude/a04-mint923（提交 3eb41d9、6e7792a）已合并为 2d09e07 并推送 origin/master；核心文件 Sources/TatakikunCore/SingleCharacter.swift、Engine.singleCharacterOnly、Composer.toggleSingleCharacter()、CandidatePanel.swift；swift test 138 个通过、0 失败、0 跳过（合并后重跑确认）。截图在 /Users/wanghui/coding/tatakikun-wt/cache/screenshots/A04-mint923/。",
+  "handoff_note": "单字筛选只剩一行时仍能直接关闭；已合并并推送 master。可在演示窗口用 computer 复核，约 2 分钟，重点检查再点一次就恢复多行候选。已复跑 139 项测试，全部通过；另检查了展开、收起和关闭三个离屏状态。实际输入法手点待人工检查。代码提交 09e4ae6，合并提交 de4df37。iOS/Android 界面任务 A04-mule860 已就绪。",
   "holder": "codex/a04-mint923-single-row",
   "id": "A04-mint923",
   "iteration": "I05",
