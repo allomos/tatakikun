@@ -5,19 +5,19 @@
     "tatakikun"
   ],
   "handoff_note": "单字模式已做完并合并进 master：候选面板展开时右上角有\"单字\"按钮，点一下候选只剩单字（中文单个汉字；日语单个汉字，加上正好是一个汉字读音的假名，如 ほん／ホン＝本），再点一下恢复完整候选；输入字母、面板展开状态和高亮都保持。你要做的只有一件事：按检查步骤（见任务的检查步骤，约 3 分钟）在演示窗口里试一遍，重点看日语那条口径是不是你要的（第 3 步），尤其确认 にほん 这类两字连读假名被滤掉是否符合预期。真实输入法里的手点没有做（要安装到本机），已用 --without-human-check 结束，等你的检查。改动在引擎层，iOS/Android 的界面按钮没做（引擎层已就绪，建议另开一个任务）。技术细节：分支 claude/a04-mint923（提交 3eb41d9、6e7792a）已合并为 2d09e07 并推送 origin/master；核心文件 Sources/TatakikunCore/SingleCharacter.swift、Engine.singleCharacterOnly、Composer.toggleSingleCharacter()、CandidatePanel.swift；swift test 138 个通过、0 失败、0 跳过（合并后重跑确认）。截图在 /Users/wanghui/coding/tatakikun-wt/cache/screenshots/A04-mint923/。",
+  "holder": "codex/a04-mint923-single-row",
   "id": "A04-mint923",
   "iteration": "I05",
   "labels": [
     "AI decisions to review"
   ],
   "session": {
-    "agent": "claude-code",
-    "app_session_id": "local_932c8efb-b248-4612-a91b-4fd217acca4d",
-    "by": "claude/a04-mint923",
+    "agent": "codex",
+    "by": "codex/a04-mint923-single-row",
     "folder": ".",
-    "id": "local_932c8efb-b248-4612-a91b-4fd217acca4d",
+    "id": "01a24bb2-481c-7f81-8488-b2802920d22c",
     "kind": "desktop"
   },
-  "state": "ready",
+  "state": "in_progress",
   "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选"
 }
