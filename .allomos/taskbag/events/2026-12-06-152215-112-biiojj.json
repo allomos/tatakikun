@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-06T15:22:15Z",
+  "by": "codex/a02-humble627",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A02-humble627",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf2-9ba2-76b2-a2cd-0d0e1a5dd1ed",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "ready",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "codex/a02-humble627"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "codex",
+        "by": "codex/a02-humble627",
+        "folder": ".",
+        "id": "01a24bf2-9ba2-76b2-a2cd-0d0e1a5dd1ed",
+        "kind": "terminal",
+        "monitored": true
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "codex/a02-humble627"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "d0b9ac31cc292abb4c78349d4d33a7bbab706b04747429eb51856a6184c6afd3",
+    "value": "61367281036eea24c57ca1415309f77d4b9fe6047fdba11c2ba920e174c7d1df14102bf8753bb2b5d96f30525fe75ecb13ba5902f31688b530a1db3602bda00a"
+  }
+}

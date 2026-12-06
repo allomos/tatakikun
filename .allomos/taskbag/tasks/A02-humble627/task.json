@@ -4,8 +4,22 @@
   "folders": [
     "tatakikun"
   ],
+  "heartbeat": {
+    "at": "2026-12-06T15:22:15Z",
+    "busy_until": "2026-12-06T15:42:15Z",
+    "by": "codex/a02-humble627"
+  },
+  "holder": "codex/a02-humble627",
   "id": "A02-humble627",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "codex",
+    "by": "codex/a02-humble627",
+    "folder": ".",
+    "id": "01a24bf2-9ba2-76b2-a2cd-0d0e1a5dd1ed",
+    "kind": "terminal",
+    "monitored": true
+  },
+  "state": "in_progress",
   "title": "一次超过 500 毫秒的卡顿一定留下一份可查的快照"
 }
