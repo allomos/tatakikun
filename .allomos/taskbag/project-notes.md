@@ -36,6 +36,10 @@ What every session must know, whatever its task. Keep it short, and change lines
 - Two sessions on one emulator clash: installing an APK replaces the other session's build mid-test (seen 2026-10-23). Pixel_7_API_34 was not started with `-read-only`, so a second copy of it cannot run; a second AVD, Pixel_7_API_34_b (same image), runs beside it: `~/Library/Android/sdk/emulator/emulator -avd Pixel_7_API_34_b -no-window -port 5556 &`, then `ANDROID_SERIAL=emulator-5556` for adb and `scripts/test-android.sh` (with two emulators up, plain `adb` refuses to pick one).
 - History: the taskbag written by the earlier Allomos (format allomos/4), with its event history (`events/`) and its original handoffs, is in Git commit `0c234fb21e7835fca72d2150e0ea1debbc20f0c8` (`git show 0c234fb:.allomos/taskbag/`); it was moved into this taskbag on 2026-10-22 (docs/allomos-conversion.md).
 
+## File size check
+
+- `SourceSizeTests` runs with `swift test` (`swift test --filter SourceSizeTests` on its own). It applies the taskbag's source-file limit, or 1,000 lines by default, and records the remaining exception for the iOS keyboard view. Lower the baseline as the file shrinks.
+
 ## Repositories
 
 Where the code and this taskbag are kept online, one list item each, so an agent working from a
