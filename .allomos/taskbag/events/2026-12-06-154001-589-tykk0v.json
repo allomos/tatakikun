@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-06T15:40:01Z",
+  "by": "codex-name434",
+  "via": "alm",
+  "command": "done",
+  "kind": "task",
+  "id": "A04-name434",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bfb-9da5-7d21-a450-a4c32fb069dd",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "done"
+    },
+    {
+      "field": "without_human_check",
+      "to": "截图和本机 AppKit 演示输入已验证，当前会话无可用桌面显示，真实深色宿主窗口仍需人工复核。"
+    },
+    {
+      "field": "human_check_steps",
+      "to": "约 3 分钟。最重要的一步是在深色终端或编辑器中按两次 ↓，确认第二行选中的不完全匹配候选词、序号、语言标签和右上角「↑ 收起 Esc」都清晰。\n\n1. 在带有本次修复的 Mac 构建中切到 Tatakikun。在系统浅色外观下，把终端或编辑器的编辑区设为深色，输入 nihao，不要提交。检查顶部输入串、「↓ 更多」、第一行候选词、编号和语言标签。\n2. 按一次 ↓ 展开，再按一次 ↓ 选中第二行，检查候选词和提示。按 Esc 收起，再按 1，确认提交「你好」。\n3. 切到系统深色外观，在深色窗口重复前两步，再用浅色窗口检查同样的收起和展开状态。\n"
+    },
+    {
+      "field": "exception",
+      "to": {
+        "id": "ex-gnuc6y",
+        "kind": "without_human_check",
+        "why": "截图和本机 AppKit 演示输入已验证，当前会话无可用桌面显示，真实深色宿主窗口仍需人工复核。"
+      }
+    },
+    {
+      "field": "reason",
+      "to": "截图和本机 AppKit 演示输入已验证，当前会话无可用桌面显示，真实深色宿主窗口仍需人工复核。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "bf5ba243a5ecba46bf2c4d2b984903237516024184e80a9fc2c3cbec1f1b1ab5",
+    "value": "be2b15c13661d5be87aa96208d170cf445374e033bde402acf3c7416c3da8c70b68fd10e38da8fd27e0fd737245715089ca80bc8f83865d8e48f2a631f863b05"
+  }
+}
