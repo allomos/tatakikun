@@ -2,7 +2,7 @@
   "area": "A01",
   "handoff_note": "Windows ARM64 安装包已构建、安装，Swift 候选和学习通过测试；正在核对和 macOS 的候选次序并准备合入。批准者只需在有桌面的 Windows 机器里检查 Win+Space、记事本和浏览器的实机输入。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。Windows 11 ARM64 测试虚拟机已启动，SSH 会话没有活动桌面。工作分支 codex/a01-09-windows。",
   "heartbeat": {
-    "at": "2026-12-06T15:00:39Z",
+    "at": "2026-12-06T15:00:42Z",
     "busy_until": "2026-12-06T15:12:39Z",
     "by": "codex-a01-09",
     "doing": "ARM64 的全部测试已通过，核对 x64 自动构建和安装产物",
@@ -12,7 +12,8 @@
   "id": "A01-09",
   "iteration": "I05",
   "labels": [
-    "AI decisions to review"
+    "AI decisions to review",
+    "locally verified by agent"
   ],
   "session": {
     "agent": "codex",
