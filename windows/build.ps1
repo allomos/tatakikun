@@ -35,9 +35,12 @@ if (-not $runtime) { throw "Could not locate the Swift runtime next to $swift." 
 Copy-Item "$($runtime.FullName)/*.dll" $Output -Force
 # Swift links the dynamic VC runtime. Package its architecture-matched redistributable DLLs
 # so the input method also works on a PC without developer tooling.
-$crt = Join-Path $env:VCToolsRedistDir "$env:VSCMD_ARG_TGT_ARCH/Microsoft.VC143.CRT"
-if (-not (Test-Path "$crt/vcruntime140.dll")) { throw "Could not locate the Visual C++ Redistributable in $crt." }
-Copy-Item "$crt/*.dll" $Output -Force
+$redist = Join-Path $env:VCToolsRedistDir $env:VSCMD_ARG_TGT_ARCH
+$crt = Get-ChildItem $redist -Directory -Filter 'Microsoft.VC*.CRT' | Where-Object {
+    Test-Path (Join-Path $_.FullName 'vcruntime140.dll')
+} | Sort-Object Name -Descending | Select-Object -First 1
+if (-not $crt) { throw "Could not locate the Visual C++ Redistributable in $redist." }
+Copy-Item "$($crt.FullName)/*.dll" $Output -Force
 
 $work = Join-Path ([IO.Path]::GetTempPath()) ('tatakikun-build-' + [guid]::NewGuid())
 New-Item -ItemType Directory $work | Out-Null
