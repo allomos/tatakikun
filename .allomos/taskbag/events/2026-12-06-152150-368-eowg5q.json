@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-06T15:21:50Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A01-09",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "Windows x64 的引擎测试通过，已修正新版 Visual Studio 的运行库目录识别，正在重跑打包。批准者暂时不用操作。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。修正合并提交 0443030，工作流运行号 47665222328；ARM64 虚拟机将复检打包脚本后关机。",
+      "to": "Windows 输入法已合入 master，x64 和 ARM64 安装包均已生成并校验。批准者约花 5 分钟，在 Windows 桌面按检查步骤用记事本和 Edge 核对 Win+Space 切换、候选面板、上屏和学习。两种架构的 142 项引擎测试均通过，ARM64 另通过安装、COM 加载和注销。虚拟机无活动桌面，已关机，未取得桌面截图。macOS 沙箱中仍有与基线相同的 36 项失败，新桥接测试通过。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。合并提交 24bdc02 与 0443030，x64 工作流 47665222328，工作区 build 下保存了两个安装包。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex-a01-09"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "72e828c6a94d40780d124b9a4cd6592e4d0c475759417e02a087f960ff8c1d5b",
+    "value": "b878ada79082e78803e5a5174ca68dd07a05d4ba3518cf2a4553680976ad007b7635f9d2d9dece08e80c3a21b9b92dcfe536b2bcc097796fcf96763523dda70f"
+  }
+}
