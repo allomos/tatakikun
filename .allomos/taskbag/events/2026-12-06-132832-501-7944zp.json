@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T13:28:32Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "日语口径已获批准者确认（2026-12-06，本人回复\"就是我要的\"）：假名候选只保留正好是一个汉字读音的那些（ほん／ホン＝本 保留，とう＝等/当/東 保留），两个汉字连读的假名算词、滤掉（にほん、には 不保留）；符号（maru → ○）不算单字。后续改动按这个口径，不要放宽。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "a52b420f8f0237c95a79841fb59d59869b1df87b06d03de809621d8f053047ed",
+    "value": "0a4244605bc28e4c561a0d6bce35014ca1d4248c8b01e696186212a7e900f8117d7f1c205319fd808d7229c6d9c874e23c69edd393760f11b44d9839da037803"
+  }
+}
