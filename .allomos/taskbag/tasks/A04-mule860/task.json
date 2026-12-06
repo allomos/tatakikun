@@ -4,8 +4,22 @@
   "folders": [
     "tatakikun"
   ],
+  "heartbeat": {
+    "at": "2026-12-06T14:22:08Z",
+    "busy_until": "2026-12-06T14:42:08Z",
+    "by": "codex-mule860"
+  },
+  "holder": "codex-mule860",
   "id": "A04-mule860",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "codex",
+    "by": "codex-mule860",
+    "folder": ".",
+    "id": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "kind": "terminal",
+    "monitored": true
+  },
+  "state": "in_progress",
   "title": "iOS 和 Android 键盘可在候选面板切换单字模式"
 }

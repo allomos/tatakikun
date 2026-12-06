@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-06T14:22:08Z",
+  "by": "codex-mule860",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "ready",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "codex-mule860"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "codex",
+        "by": "codex-mule860",
+        "folder": ".",
+        "id": "01a24bbb-8bc8-7941-ad7e-e76d0421017c",
+        "kind": "terminal",
+        "monitored": true
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "codex/mule860"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "8819430bc6c08c7551722343714eb67665d69532a347440aaa526e42eb266c4c",
+    "value": "653a2efddfceff79f5b3feea2be2c7605a3673421007fd1cf4176fb526bca49dbe762bae95d195f510e3ee4a190408bffdce358fe862a8789c02b84e4197400b"
+  }
+}
