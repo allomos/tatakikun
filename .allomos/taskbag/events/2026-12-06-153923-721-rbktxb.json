@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T15:39:23Z",
+  "by": "codex-name434",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A04-name434",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bfb-9da5-7d21-a450-a4c32fb069dd",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "to": [
+        "locally verified by agent"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "fa7e93b28303dc53a1d82b9871da3e7e233e434e6dbe7d425c06c5a4a062879f",
+    "value": "c2fc501432222d6d1f11bff3140a582171b3635bbd7fe967bdd0fda5296cbef0d15c3dca033cc49b0e45712efd4f79b9b7f1e0b4250e30db0f6d355fe3d08507"
+  }
+}
