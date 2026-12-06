@@ -5,12 +5,9 @@
     "tatakikun"
   ],
   "handoff_note": "单字模式已做完并合并进 master：候选面板展开时右上角有\"单字\"按钮，点一下候选只剩单字（中文单个汉字；日语单个汉字，加上正好是一个汉字读音的假名，如 ほん／ホン＝本），再点一下恢复完整候选；输入字母、面板展开状态和高亮都保持。你要做的只有一件事：按检查步骤（见任务的检查步骤，约 3 分钟）在演示窗口里试一遍，重点看日语那条口径是不是你要的（第 3 步），尤其确认 にほん 这类两字连读假名被滤掉是否符合预期。真实输入法里的手点没有做（要安装到本机），已用 --without-human-check 结束，等你的检查。改动在引擎层，iOS/Android 的界面按钮没做（引擎层已就绪，建议另开一个任务）。技术细节：分支 claude/a04-mint923（提交 3eb41d9、6e7792a）已合并为 2d09e07 并推送 origin/master；核心文件 Sources/TatakikunCore/SingleCharacter.swift、Engine.singleCharacterOnly、Composer.toggleSingleCharacter()、CandidatePanel.swift；swift test 138 个通过、0 失败、0 跳过（合并后重跑确认）。截图在 /Users/wanghui/coding/tatakikun-wt/cache/screenshots/A04-mint923/。",
-  "holder": "claude/a04-mint923",
-  "human_check_steps": "在候选词面板展开以后，右上角会多出一个\"单字\"按钮，点一下候选就只剩单字；请重点确认日语那一例（本 / ほん / ホン）是不是你想要的口径。全程约 3 分钟，最要紧的是第 3 步。\n\n## 检查步骤（约 3 分钟；第 3 步最重要）\n\n1. 打开演示窗口（不用安装输入法）。在终端里：\n\n   ```\n   cd /Users/wanghui/coding/tatakikun\n   swift build\n   TATAKIKUN_DICT=build/dict .build/debug/Tatakikun --demo\n   ```\n\n   （别不带 `--demo` 直接跑 `.build/release/Tatakikun`，那会变成第二个输入法服务 —— 项目说明里记着这条。）\n\n2. 在演示窗口的输入框里输入 `nihao`，按 ↓ 展开候选面板：右上角应出现\"单字\"按钮（灰底描边＝未开启）。点它一下：按钮变蓝色实心＝已开启，候选只剩单个汉字（你、呢、尼、逆…），\"你好\"\"你号\"\"にはお\"都不见了；这一行最后一个是原文 `nihao`（保留原文是为了按空格还能直接打出字母）。\n\n3. **（最重要）日语口径**：输入 `hon`，按 ↓，点\"单字\"：应看到 `本`、`ほん`、`ホン` 三个都还在（ほん／ホン 是本 的单字读音，所以算单字候选），`本文`、`日本語` 这类多字词都不在。再看反例：输入 `nihao` 开单字时，`にはお` 应被滤掉（它不是任何一个单字的读音）。如果你希望にほん 这种\"两个汉字连读的假名\"也保留，告诉我，改判定口径很小。\n\n4. 再点一次按钮（回到灰色描边）：候选恢复完整，`你好` 回到第一位；面板仍展开、`nihao` 这几个字母还在、高亮仍在你原来选的那个候选上。\n\n5. 按 Esc 收起面板或上屏一个候选之后，模式应保持开着（有意设计：单字模式是粘的，直到再点一次关闭；收起面板时右上角提示里会带上\"单字\"两字，免得你以为它自己关了）。\n\n想在本机真的输入法里试：`scripts/install.sh`（注意：会杀掉正在运行的 Tatakikun，VS Code / Slack 这类 Electron 应用要 ⌘Q 重开才接得上）。\n\n## 技术细节\n\n- 分支 `claude/a04-mint923`，提交 `3eb41d9`、`6e7792a`，合并提交 `2d09e07`（已推送 origin/master）。\n- 核心：`Sources/TatakikunCore/SingleCharacter.swift`（单字判定）、`Engine.singleCharacterOnly`、`Composer.toggleSingleCharacter()`（切换时保留已输入字母、展开状态与高亮）。\n- 界面：`Sources/Tatakikun/CandidatePanel.swift`（\"单字\"按钮的位置与状态色）、`InputController.swift`、`DemoWindow.swift`（演示窗口也接上了按钮）。\n- 检查已跑：`swift test` 138 个通过、0 失败、0 跳过（新增 `Tests/TatakikunCoreTests/SingleCharacterTests.swift` 8 个，覆盖中文单字、日语单字汉字与其假名读音、假名不算单字的反例、原文保留、符号滤除、开关还原、面板切换、连续选单字）。\n- 截图（未开启 / 中文开启 / 日语开启）：`/Users/wanghui/coding/tatakikun-wt/cache/screenshots/A04-mint923/`；也可以用 `Tatakikun --snapshot hon x.png keys=down,single` 随时重画。\n",
   "id": "A04-mint923",
   "iteration": "I05",
   "labels": [
-    "locally verified by agent",
     "AI decisions to review"
   ],
   "session": {
@@ -21,7 +18,6 @@
     "id": "local_932c8efb-b248-4612-a91b-4fd217acca4d",
     "kind": "desktop"
   },
-  "state": "done",
-  "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选",
-  "without_human_check": "界面与判定已用自动化测试（138 个通过）与离屏截图验证，并接上了演示窗口；真实输入法里的手点需要安装到本机（scripts/install.sh 会重启输入法并影响 Electron 应用），留给审批人按 /tmp 的检查步骤确认。"
+  "state": "ready",
+  "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选"
 }
