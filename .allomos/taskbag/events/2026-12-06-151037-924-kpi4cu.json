@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-06T15:10:37Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A01-09",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "Windows 输入法已合入主分支。ARM64 安装、注销和 142 项测试通过，剩下的是工作流的 x64 产物以及桌面中的人工检查。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。合并提交 24bdc02。Windows 工作流运行号 47663947054；本机已保存 build/tatakikun-ime-windows-arm64.zip，虚拟机已关机。",
+      "to": "Windows x64 的引擎测试通过，已修正新版 Visual Studio 的运行库目录识别，正在重跑打包。批准者暂时不用操作。运行模式：安静模式，由启动换肩监测的人于 2026-12-06 选择。修正合并提交 0443030，工作流运行号 47665222328；ARM64 虚拟机将复检打包脚本后关机。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex-a01-09"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "7f9d005780723bdce8107aaab2a11134a7c73a4686f3f13dff050f9ee2e93929",
+    "value": "7f8911fd13b8598e04b0313871ee65bfd610224dea77b692712c203efcaf6baa164953bcedfe1a73055b57faefe4bbb45c39bebe4b332a927105cb869fcdc201"
+  }
+}
