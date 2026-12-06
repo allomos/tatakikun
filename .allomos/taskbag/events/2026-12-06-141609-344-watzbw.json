@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-06T14:16:09Z",
+  "by": "codex/a04-mint923-single-row",
+  "via": "alm",
+  "command": "add task",
+  "kind": "task",
+  "id": "A04-mule860",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bb2-481c-7f81-8488-b2802920d22c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "title",
+      "to": "iOS 和 Android 键盘可在候选面板切换单字模式"
+    },
+    {
+      "field": "area",
+      "to": "A04"
+    },
+    {
+      "field": "folders",
+      "to": [
+        "tatakikun"
+      ]
+    },
+    {
+      "field": "difficulty",
+      "to": 4
+    },
+    {
+      "field": "state",
+      "to": "backlog"
+    },
+    {
+      "field": "description",
+      "to": "**目标**\n在 iOS 和 Android 键盘的展开候选面板加入“单字”切换按钮，复用 A04-mint923 的筛选规则。\n\n**验收**\n- 两端展开候选面板都能看到“单字”按钮，点击可开启、关闭，并清楚显示当前状态。\n- 开启后保留中文单个汉字、日语单个汉字及词库中恰好对应单个汉字的假名读音。保留原输入作兜底；关闭后恢复正常候选。\n- 切换保留正在输入的内容。筛选后或继续输入时，即使只剩一行，也能关闭模式。上屏后模式按 macOS 的约定保持开启，直到手动关闭。\n- 两端均构建通过，并用自动化覆盖筛选与开关状态。记录两端界面的验证结果。\n\n**备注**\n复用现有引擎；Android 按需补齐桥接。iOS 改动须遵守项目的文件行数上限。\n"
+    },
+    {
+      "field": "base_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "3f5a58904027c711dfc03767f60ea72b7842e5ca2a9a7dfa4ceef59ef38378d9",
+    "value": "51ccf032f8bc75ed7b2a0beb5970e8492d320afcce88b824d384e4cc81453c493bee7b75262c2807a5662f29ebb7ca4cb1cc1ce7e3314e539e1f0ab38ec7a509"
+  }
+}
