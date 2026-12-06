@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-06T15:21:47Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A01-09",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "TSF 用原生 DLL 接入现有 Swift 引擎。x64 与 ARM64 各带本机运行库和相同三套词库，学习按 Windows 用户保存在本地。同一应用切换输入法时释放键盘状态，Swift 库随宿主进程退出，以避免卸载后的崩溃。",
+      "kind": "principle"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "ba55c133bff8dc7a17f4955144755d4b02040e2c511e34cb8db4436b76dc14ee",
+    "value": "bb5f25d1a4d879409cd211adef5099c8f43633dc4a75cd2c4ea56d8b802e5834adbedd9d2a061d5515dae11ce12c3c5de276f8c0b84dc6fb3eaf2dbc1d4b2305"
+  }
+}
