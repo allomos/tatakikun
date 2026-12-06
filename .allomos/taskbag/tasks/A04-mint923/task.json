@@ -1,0 +1,11 @@
+{
+  "area": "A04",
+  "difficulty": 4,
+  "folders": [
+    "tatakikun"
+  ],
+  "id": "A04-mint923",
+  "iteration": "I05",
+  "state": "backlog",
+  "title": "展开候选词面板时可切换“单字”模式，仅显示中文及日语单字相关候选"
+}

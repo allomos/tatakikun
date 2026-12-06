@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-06T01:11:49Z",
+  "via": "alm",
+  "command": "plan",
+  "kind": "task",
+  "id": "A04-mint923",
+  "actor": {
+    "person": "p-ug6c2u"
+  },
+  "changes": [
+    {
+      "field": "iteration",
+      "to": "I05"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f6a8bab50af775b6102ecb64a99f5104622c44677c974e7ce7903d17520b520c",
+    "value": "73a4bc3423e2269e0aecd784bc7980c91293e84dcce731cfaf451dd33330abc9013112f1aa215a4e14d40c5ae7d84880fa1b2a5393eb86d935a2cf7ae5a9490a"
+  }
+}
