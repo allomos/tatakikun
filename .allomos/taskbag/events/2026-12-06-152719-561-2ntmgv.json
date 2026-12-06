@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-06T15:27:19Z",
+  "by": "codex/a02-humble627",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-humble627",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf2-9ba2-76b2-a2cd-0d0e1a5dd1ed",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "超过 500 毫秒的按键已能在回调结束时立即交给后台保存 CSV，定向检查已通过。接下来验证整套测试和两种发布构建，再合入。现在无需操作。运行模式：安静模式，由发起监测的人在本次任务启动时选定。工作分支 codex/a02-humble627。",
+      "to": "超过 500 毫秒的按键会在回调结束时固定明细并排入后台写盘，已合入远端 master。人工复核可用一次性的本机诊断测试版，在 TextEdit 触发一次停顿并按触发序号核对 CSV；自动验证已完成。真实输入法未重装。定向检查覆盖实际等待、compose/panel 数值、独立冷却、排队、保留上限；诊断和普通发布构建均通过，普通版无诊断标记。Swift 全量测试执行 142 项，任务分支与基础分支在同一位置出现相同的 36 处断言失败。运行模式：安静模式，由发起监测的人在本次任务启动时选定。功能提交 a3f4d81，合并提交 4f4f6aa。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex/a02-humble627"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "2ce8f780f8d9072e7986ede733b050bde00efda1db4ae1401e0447f9b6f65c92",
+    "value": "1c609a1a43563dada390664aea0aec3f3e09a473f7af562791aab16d3b8b1965dd2e7ab356f57b3a02f84d10b7cb46235074a1bf5763e7ec63e1abb4bec3d10a"
+  }
+}
