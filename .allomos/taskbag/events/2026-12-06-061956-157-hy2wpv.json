@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-06T06:19:56Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "单字模式已做完并合并进 master：候选面板展开时右上角有\"单字\"按钮，点一下候选只剩单字（中文单个汉字；日语单个汉字，加上正好是一个汉字读音的假名，如 ほん／ホン＝本），再点一下恢复完整候选；输入字母、面板展开状态和高亮都保持。你要做的只有一件事：按检查步骤（见任务的检查步骤，约 3 分钟）在演示窗口里试一遍，重点看日语那条口径是不是你要的（第 3 步），尤其确认 にほん 这类两字连读假名被滤掉是否符合预期。真实输入法里的手点没有做（要安装到本机），已用 --without-human-check 结束，等你的检查。改动在引擎层，iOS/Android 的界面按钮没做（引擎层已就绪，建议另开一个任务）。技术细节：分支 claude/a04-mint923（提交 3eb41d9、6e7792a）已合并为 2d09e07 并推送 origin/master；核心文件 Sources/TatakikunCore/SingleCharacter.swift、Engine.singleCharacterOnly、Composer.toggleSingleCharacter()、CandidatePanel.swift；swift test 138 个通过、0 失败、0 跳过（合并后重跑确认）。截图在 /Users/wanghui/coding/tatakikun-wt/cache/screenshots/A04-mint923/。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "claude/a04-mint923"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "0040bf99fb7b225fb1a4c63396881aba0e0bc8034e13b47a736f36d97145b56d",
+    "value": "26cb34771a7bc727c65b262e1bc91c2e41253ee2c8c148122fadee56a0dd769545389d78fcc51db827b97afb4b780c487a1f8f4c6db080121447f48dfdfde201"
+  }
+}

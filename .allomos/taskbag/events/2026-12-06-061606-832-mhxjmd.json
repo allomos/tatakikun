@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-06T06:16:06Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "单字模式的取舍口径：单个汉字（中／日）都留；日语里如果一个假名串正好是某个单字的读音（ほん、ホン 是 本 的读法）也算单字保留，两个汉字连读的假名（にほん＝日本）不算，滤掉；maru→○ 这类符号不算\"字\"，滤掉；英文和其它语言词滤掉；输入的字母原文始终留在末尾一个位置，按空格还能直接打出字母，不会走进死胡同。",
+      "kind": "visible"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "1db3366f93797355bec026c14352ce48c61316abfacbcdf149e0fd2acf478aaa",
+    "value": "016fc37dbcd40769c1046f7ab10c6f547a575e33cc389b2525ef0a4ee648e17ac96f6c3e563f9d3536110f216d066f259abdf233c4b410ceeaadec95646b6609"
+  }
+}

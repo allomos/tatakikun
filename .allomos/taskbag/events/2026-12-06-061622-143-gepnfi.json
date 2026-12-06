@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-06T06:16:22Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "平台范围：单字判定放在引擎层（TatakikunCore 的 SingleCharacter + Engine.singleCharacterOnly），所以三端都能用；这次只给 macOS 装了按钮（真实面板 + --demo 演示窗口），iOS / Android 的键盘界面没加。原因是 iOS 的 KeyboardView.swift 已经超过项目 1000 行上限（1201 行），加按钮要先拆分文件，Android 也要单独加一遍；引擎侧已就绪，加按钮是小活，建议另开任务。本任务没碰任何超限文件。",
+      "kind": "principle"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "236eb8fe7fb767050149932019c28954266541b50a7dde3542c35450dbdf026e",
+    "value": "32eb4b2581b23d765d3e30a945c66136b4819e2a57128c1c61c6b80831604c7b0ad625237f93a81662442f62c34c06332b609191cc0f7711c693cbc044926b08"
+  }
+}

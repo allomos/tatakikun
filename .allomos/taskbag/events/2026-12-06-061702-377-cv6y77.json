@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-06T06:17:02Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "classify",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "risk",
+      "to": "medium"
+    },
+    {
+      "field": "touches",
+      "to": []
+    },
+    {
+      "field": "reason",
+      "to": "用户会看到并点这个按钮（M3：措辞与外观需发布前审），且以 --without-human-check 结束、真实输入法里的手点留给审批人（M2）；不碰生产、不碰他人数据。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "2d59b2106064a633beffd1b713a0dfe4f2c2fa26fb623f67f4bdc0d7bf6d7e47",
+    "value": "cdf3812792034b176e213e7fe829ccf1662e34b3c0cc1151d0ad440d25c963e19f3ce50affecc8f056bdc3d229c9cbfcfa7151dcc56fe5601867ae0e23496406"
+  }
+}

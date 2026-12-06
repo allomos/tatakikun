@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T06:15:49Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "to": [
+        "locally verified by agent"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "ae00ee7a7429eb902d03611b2b61cbf7309b37032bff0d3ef094e8b2af062b56",
+    "value": "58d4313e9cae8e6618ecb739afebd897e6fa5b13fa29a4998561bbd986d0a1598397ba337c7915907a6e6b969816919c82b77e68886428944749e0f528cab50d"
+  }
+}

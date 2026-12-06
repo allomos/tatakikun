@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-06T06:15:57Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "候选面板展开时右上角出现\"单字\"按钮：开启是蓝色实心、关闭是灰底描边，一眼能看出状态；面板收起后按钮不显示，但右上角提示里带上\"单字\"两字，避免以为模式自己关了。位置与配色照面板原有的\"↑ 收起 Esc\"提示风格，不额外占高度。",
+      "kind": "visible"
+    },
+    {
+      "field": "labels",
+      "from": [
+        "locally verified by agent"
+      ],
+      "to": [
+        "locally verified by agent",
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "9ea31a61cb5d857bcba6b85e608805adbcee423d9f7433da5b33559bc75b4e16",
+    "value": "ad43264622310c2b7e2d7978c797ad39645c0c0f00507ad3ff35e08462567cdad8249e9463c02ba4ee2e0bc350f0ced7d59a13b6ded028b0ab209d3ec2405f00"
+  }
+}

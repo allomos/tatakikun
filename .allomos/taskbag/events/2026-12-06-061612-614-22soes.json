@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-06T06:16:12Z",
+  "by": "claude/a04-mint923",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-mint923",
+  "agent": "claude",
+  "actor": {
+    "session": "932c8efb-b248-4612-a91b-4fd217acca4d",
+    "model": "anthropic/magpie-3294878545",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "单字模式是\"粘\"的：上屏一个候选、按 Esc 收起面板、换一个输入框都保持开启，直到再点一次关闭；开关存在引擎上（同一 App 进程里所有输入框共用），切换时已输入的字母、面板展开状态和当前高亮都保留。这样连续挑单字时不用每字点一次。",
+      "kind": "principle"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "23c04e375f94bf0df1169c6df088e2be9c42d6f1c312bfe43ab75b0e8f3dbb94",
+    "value": "ec8beabdf68c2f8cfb1a2e441fb128656dc1fa2fbee07403a5040a4ef8aa19ca01ff59d644a54ae23eeffb48085042cecfcc4d0e0ffbf60639605353ca887f07"
+  }
+}
