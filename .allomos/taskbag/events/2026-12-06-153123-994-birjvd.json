@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T15:31:23Z",
+  "by": "codex/a02-token706",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "from": [
+        "AI decisions to review",
+        "基线验证通过，等待 CSV 格式批准"
+      ],
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "484f272523b34c4c332e04970f7f3188c997476a16fcee30441e2ad1fa38decb",
+    "value": "8de01455518f8fd77a0c4264b1eb4f5f483b0df4c298d6dcfa1f6f4af1d0c2c84bab4a934648da902db8f8c59e9180bf6a63aaed9011b028f148c28dcf54d30c"
+  }
+}
