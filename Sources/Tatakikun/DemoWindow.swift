@@ -71,11 +71,15 @@ final class DemoTextView: NSTextView {
     private func refreshPanel() {
         let start = markedRange().location
         let cursor = firstRect(forCharacterRange: NSRange(location: start, length: 0), actualRange: nil)
-        TatakikunApp.panel.show(composer, below: cursor) { [weak self] row, column in
+        TatakikunApp.panel.show(composer, below: cursor, onChoose: { [weak self] row, column in
             guard let self else { return }
             let update = self.composer.choose(row: row, column: column)
             if let text = update.commit { self.insertText(text, replacementRange: self.markedRangeOrSelection()) }
             self.refresh()
-        }
+        }, onToggleSingleCharacter: { [weak self] in
+            guard let self else { return }
+            self.composer.toggleSingleCharacter()
+            self.refresh()
+        })
     }
 }
