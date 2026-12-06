@@ -30,6 +30,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.ToggleButton
 
 /**
  * The Tatakikun keyboard, laid out like the Pixel's own keyboard (Gboard): a toolbar that turns into
@@ -45,6 +46,7 @@ class KeyboardView(context: Context, private val listener: Listener, private val
     interface Listener {
         fun onKey(kind: Int, char: Int = 0)
         fun onChoose(row: Int, column: Int)
+        fun onToggleSingleCharacter()
         /** A symbol chosen in the long-press popup, typed exactly as shown. */
         fun onSymbol(text: String)
         fun onAction(action: Action)
@@ -74,6 +76,7 @@ class KeyboardView(context: Context, private val listener: Listener, private val
     private val barRow = LinearLayout(context)
     private val barScroll = HorizontalScrollView(context)
     private val toggle = ImageView(context)
+    private val singleCharacter = ToggleButton(context)
     private val keys = LinearLayout(context)
     private val moreScroll = ScrollView(context)
     private val more = LinearLayout(context)
@@ -194,6 +197,16 @@ class KeyboardView(context: Context, private val listener: Listener, private val
                 }
             }
         }
+        singleCharacter.apply {
+            textOn = "单字"
+            textOff = "单字"
+            text = textOff
+            isAllCaps = false
+            setPadding(0, 0, 0, 0)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setOnClickListener { listener.onToggleSingleCharacter() }
+        }
+        candidates.addView(singleCharacter, LayoutParams(dp(56), dp(44)))
         candidates.addView(toggle, LayoutParams(dp(44), dp(50)))
         bar.addView(candidates, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(50)))
         panel.addView(bar, LayoutParams(LayoutParams.MATCH_PARENT, dp(50)))
@@ -222,13 +235,22 @@ class KeyboardView(context: Context, private val listener: Listener, private val
         toolbar.visibility = if (composing) GONE else VISIBLE
         candidates.visibility = if (composing) VISIBLE else GONE
 
-        if (state?.composing != true || state.input != last?.input) overflowOpen = false
+        if (state?.composing != true || state.input != last?.input || state.canExpand) overflowOpen = false
         last = state
+        expanded = state?.expanded == true
+        val open = expanded || overflowOpen
+        val singleOn = state?.singleCharacterOnly == true
+        // While the filter is on, the button stays within reach even with only the typed letters left.
+        val showSingle = composing && (open || singleOn)
+        singleCharacter.visibility = if (showSingle) VISIBLE else GONE
+        singleCharacter.isChecked = singleOn
+        singleCharacter.setTextColor(if (singleOn) functionText else textColor)
+        singleCharacter.background = pressable(if (singleOn) functionColor else Color.TRANSPARENT, dp(16).toFloat())
 
         // The bar holds the candidates that fit whole (the first one always, cut short if it must);
         // the others of its row lead the list under ⌄.
         val screen = if (width > 0) width else resources.displayMetrics.widthPixels
-        val room = screen - dp(44)
+        val room = screen - toggle.layoutParams.width - if (showSingle) singleCharacter.layoutParams.width else 0
         barRow.removeAllViews()
         // The first candidate is what Space picks; a highlight only once the arrows move away from it.
         val moved = state != null && (state.selectedRow != 0 || state.selectedColumn != 0)
@@ -248,8 +270,6 @@ class KeyboardView(context: Context, private val listener: Listener, private val
         barScroll.scrollTo(0, 0)
         // Each candidate under ⌄ with where it is in the engine's rows, for choosing it.
         val hidden = first.drop(fitting).mapIndexed { j, c -> Triple(0, fitting + j, c) }
-        expanded = state?.expanded == true
-        val open = expanded || overflowOpen
         toggle.setImageResource(if (open) R.drawable.ic_collapse else R.drawable.ic_expand)
         toggle.visibility = if (state?.canExpand == true || open || hidden.isNotEmpty()) VISIBLE else INVISIBLE
         // The clipboard list only while nothing is being typed.

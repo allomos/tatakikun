@@ -10,6 +10,7 @@ void ttk_set_text_before(void *handle, const char *text);
 void ttk_set_turned_off(void *handle, const char *languages);
 char *ttk_key(void *handle, int32_t kind, uint32_t scalar);
 char *ttk_choose(void *handle, int32_t row, int32_t column);
+char *ttk_toggle_single_character(void *handle);
 char *ttk_finish(void *handle);
 char *ttk_marks(void *handle);
 void ttk_free(char *p);
@@ -64,6 +65,11 @@ Java_com_tatakikun_android_Engine_key(JNIEnv *env, jclass cls, jlong h, jint kin
 JNIEXPORT jbyteArray JNICALL
 Java_com_tatakikun_android_Engine_choose(JNIEnv *env, jclass cls, jlong h, jint row, jint column) {
     return take(env, ttk_choose((void *)(intptr_t)h, row, column));
+}
+
+JNIEXPORT jbyteArray JNICALL
+Java_com_tatakikun_android_Engine_toggleSingleCharacter(JNIEnv *env, jclass cls, jlong h) {
+    return take(env, ttk_toggle_single_character((void *)(intptr_t)h));
 }
 
 JNIEXPORT jbyteArray JNICALL
