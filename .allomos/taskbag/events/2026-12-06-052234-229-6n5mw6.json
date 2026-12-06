@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-06T05:22:34Z",
+  "via": "alm",
+  "command": "add task",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "9997b64e-1acc-4851-84fd-08184430ede0",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "title",
+      "to": "卡顿快照能看出慢的那一步是在等 CPU 还是在算"
+    },
+    {
+      "field": "area",
+      "to": "A02"
+    },
+    {
+      "field": "folders",
+      "to": [
+        "tatakikun"
+      ]
+    },
+    {
+      "field": "difficulty",
+      "to": 3
+    },
+    {
+      "field": "state",
+      "to": "backlog"
+    },
+    {
+      "field": "description",
+      "to": "**成果**：每份快照除了主线程 CPU，还记录整进程（或候选生成所在线程）的 CPU 与运行状态，一份快照就能区分：主线程在等 CPU、在等系统调用、还是真的在算。\n\n**完成条件**：复现一次组词阶段墙钟远大于 CPU 的慢键，快照指出属于哪一类；旧 CSV 仍可解析（format 递增）；自动测试覆盖新字段；正式发布构建仍排除诊断。\n\n**备注**：来自本机 5 份快照的分析：组词阶段 969 ms 墙钟里只有 355 ms 是主线程 CPU；组字中的键 68% 的时间主线程不在跑，不在组字的键只有 15%。核心是纯 Swift、无锁无 IPC（对客用 App 的 IPC 已单独计在 marked_text 与 cursor），所以最可能是等 CPU 或内核等待。可用 proc_pid_rusage（进程 CPU、页错误、runnable 时间）区分。承接 A02-agent121。\n"
+    },
+    {
+      "field": "base_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "337a55ee56088eef73d0bff6a47aa49b456a23b53cfb49bd79b75fa43b2f35ed",
+    "value": "c10c7b3be3a98c492a3470d48cd34bc5a2aded9064b2e2dd568a2e1a771b83754d2adb45145f2df24dc1ad395edd50a564dd0c40e09ce4e64cb40cf15566d00f"
+  }
+}
