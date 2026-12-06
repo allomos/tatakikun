@@ -1,14 +1,20 @@
 #include "Candidates.h"
 #include <windowsx.h>
 #include <algorithm>
+#include <mutex>
 
 extern HINSTANCE module;
 static constexpr auto className = L"Allomos.Tatakikun.Candidates";
+static std::mutex windowClass;
 
 Candidates::~Candidates() { Hide(); }
 
 void Candidates::Hide() {
-    if (window_) DestroyWindow(window_);
+    {
+        const std::lock_guard guard(windowClass);
+        if (window_) DestroyWindow(window_);
+        UnregisterClassW(className, module);
+    }
     if (font_) DeleteObject(font_);
     window_ = nullptr;
     font_ = nullptr;
@@ -22,6 +28,7 @@ void Candidates::Show(const Edit& edit, HWND owner, RECT caret) {
     }
     if (!window_ || GetWindow(window_, GW_OWNER) != owner) {
         Hide();
+        const std::lock_guard guard(windowClass);
         WNDCLASSW wc{};
         wc.hInstance = module;
         wc.lpszClassName = className;
@@ -81,6 +88,7 @@ LRESULT CALLBACK Candidates::Procedure(HWND window, UINT message, WPARAM w, LPAR
     }
     auto* panel = reinterpret_cast<Candidates*>(GetWindowLongPtrW(window, GWLP_USERDATA));
     if (message == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
+    if (panel && message == WM_NCDESTROY) panel->window_ = nullptr;
     if (panel && message == WM_PAINT && panel->window_ == window) {
         panel->Paint();
         return 0;

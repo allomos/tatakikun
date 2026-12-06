@@ -1,10 +1,11 @@
 #include "Service.h"
 #include "Candidates.h"
-#include <inputscope.h>
 #include <wrl/client.h>
 #include <atomic>
 #include <new>
 #include <utility>
+#include <initguid.h>
+#include <inputscope.h>
 
 using Microsoft::WRL::ComPtr;
 
@@ -92,7 +93,7 @@ bool Sensitive(ITfContext* context, TfEditCookie cookie, ITfRange* range) {
                 // The numeric PIN/password scopes have the same privacy expectations.
                 if (scopes[i] == IS_PASSWORD || scopes[i] == IS_NUMERIC_PASSWORD ||
                     scopes[i] == IS_NUMERIC_PIN || scopes[i] == IS_ALPHANUMERIC_PIN ||
-                    scopes[i] == IS_ALPHANUMERIC_PASSWORD) sensitive = true;
+                    scopes[i] == IS_ALPHANUMERIC_PIN_SET) sensitive = true;
             }
         }
         CoTaskMemFree(scopes);
@@ -116,7 +117,7 @@ class Service final : public ITfTextInputProcessor, public ITfKeyEventSink,
                       public ITfThreadMgrEventSink, public ITfCompositionSink {
 public:
     Service() : panel_([this](int row, int column) {
-        if (context_) Request(context_.Get(), Key{Action::Choose, 0, row, column}, TF_ES_ASYNC);
+        if (context_) Request(context_.Get(), Key{Action::Choose, 0, row, column}, TF_ES_ASYNCDONTCARE);
     }) { AddDllObject(); }
     ~Service() { ReleaseDllObject(); }
     STDMETHODIMP QueryInterface(REFIID iid, void** object) override {
@@ -233,7 +234,10 @@ private:
     void LoseFocus() {
         panel_.Hide();
         if (composing_ && context_) Request(context_.Get(), Key{Action::Finish}, TF_ES_ASYNCDONTCARE);
-        else if (engineReady_) engine_.Apply(Key{Action::Reset}, {});
+        else {
+            if (engineReady_) engine_.Apply(Key{Action::Reset}, {});
+            context_.Reset();
+        }
     }
 
     HRESULT Request(ITfContext* context, Key key, DWORD flags) {
@@ -253,7 +257,6 @@ private:
     }
 
     HRESULT Apply(ITfContext* context, Key key, TfEditCookie cookie) {
-        ++revision_;
         if (context_.Get() != context) {
             if (composition_) return S_FALSE; // Finish in the previous edit context first.
             if (engineReady_) engine_.Apply(Key{Action::Reset}, {});
@@ -271,6 +274,8 @@ private:
             if (Sensitive(context, cookie, range.Get())) return S_FALSE;
         }
         if (!engineReady_ && !(engineReady_ = engine_.Open())) return S_FALSE;
+        const auto previousAnchor = Anchor(context, cookie, range.Get());
+        ++revision_;
         auto result = engine_.Apply(key, Preceding(range.Get(), cookie));
         if (!result.handled) return S_FALSE;
 
@@ -304,7 +309,10 @@ private:
                 SetSelection(context, cookie, end.Get());
             }
             composing_ = true;
-            PlacePanel(context, cookie, range.Get(), result);
+            auto anchor = Anchor(context, cookie, range.Get());
+            if (!anchor) anchor = previousAnchor;
+            if (anchor) panel_.Show(result, anchor->window, anchor->rect);
+            else panel_.Hide();
         } else {
             composing_ = false;
             panel_.Hide();
@@ -331,18 +339,19 @@ private:
         context->SetSelection(cookie, 1, &selection);
     }
 
-    void PlacePanel(ITfContext* context, TfEditCookie cookie, ITfRange* range, const Edit& result) {
+    struct PanelAnchor { HWND window; RECT rect; };
+
+    static std::optional<PanelAnchor> Anchor(ITfContext* context, TfEditCookie cookie, ITfRange* range) {
         ComPtr<ITfContextView> view;
-        RECT caret{};
+        PanelAnchor anchor{};
         BOOL clipped = FALSE;
-        HWND window = nullptr;
-        if (FAILED(context->GetActiveView(&view)) || FAILED(view->GetWnd(&window)) ||
-            FAILED(view->GetTextExt(cookie, range, &caret, &clipped)) ||
-            (caret.left == 0 && caret.right == 0 && caret.top == 0 && caret.bottom == 0)) {
-            panel_.Hide();
-            return;
-        }
-        panel_.Show(result, window, caret);
+        if (FAILED(context->GetActiveView(&view)) ||
+            FAILED(view->GetTextExt(cookie, range, &anchor.rect, &clipped)) ||
+            (anchor.rect.left == 0 && anchor.rect.right == 0 &&
+             anchor.rect.top == 0 && anchor.rect.bottom == 0)) return {};
+        view->GetWnd(&anchor.window);
+        if (!anchor.window) anchor.window = GetFocus();
+        return anchor;
     }
 
     std::atomic<ULONG> refs_{1};
