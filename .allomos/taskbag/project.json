@@ -27,6 +27,9 @@
       "name": "AI decisions to review",
       "meaning": "An agent decided things here that wait for review.",
       "built_in": true
+    },
+    {
+      "name": "Windows ARM64 已构建和注册，正在验证上屏与学习"
     }
   ],
   "project_folders": [

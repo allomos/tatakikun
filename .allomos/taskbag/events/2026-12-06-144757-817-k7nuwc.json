@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T14:47:57Z",
+  "by": "codex-a01-09",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A01-09",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bc5-a415-70b0-b552-0384af576641",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "workspace-write",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "to": [
+        "Windows ARM64 已构建和注册，正在验证上屏与学习"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "5550010bae11f126b6e53d399f5bc26c65935bedddc74e565ba82e556d8964cc",
+    "value": "3081a219466e1e937720ce7d8a552039cc51c16d064d668e5d1267d2b90e68b2f85a34c8f772168e683dc2986e16b28099068fd0d80b2cf85e4c68ccbb778302"
+  }
+}
