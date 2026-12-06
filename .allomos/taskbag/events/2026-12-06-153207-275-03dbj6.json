@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-06T15:32:07Z",
+  "by": "codex-name434",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A04-name434",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bfb-9da5-7d21-a450-a4c32fb069dd",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "ready",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "codex-name434"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "codex",
+        "by": "codex-name434",
+        "folder": ".",
+        "id": "01a24bfb-9da5-7d21-a450-a4c32fb069dd",
+        "kind": "terminal",
+        "monitored": true
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "codex/name434"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "722fb32d41f209cb760af1071946d5462cfc064a27c62c9f4bb682b488b4bade",
+    "value": "09d810c9c1055355a69ffd4a5c23cbb1bf2cfaf647f30a776fd6807cce7cbac7e448b883bb327541d4d4b6a3867847c73169239cd43badc27c7f5043abd29103"
+  }
+}

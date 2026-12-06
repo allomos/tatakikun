@@ -4,8 +4,22 @@
   "folders": [
     "tatakikun"
   ],
+  "heartbeat": {
+    "at": "2026-12-06T15:32:07Z",
+    "busy_until": "2026-12-06T15:52:07Z",
+    "by": "codex-name434"
+  },
+  "holder": "codex-name434",
   "id": "A04-name434",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "codex",
+    "by": "codex-name434",
+    "folder": ".",
+    "id": "01a24bfb-9da5-7d21-a450-a4c32fb069dd",
+    "kind": "terminal",
+    "monitored": true
+  },
+  "state": "in_progress",
   "title": "Mac 候选面板在深色窗口背景上显示清晰可读的候选词、编号与提示文字"
 }
