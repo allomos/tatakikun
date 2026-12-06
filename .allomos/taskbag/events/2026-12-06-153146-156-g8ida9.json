@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-06T15:31:46Z",
+  "by": "codex/a02-token706",
+  "via": "alm",
+  "command": "wait",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "waiting"
+    },
+    {
+      "field": "waiting_on",
+      "to": "是否批准将卡顿快照的 CSV 从 format=2 升为 format=3？提案：保留 format 2 的所有列名、顺序与含义，只在末尾追加 compose 阶段的进程 CPU 纳秒、page-in 次数、磁盘读取字节、主线程可运行与等待采样数、采样总数和判断结果。旧快照照常按表头读取，不迁移；证据不足或信号冲突时标未知，缺页与磁盘读入只提示可能换页。新字段继续仅在诊断构建中出现。"
+    },
+    {
+      "field": "reason",
+      "to": "是否批准将卡顿快照的 CSV 从 format=2 升为 format=3？提案：保留 format 2 的所有列名、顺序与含义，只在末尾追加 compose 阶段的进程 CPU 纳秒、page-in 次数、磁盘读取字节、主线程可运行与等待采样数、采样总数和判断结果。旧快照照常按表头读取，不迁移；证据不足或信号冲突时标未知，缺页与磁盘读入只提示可能换页。新字段继续仅在诊断构建中出现。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "0fe5fa121e620e8516373ab1f197d8d1a2ca0dc753fb0e67662af2e6c6e3c497",
+    "value": "1996eaf6e1ca6355987a9fb4086396894dc0ddbd7730123b35f3505299edd3237a8cbbf815f8cbce6f4f92e073cb5f4957ac5e36ae6db58b0edcec1db1badc0b"
+  }
+}
