@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-06T15:29:15Z",
+  "by": "codex/a02-token706",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "codex",
+  "actor": {
+    "session": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+    "model": "unknown",
+    "effort": "unknown",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "已读前置任务并定位快照写入和组词计时入口。现有 format 2 尚无仓库内读取器。运行模式为安静模式，由发起监测的人在本会话启动时选定。先用本机进程验证可采集的诊断信号，再提交保留旧列的 format 3 提案供批准。工作分支 codex/a02-token706。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "codex/a02-token706"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f962b9b13104de13eb9ba4c843451f0e010ce4de84a881d660beba5fd10d07db",
+    "value": "c70d31058e6cd442da26e74a83902bb4b7a92d94effb4f367d9cd9c9acbc82da472852a02d55108521fc974656fb0f94e94a19dcf607565b693c043a3f2b4601"
+  }
+}
