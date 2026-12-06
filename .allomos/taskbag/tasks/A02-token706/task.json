@@ -7,8 +7,22 @@
   "folders": [
     "tatakikun"
   ],
+  "heartbeat": {
+    "at": "2026-12-06T15:27:53Z",
+    "busy_until": "2026-12-06T15:47:53Z",
+    "by": "codex/a02-token706"
+  },
+  "holder": "codex/a02-token706",
   "id": "A02-token706",
   "iteration": "I05",
-  "state": "ready",
+  "session": {
+    "agent": "codex",
+    "by": "codex/a02-token706",
+    "folder": ".",
+    "id": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+    "kind": "terminal",
+    "monitored": true
+  },
+  "state": "in_progress",
   "title": "卡顿快照能看出慢的那一步是在等 CPU 还是在算"
 }
