@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-07T00:23:49Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "labels",
+  "kind": "project",
+  "id": "tatakikun",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "from": [
+        {
+          "built_in": true,
+          "meaning": "The agent built it and its checks passed on the computer where it worked.",
+          "name": "locally verified by agent"
+        },
+        {
+          "built_in": true,
+          "meaning": "The agent deployed it (with the approver's approval) and checked it live.",
+          "name": "deployed and verified by agent"
+        },
+        {
+          "built_in": true,
+          "meaning": "A person checked it by hand on their own computer (the human check).",
+          "name": "locally verified by human"
+        },
+        {
+          "built_in": true,
+          "meaning": "A person checked it by hand in the deployed app (the human check).",
+          "name": "deployed and verified by human"
+        },
+        {
+          "built_in": true,
+          "meaning": "An agent decided things here that wait for review.",
+          "name": "AI decisions to review"
+        }
+      ],
+      "to": [
+        {
+          "built_in": true,
+          "meaning": "The agent built it and its checks passed on the computer where it worked.",
+          "name": "locally verified by agent"
+        },
+        {
+          "built_in": true,
+          "meaning": "The agent deployed it (with the approver's approval) and checked it live.",
+          "name": "deployed and verified by agent"
+        },
+        {
+          "built_in": true,
+          "meaning": "A person checked it by hand on their own computer (the human check).",
+          "name": "locally verified by human"
+        },
+        {
+          "built_in": true,
+          "meaning": "A person checked it by hand in the deployed app (the human check).",
+          "name": "deployed and verified by human"
+        },
+        {
+          "built_in": true,
+          "meaning": "An agent decided things here that wait for review.",
+          "name": "AI decisions to review"
+        },
+        {
+          "name": "format 3 已实现并全项检查通过，待合并"
+        }
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "b0066bdb9b8bfcd29b5c801711d7390084d1d50db54d61e7247b4a0a5a1eddec",
+    "value": "fd2771c7fe46d2f5d5d08e92f37f9d8d670a8c395889ac03f72ce8b48a3e7cfb3d379d82e9580c65af02b9dd4ad78007c46ee3c295562311da94a28bcb934400"
+  }
+}

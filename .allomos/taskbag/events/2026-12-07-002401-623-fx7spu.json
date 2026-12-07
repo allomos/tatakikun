@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-07T00:24:01Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "批准人已在今日的换肩指示中批准了该提案（保留 format 2 列、末尾追加、仅诊断构建）。实现细节由我定：追加列名 compose_proc_cpu_ns/compose_pageins/compose_disk_read_bytes/compose_main_runnable_samples/compose_main_waiting_samples/compose_samples/compose_class；判定阈值：CPU≥墙钟70% 记 cpu，等待样本过半且(缺页≥256 或磁盘读≥1MiB) 记 paging（只作提示），可运行样本过半记 cpu_wait，CPU 与线程状态互相矛盾记 contradiction，无墙钟或无样本记 insufficient，其余 unknown；后台定时器 10ms 采样主线程 Mach 状态、仅在 compose 期间运行、上限 4096 样本；另加格式无关读取器 scripts/latency-csv.swift（按列名解析，不固定列数）。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "6c5b95a965bc28516ea2d68f471403d8cd52a81b669fb64a24d454dafee6649b",
+    "value": "74c8f74b032f14c06d5826f56de7683de4828842d1da344fd6ea432db742378f1b068605c8311a9af35fc80de37330ef63abea026c45ae230679654f27001b0d"
+  }
+}

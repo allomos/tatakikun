@@ -27,6 +27,9 @@
       "name": "AI decisions to review",
       "meaning": "An agent decided things here that wait for review.",
       "built_in": true
+    },
+    {
+      "name": "format 3 已实现并全项检查通过，待合并"
     }
   ],
   "project_folders": [

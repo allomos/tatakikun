@@ -12,7 +12,8 @@
   "id": "A02-token706",
   "iteration": "I05",
   "labels": [
-    "AI decisions to review"
+    "AI decisions to review",
+    "format 3 已实现并全项检查通过，待合并"
   ],
   "session": {
     "agent": "claude-code",

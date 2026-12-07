@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-07T00:23:49Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "from": [
+        "AI decisions to review"
+      ],
+      "to": [
+        "AI decisions to review",
+        "format 3 已实现并全项检查通过，待合并"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "1860642f61958abf07ea54ec802c91a56188200cfa5e8789a612baf49c22841a",
+    "value": "d0088747addd49b3e0a86215377f4fd3abc4d457b723bdea3f405882c850a3cc326fc41defe965ce42e751eaedf80543fe40a5a4e87c062dc9f1c5fd0d47ed09"
+  }
+}
