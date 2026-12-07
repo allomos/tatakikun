@@ -61,15 +61,17 @@ final class InputController: IMKInputController {
             keyTrace = previousTrace
             if let trace { recorder.record(trace.finish()) }
         }
-        let composeStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
         composer.textBeforeCursor = { [weak client] in client.flatMap(Self.textBeforeCursor) }
         composer.onCandidatesChanged = { [weak self, weak client] in
             if let self, let client { self.refreshPanel(client) }
         }
+#if TATAKIKUN_DIAGNOSTICS
+        trace?.beginCompose()
+#endif
         let update = composer.handle(key)
 #if TATAKIKUN_DIAGNOSTICS
-        trace?.measure(\.compose, since: composeStart)
+        trace?.endCompose()
         let commitStart = trace.map { _ in LatencyDiagnostics.Timing.now() }
 #endif
         if let text = update.commit { client.insertText(text, replacementRange: Self.replacing(update.deleteBefore, in: client)) }

@@ -124,8 +124,25 @@ with at most 256 KiB in each. The in-memory history holds at most 4,096 events
 from the most recent 30 seconds.
 
 Reports include numeric timings and flags for whether the panel opened, moved
-or was expanded. Format 2 retains the original CSV columns and adds wall and
-thread CPU times for layout, positioning, scrolling and visibility calls.
+or was expanded. Format 3 keeps every format 2 column, in the same order and
+meaning, and appends the compose-stage probes last: process CPU nanoseconds
+across the compose call (all threads, System time included), page-ins and
+disk-read bytes over the same window, main-thread scheduler samples (runnable,
+waiting, total), and the stage's verdict. Runnable and waiting come from Mach
+thread states sampled from a background timer every 10 ms while compose runs;
+Mach's RUNNING covers executing and runnable alike, so CPU time separates the
+two. Verdicts: `cpu` means the stage's CPU time reached 70% of its wall time,
+on the main thread or across the process - it was computing; `cpu_wait` means
+the main thread looked runnable in most samples yet spent almost no CPU - it
+waited for a CPU; `paging` means it looked asleep while the process took
+page-ins or disk reads - paging is likely, not proven, since those counters are
+process-wide and other threads and the System page too; when CPU time and the
+thread states disagree the verdict is `contradiction`, when there were no
+samples it is `insufficient`, and any other wait is `unknown`. A row whose
+compose stage was never measured (a hand-made check sample) keeps the pending
+`-`. Read any format with the format-agnostic reader below. Format 2 retains
+the original CSV columns and adds wall and thread CPU times for layout,
+positioning, scrolling and visibility calls.
 The header records the trigger sequence number, time coverage, row count,
 ring and file truncation, and peak latency by stage. In format 2, subtract
 `age_ns` from `window_end_unix_ms`, after converting units, for approximate key
@@ -143,10 +160,21 @@ swift build -c release --scratch-path build/diagnostic-build \
   -Xswiftc -DTATAKIKUN_DIAGNOSTICS --product Tatakikun
 ```
 
-Run the snapshot checks locally:
+Run the snapshot checks locally (the CSV reader check runs when
+`TATAKIKUN_LATENCY_CSV` points at a built reader; without it the check says so):
 
 ```sh
 swiftc -DTATAKIKUN_DIAGNOSTICS Sources/Tatakikun/LatencyDiagnostics.swift \
+  Sources/Tatakikun/LatencyProcessProbe.swift \
   scripts/check-latency-diagnostics.swift -o build/check-latency-diagnostics
-build/check-latency-diagnostics
+swiftc -parse-as-library -O scripts/latency-csv.swift -o build/latency-csv
+TATAKIKUN_LATENCY_CSV=build/latency-csv build/check-latency-diagnostics
+```
+
+Read a saved snapshot (any format) with the standalone reader, e.g. a slow
+key's split by stage and its compose verdict:
+
+```sh
+build/latency-csv "$HOME/Library/Application Support/Tatakikun/Latency Diagnostics"/*.csv
+build/latency-csv <snapshot.csv> --column compose_class
 ```

@@ -44,11 +44,54 @@ final class LatencyDiagnostics {
         var panelOpened = false
         var panelExpanded = false
         var panelMoved = false
+        // Format 3: what the process and the main thread's scheduler did across the compose call.
+        var composeProcessCPU: UInt64 = 0
+        var composePageins: UInt64 = 0
+        var composeDiskReadBytes: UInt64 = 0
+        var composeRunnableSamples = 0
+        var composeWaitingSamples = 0
+        var composeSamples = 0
+        var composeClass: LatencyStageClass = .pending
     }
 
     final class Trace {
         private let start = Timing.now()
+        private let sampler: LatencyMainThreadSampler
+        private var composeStart: Timing?
+        private var composeCounters = LatencyProcessCounters()
         lazy var sample = Sample(start: start.wall, wall: 0, cpu: 0)
+
+        init(sampler: LatencyMainThreadSampler) { self.sampler = sampler }
+
+        /// The compose call is starting: take process counters and sample the main thread's
+        /// scheduler state until `endCompose`. Called on the main thread, one stage at a time.
+        func beginCompose() {
+            composeStart = Timing.now()
+            composeCounters = LatencyProcessCounters.now()
+            sampler.start(mainThread: pthread_mach_thread_np(pthread_self()))
+        }
+
+        /// The compose call returned: close the sampling, record the differences and the verdict.
+        func endCompose() {
+            guard let begin = composeStart else { return }
+            composeStart = nil
+            let end = Timing.now()
+            sample.compose.wall += end.wall - begin.wall
+            sample.compose.cpu += end.cpu - begin.cpu
+            let counters = LatencyProcessCounters.now()
+            sample.composeProcessCPU = counters.cpuNs - composeCounters.cpuNs
+            sample.composePageins = counters.pageins - composeCounters.pageins
+            sample.composeDiskReadBytes = counters.diskReadBytes - composeCounters.diskReadBytes
+            let sampled = sampler.stop()
+            sample.composeRunnableSamples = sampled.runnable
+            sample.composeWaitingSamples = sampled.waiting
+            sample.composeSamples = sampled.samples
+            sample.composeClass = latencyClassifyStage(
+                wallNs: end.wall - begin.wall, mainCpuNs: end.cpu - begin.cpu,
+                processCpuNs: sample.composeProcessCPU, pageins: sample.composePageins,
+                diskReadBytes: sample.composeDiskReadBytes, runnableSamples: sampled.runnable,
+                waitingSamples: sampled.waiting, totalSamples: sampled.samples)
+        }
 
         func measure(_ stage: WritableKeyPath<Sample, Timing>, since start: Timing?) {
             guard let start else { return }
@@ -98,6 +141,7 @@ final class LatencyDiagnostics {
     private var pendingTrigger: Sample?
     private let logger = Logger(subsystem: "com.tatakikun.inputmethod.Tatakikun", category: "LatencyDiagnostics")
     private var pendingWrites = 0
+    private let composeSampler = LatencyMainThreadSampler()
 
     var enabled: Bool {
         didSet {
@@ -122,7 +166,7 @@ final class LatencyDiagnostics {
         enabled = defaults.bool(forKey: Self.preference)
     }
 
-    func begin() -> Trace? { enabled ? Trace() : nil }
+    func begin() -> Trace? { enabled ? Trace(sampler: composeSampler) : nil }
 
     func record(_ sample: Sample, now: UInt64 = DispatchTime.now().uptimeNanoseconds) {
         guard enabled else { return }
@@ -209,6 +253,8 @@ final class LatencyDiagnostics {
         let endMillis = millis + Int64((snapshot.end - snapshot.anchor) / 1_000_000)
         let baseColumns = "sequence,age_ns,wall_ns,cpu_ns,compose_ns,commit_ns,marked_text_ns,cursor_ns,panel_ns"
         let extraColumns = "compose_cpu_ns,commit_cpu_ns,marked_text_cpu_ns,cursor_cpu_ns,panel_cpu_ns,panel_layout_ns,panel_layout_cpu_ns,panel_position_ns,panel_position_cpu_ns,panel_scroll_ns,panel_scroll_cpu_ns,panel_visibility_ns,panel_visibility_cpu_ns,panel_opened,panel_expanded,panel_moved"
+        // Format 3 appends the compose-stage probes last, so format 2 readers stay valid.
+        let probeColumns = "compose_proc_cpu_ns,compose_pageins,compose_disk_read_bytes,compose_main_runnable_samples,compose_main_waiting_samples,compose_samples,compose_class"
 
         func row(_ s: Sample) -> String {
             let values: [UInt64] = [
@@ -218,8 +264,10 @@ final class LatencyDiagnostics {
                 s.panelLayout.wall, s.panelLayout.cpu, s.panelPosition.wall, s.panelPosition.cpu,
                 s.panelScroll.wall, s.panelScroll.cpu, s.panelVisibility.wall, s.panelVisibility.cpu,
                 s.panelOpened ? 1 : 0, s.panelExpanded ? 1 : 0, s.panelMoved ? 1 : 0,
+                s.composeProcessCPU, s.composePageins, s.composeDiskReadBytes,
+                UInt64(s.composeRunnableSamples), UInt64(s.composeWaitingSamples), UInt64(s.composeSamples),
             ]
-            return values.map { String($0) }.joined(separator: ",") + "\n"
+            return values.map { String($0) }.joined(separator: ",") + ",\(s.composeClass.rawValue)\n"
         }
 
         let triggerSequence = snapshot.trigger?.sequence
@@ -250,13 +298,13 @@ final class LatencyDiagnostics {
         let slow = snapshot.samples.filter { $0.wall > slowKey }.count
         let trigger = triggerSequence.map(String.init) ?? "-"
         let header = [
-            "# captured_unix_ms=\(millis) trigger=\(snapshot.trigger == nil ? "manual" : "slow_key") format=2 session=\(session)",
+            "# captured_unix_ms=\(millis) trigger=\(snapshot.trigger == nil ? "manual" : "slow_key") format=3 session=\(session)",
             "trigger_sequence=\(trigger) window_end_unix_ms=\(endMillis) coverage_ns=\(last - min(first, last)) rows=\(rows.count) window_keys=\(snapshot.samples.count) window_slow_keys=\(slow)",
             "ring_truncated=\(snapshot.ringTruncated ? 1 : 0) file_truncated=\(rows.count < snapshot.samples.count ? 1 : 0)",
             "window_peak_sequence=\(peak?.sequence ?? 0) window_peak_ns=\(peak?.wall ?? 0) window_peak_stage=\(peakStage(peak))",
             "session_keys=\(snapshot.totals.keys) session_slow_keys=\(snapshot.totals.slowKeys) session_peak_sequence=\(snapshot.totals.peak?.sequence ?? 0) session_peak_ns=\(snapshot.totals.peak?.wall ?? 0) session_peak_stage=\(peakStage(snapshot.totals.peak))",
         ].joined(separator: " ")
-        var data = Data("\(header)\n\(baseColumns),\(extraColumns)\n".utf8)
+        var data = Data("\(header)\n\(baseColumns),\(extraColumns),\(probeColumns)\n".utf8)
         for entry in rows { data.append(contentsOf: entry.text.utf8) }
         let url = directory.appendingPathComponent("Latency-\(millis)-\(UUID().uuidString).csv")
         try data.write(to: url, options: .atomic)
