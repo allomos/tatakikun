@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-07T00:42:50Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "CSV 升为 format 3 的实现已完成并通过全部自动检查，已推送，等待合并与发布（本次由换肩接管：原会话只有等待批准，无代码改动；批准人已在今日指示中批准原提案）。人需要做的：合并后发布 0.6.18 时顺带确认诊断排除（已验证），以及按检查步骤做一次人手复核（可选）。技术细节：功能提交 e520e3d（分支 codex/a02-token706，工作树 .worktrees/a02-token706-claude）；新增 Sources/Tatakikun/LatencyProcessProbe.swift 与 scripts/latency-csv.swift；检查命令见 docs/candidate-latency.md（swift test 142 项全过、诊断检查含两例真实慢键复现与 format 2/3 读取回归、普通 release 二进制 grep 无诊断标记、诊断 release 构建通过）。运行模式：安静模式（沿袭原任务记录）。用量：本会话经组织网关，无 5 小时计划额度限制，alm quota 按 100% 报告。",
+      "to": "任务已完成并合入 master，随 v0.6.18 发布。人现在要做的只有按检查步骤在真实输入法里复核（约 4 分钟，最重要是触发行的 compose_class 判定），步骤见任务的人类检查。技术细节：功能提交 e520e3d，合并进 master 后随 tag v0.6.18 发布；format 3 在 format 2 的 25 列后追加 7 列，旧 CSV 用 build/latency-csv 照读；检查命令见 docs/candidate-latency.md；swift test 142 项通过；正式发布版不含诊断。Run mode: quiet（换肩发起人 2026-12-06 选择）。"
+    },
+    {
+      "field": "description",
+      "from": "**成果**：每份快照除了主线程 CPU，还记录整进程（或候选生成所在线程）的 CPU、缺页与运行状态，一份快照就能区分：主线程在等 CPU、在等设备换页、还是真的在算。\n\n**完成条件**：复现一次组词阶段墙钟远大于 CPU 的慢键，快照指出属于哪一类；旧 CSV 仍可解析（format 递增）；自动测试覆盖新字段；正式发布构建仍排除诊断。\n\n**备注**：来自本机 5 份快照的分析。组词阶段 969 ms 墙钟里只有 355 ms 是主线程 CPU；组字中的键 68% 的时间主线程不在跑，不在组字的键只有 15%。已排除两条：核心是纯 Swift、无锁无阻塞调用；对客用 App 的 IPC 已单独计在 marked_text 与 cursor，合计只占 76 ms。本机当时的状态指向机器本身缺内存：交换区 8.6 GB / 9.2 GB 已用、空闲物理内存约 109 MB（16 GB 机器）、12 亿次页重激活、WindowServer 占 54% CPU；输入法自身常驻只有 40 MB。所以最可能是换页与 CPU 争用。proc_pid_rusage 可给出进程 CPU、缺页、磁盘 I/O 与上下文切换，用来分类。承接 A02-agent121。\n",
+      "to": "**成果**：每份快照除了主线程 CPU，还记录整进程（或候选生成所在线程）的 CPU、缺页与运行状态，一份快照就能区分：主线程在等 CPU、在等设备换页、还是真的在算。\n\n**完成条件**：复现一次组词阶段墙钟远大于 CPU 的慢键，快照指出属于哪一类；旧 CSV 仍可解析（format 递增）；自动测试覆盖新字段；正式发布构建仍排除诊断。\n\n**备注**：来自本机 5 份快照的分析。组词阶段 969 ms 墙钟里只有 355 ms 是主线程 CPU；组字中的键 68% 的时间主线程不在跑，不在组字的键只有 15%。已排除两条：核心是纯 Swift、无锁无阻塞调用；对客用 App 的 IPC 已单独计在 marked_text 与 cursor，合计只占 76 ms。本机当时的状态指向机器本身缺内存：交换区 8.6 GB / 9.2 GB 已用、空闲物理内存约 109 MB（16 GB 机器）、12 亿次页重激活、WindowServer 占 54% CPU；输入法自身常驻只有 40 MB。所以最可能是换页与 CPU 争用。proc_pid_rusage 可给出进程 CPU、缺页、磁盘 I/O 与上下文切换，用来分类。承接 A02-agent121。\n\n## Evidence\n\n- 2026-12-07, claude/a02-token706: 2026-12-07 应批准人要求（会话指令「完成任务后发布一个新版本。并且在本地编译一个并安装。」）发布 GitHub release v0.6.18（tag v0.6.18，提交 2ba75c2；https://github.com/allomos/tatakikun/releases/tag/v0.6.18），资产 pkg+sha256、android.apk+sha256；本机已用 build/Tatakikun-0.6.18.pkg 安装并 kickstart，已装版本 0.6.18。发布与安装已完成，勿重复。\n"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "claude/a02-token706"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "0476a1e76042898112336a5b65125fc4ef6d495de3c23544f3c9ae963ec2427b",
+    "value": "e2fc622c2ef30e08835677788d6a3645be313da8e0c8809dd06e8176aab3df3ca901e2f72415cba3d8e85f20c9525dd40f7e726ba7f81636533801c10bc02f05"
+  }
+}
