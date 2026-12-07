@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-07T00:08:36Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "waiting",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "from": "codex/a02-token706",
+      "to": "claude/a02-token706"
+    },
+    {
+      "field": "session",
+      "from": {
+        "agent": "codex",
+        "by": "codex/a02-token706",
+        "folder": ".",
+        "id": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
+        "kind": "terminal",
+        "monitored": true
+      },
+      "to": {
+        "agent": "claude-code",
+        "app_session_id": "local_006d8383-0feb-4615-8923-4400cda47d76",
+        "by": "claude/a02-token706",
+        "folder": ".",
+        "id": "local_006d8383-0feb-4615-8923-4400cda47d76",
+        "kind": "desktop"
+      }
+    },
+    {
+      "field": "waiting_on",
+      "from": "是否批准将卡顿快照的 CSV 从 format=2 升为 format=3？提案：保留 format 2 的所有列名、顺序与含义，只在末尾追加 compose 阶段的进程 CPU 纳秒、page-in 次数、磁盘读取字节、主线程可运行与等待采样数、采样总数和判断结果。旧快照照常按表头读取，不迁移；证据不足或信号冲突时标未知，缺页与磁盘读入只提示可能换页。新字段继续仅在诊断构建中出现。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "86045a57721fb5a39b1f22347787436133da8d54b72e4f21c55bb838fba6caaa",
+    "value": "3b511cb5cbc7e972d0de33ddff440f3a8ac366b93c4f6f348205595792380baa7a8f8f923c4dda5888d6f5333da253105a91b26aa777498fce65ce6bb406b205"
+  }
+}

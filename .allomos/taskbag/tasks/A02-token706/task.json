@@ -8,21 +8,20 @@
     "tatakikun"
   ],
   "handoff_note": "已验证这台 Mac 能用线程状态和 CPU 时间区分受控的等待与计算。请批准保留旧列、在尾部追加诊断列的 CSV format 3，然后接着实现。运行模式为安静模式，由发起监测的人在本会话启动时选定。format 2 快照测试通过，普通 release 构建通过且二进制无诊断菜单、偏好和 CSV 标记。诊断探针中，约 608 毫秒主动等待只消耗约 0.17 毫秒主线程 CPU，48 次均采到等待；约 600 毫秒忙循环消耗约 599 毫秒主线程 CPU，进程时钟约 600 毫秒，proc_pid_rusage 的 CPU 增量约 14 毫秒。未复现真实 CPU 争用或换页；Mach 的 RUNNING 同时包含正在执行与可运行，进程级 page-in 只作相关证据，无法唯一归因时应标未知。批准后在诊断条件编译内，在 compose 边界对 CLOCK_PROCESS_CPUTIME_ID、proc_pid_rusage 的 page-in/读取字节做差，并用后台有界取样补充主线程状态，失败或样本不足留空；保留现有 file/ring 上限和触发规则。需补 format 2 与 3 解析回归、慢键分类和普通版排除检查。工作树 .worktrees/a02-token706，分支 codex/a02-token706，无应用代码改动。",
-  "holder": "codex/a02-token706",
+  "holder": "claude/a02-token706",
   "id": "A02-token706",
   "iteration": "I05",
   "labels": [
     "AI decisions to review"
   ],
   "session": {
-    "agent": "codex",
-    "by": "codex/a02-token706",
+    "agent": "claude-code",
+    "app_session_id": "local_006d8383-0feb-4615-8923-4400cda47d76",
+    "by": "claude/a02-token706",
     "folder": ".",
-    "id": "01a24bf7-a74e-7c30-baff-ab0b903cf10c",
-    "kind": "terminal",
-    "monitored": true
+    "id": "local_006d8383-0feb-4615-8923-4400cda47d76",
+    "kind": "desktop"
   },
-  "state": "waiting",
-  "title": "卡顿快照能看出慢的那一步是在等 CPU 还是在算",
-  "waiting_on": "是否批准将卡顿快照的 CSV 从 format=2 升为 format=3？提案：保留 format 2 的所有列名、顺序与含义，只在末尾追加 compose 阶段的进程 CPU 纳秒、page-in 次数、磁盘读取字节、主线程可运行与等待采样数、采样总数和判断结果。旧快照照常按表头读取，不迁移；证据不足或信号冲突时标未知，缺页与磁盘读入只提示可能换页。新字段继续仅在诊断构建中出现。"
+  "state": "in_progress",
+  "title": "卡顿快照能看出慢的那一步是在等 CPU 还是在算"
 }
