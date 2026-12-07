@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-07T00:25:07Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "done",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "done"
+    },
+    {
+      "field": "without_human_check",
+      "to": "卡顿快照等待/计算区分的自动验证已通过（142 项引擎测试、诊断检查含两例真实慢键复现、format 2/3 读取回归、普通版排除诊断）；本次未替换已安装的输入法，人手复核按步骤进行。"
+    },
+    {
+      "field": "human_check_steps",
+      "to": "约 4 分钟。最重要的一步：第 3 步，确认慢键那行的 `compose_class` 能指出是等 CPU、可能换页还是在算。\n\n前提：装有包含本次改动的诊断构建（构建方式见 docs/candidate-latency.md；本机 0.6.18 安装后如需诊断版，用文档里的诊断构建命令自行安装）。自动验证已全部通过，此项只是人手过一遍真实输入法里的快照。\n\n1. 在输入法菜单打开 Latency Diagnostics（诊断构建的菜单里有版本与构建号）。在 TextEdit 里正常打几个词。\n2. 制造一次慢键：一次性诊断构建可在 `InputController.handle` 的 `trace?.beginCompose()` 之后临时加 `Thread.sleep(forTimeInterval: 0.55)`；没有改构建的条件就跳过本步，直接做 4。\n3. 打开 `~/Library/Application Support/Tatakikun/Latency Diagnostics` 里最新的 CSV（或用 `build/latency-csv <文件>`）：头部 `format=3`，末尾多出 7 列（compose_proc_cpu_ns、compose_pageins、compose_disk_read_bytes、compose_main_runnable_samples、compose_main_waiting_samples、compose_samples、compose_class）；trigger 行的 compose_class 应指出慢的原因（纯等待为 unknown/paging/cpu_wait 之一，忙则为 cpu），旧 CSV（format=2）用 `build/latency-csv` 照读不误。\n4. 在系统里装正式发布版（0.6.18）时确认菜单里没有 Latency Diagnostics 项、二进制无诊断标记（本任务已在构建产物上验证过，若只装了发布版可略过）。\n"
+    },
+    {
+      "field": "exception",
+      "to": {
+        "id": "ex-lqrg75",
+        "kind": "without_human_check",
+        "why": "卡顿快照等待/计算区分的自动验证已通过（142 项引擎测试、诊断检查含两例真实慢键复现、format 2/3 读取回归、普通版排除诊断）；本次未替换已安装的输入法，人手复核按步骤进行。"
+      }
+    },
+    {
+      "field": "reason",
+      "to": "卡顿快照等待/计算区分的自动验证已通过（142 项引擎测试、诊断检查含两例真实慢键复现、format 2/3 读取回归、普通版排除诊断）；本次未替换已安装的输入法，人手复核按步骤进行。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "0ed9c46db71bf6a29a133666b81f4a075e88fb39a1903b82a5a59ae86f2a60b3",
+    "value": "98f4b084a6a6ec13c9a49e472cd2edf4d228970e96909dd049a3e1f6a0e5471f859cd81055d46dc1dd6ff73cb00a3419bec82aecd297fd975b206d222e96b706"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-07T00:25:01Z",
+  "by": "claude/a02-token706",
+  "via": "alm",
+  "command": "classify",
+  "kind": "task",
+  "id": "A02-token706",
+  "agent": "claude",
+  "actor": {
+    "session": "798b9c58-4636-4188-92bc-3df125736273",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.89"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "risk",
+      "to": "medium"
+    },
+    {
+      "field": "touches",
+      "to": []
+    },
+    {
+      "field": "reason",
+      "to": "M2：以 --without-human-check 收尾（人手复核待做）；M4：判定阈值与采样原则属复核级的构建原则；改动仅为诊断构建内的数据格式与检查，批准人已批准该 format 3 提案，普通发布构建不受影响。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "4a7a59dd248e0305037ed04d097abd2472b6b87ec2ce44ce6a5131799f0811a5",
+    "value": "c42dab67847d6dc411ca671d95701dda1ca5c9b2c3aedcda8ea50090cc6260cf66eb7bd140bbcdc42198df4ea5cb28e07b67fd78d34d8263e5c72b33c2ea1f0c"
+  }
+}
