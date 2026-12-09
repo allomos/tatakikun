@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-09T04:03:08Z",
+  "via": "alm",
+  "command": "add task",
+  "kind": "task",
+  "id": "A04-bonus566",
+  "actor": {
+    "person": "p-ug6c2u"
+  },
+  "changes": [
+    {
+      "field": "title",
+      "to": "手机版（Android / iOS）候选栏“单字”按钮选中时比例紧凑美观，与各自键盘风格协调"
+    },
+    {
+      "field": "area",
+      "to": "A04"
+    },
+    {
+      "field": "folders",
+      "to": [
+        "tatakikun"
+      ]
+    },
+    {
+      "field": "difficulty",
+      "to": 2
+    },
+    {
+      "field": "state",
+      "to": "backlog"
+    },
+    {
+      "field": "description",
+      "to": "**目标**\n优化手机版（Android、iOS）候选栏中“单字”按钮选中时的尺寸与外观，消除当前选中态过高过胖、带突兀阴影的问题，使其与各自平台的键盘候选栏风格协调一致。\n\n**验收**\n- Android 候选栏中“单字”按钮在选中时高度和宽度紧凑得体（不再撑满整行高度或显得过肥），视觉风格与候选栏、展开按钮及整体键盘协调，同时保持舒适的点击热区。\n- iOS 候选栏中“单字”按钮选中时同样保持紧凑比例，与 iOS 键盘候选栏风格一致，不过高过胖。\n- 选中与未选中状态区分清晰，浅色/深色模式下均美观可读；两端构建及现有自动化测试通过。\n\n**备注**\n- 关联前置任务：A04-mule860。\n- 参考实现位置：Android 在 `android/app/src/main/java/com/tatakikun/android/KeyboardView.kt`（当前 `ToggleButton` 尺寸为 `dp(56) x dp(44)`，选中时铺满高度且较臃肿）；iOS 在 `iOS/Keyboard/CandidateViews.swift`（`showSingleCharacter`）。\n- 视觉样式细节由执行时自行决定并通过 `alm ai-decided` 记录，无需额外停下询问。\n"
+    },
+    {
+      "field": "base_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "5a266c1c4dfa62cef42ea56ec5d7834639416bd4b6c123ce5b144b0c1c4c1433",
+    "value": "b0d5a4bcb2cdb5dabe78ba098a288be84ec75f5359ffb563c2efe9d2abcbf7d1b79b05991706c021263b7c4d6de1d3bac692d641b7ecd4110f37cad9ac7c0d05"
+  }
+}
