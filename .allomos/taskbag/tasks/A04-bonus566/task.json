@@ -5,11 +5,11 @@
     "tatakikun"
   ],
   "heartbeat": {
-    "at": "2026-12-16T15:55:38Z",
-    "busy_until": "2026-12-16T16:05:38Z",
+    "at": "2026-12-16T15:56:00Z",
+    "busy_until": "2026-12-16T16:11:00Z",
     "by": "claude/a04-bonus566",
-    "doing": "Android 构建通过；iOS 构建中",
-    "doing_at": "2026-12-16T15:55:38Z"
+    "doing": "等待 iOS 构建完成",
+    "doing_at": "2026-12-16T15:56:00Z"
   },
   "holder": "claude/a04-bonus566",
   "id": "A04-bonus566",
