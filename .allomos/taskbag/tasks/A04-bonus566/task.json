@@ -5,7 +5,7 @@
     "tatakikun"
   ],
   "heartbeat": {
-    "at": "2026-12-16T15:40:32Z",
+    "at": "2026-12-16T15:40:43Z",
     "busy_until": "2026-12-16T16:00:32Z",
     "by": "claude/a04-bonus566"
   },
@@ -13,8 +13,11 @@
   "id": "A04-bonus566",
   "iteration": "I05",
   "session": {
+    "agent": "claude-magpie",
     "by": "claude/a04-bonus566",
     "folder": ".",
+    "id": "5361c0cf-0631-4544-ba40-76602a37b845",
+    "kind": "terminal",
     "monitored": true
   },
   "state": "in_progress",
