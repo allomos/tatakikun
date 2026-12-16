@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-16T15:40:22Z",
+  "by": "claude/a04-bonus566",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A04-bonus566",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "5361c0cf-0631-4544-ba40-76602a37b845",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.92"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "ready",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "claude/a04-bonus566"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "claude-magpie",
+        "by": "claude/a04-bonus566",
+        "folder": ".",
+        "id": "5361c0cf-0631-4544-ba40-76602a37b845",
+        "kind": "terminal",
+        "monitored": true
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "a806c57e38be295f3b5678a12975b701432367e5be26660cbd59a8e85df613ba",
+    "value": "82c48f93c87581383c28b1f16678759bb869b7d6b14533c1f83630e9d8f93a7b31e57bcba7e2aebfefa53c002ddb82674bbfe9c566aeef8fc2e22bfde5f05f0a"
+  }
+}
