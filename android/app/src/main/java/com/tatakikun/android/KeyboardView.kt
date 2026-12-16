@@ -13,6 +13,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Build
 import android.os.SystemClock
@@ -203,10 +204,11 @@ class KeyboardView(context: Context, private val listener: Listener, private val
             text = textOff
             isAllCaps = false
             setPadding(0, 0, 0, 0)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setOnClickListener { listener.onToggleSingleCharacter() }
         }
-        candidates.addView(singleCharacter, LayoutParams(dp(56), dp(44)))
+        // The button keeps the bar's height as its tap target; its pill is drawn smaller inside.
+        candidates.addView(singleCharacter, LayoutParams(dp(52), dp(44)))
         candidates.addView(toggle, LayoutParams(dp(44), dp(50)))
         bar.addView(candidates, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, dp(50)))
         panel.addView(bar, LayoutParams(LayoutParams.MATCH_PARENT, dp(50)))
@@ -245,7 +247,7 @@ class KeyboardView(context: Context, private val listener: Listener, private val
         singleCharacter.visibility = if (showSingle) VISIBLE else GONE
         singleCharacter.isChecked = singleOn
         singleCharacter.setTextColor(if (singleOn) functionText else textColor)
-        singleCharacter.background = pressable(if (singleOn) functionColor else Color.TRANSPARENT, dp(16).toFloat())
+        singleCharacter.background = pressableChip(if (singleOn) functionColor else Color.TRANSPARENT)
 
         // The bar holds the candidates that fit whole (the first one always, cut short if it must);
         // the others of its row lead the list under ⌄.
@@ -533,6 +535,20 @@ class KeyboardView(context: Context, private val listener: Listener, private val
         val shape = GradientDrawable().apply { cornerRadius = radius; setColor(color) }
         val mask = GradientDrawable().apply { cornerRadius = radius; setColor(Color.WHITE) }
         return RippleDrawable(ColorStateList.valueOf(pressedColor), shape, mask)
+    }
+
+    /**
+     * The single-character chip: a compact capsule (as tall as the bar's clipboard chip) drawn
+     * inside the button's taller tap target, so the pill stays small while the whole row height
+     * takes taps.
+     */
+    private fun pressableChip(color: Int): RippleDrawable {
+        val radius = dp(16).toFloat()
+        val shape = GradientDrawable().apply { cornerRadius = radius; setColor(color) }
+        val mask = GradientDrawable().apply { cornerRadius = radius; setColor(Color.WHITE) }
+        val inset = dp(6)
+        return RippleDrawable(ColorStateList.valueOf(pressedColor),
+            InsetDrawable(shape, 0, inset, 0, inset), InsetDrawable(mask, 0, inset, 0, inset))
     }
 
     /**
