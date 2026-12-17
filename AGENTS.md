@@ -2,7 +2,7 @@
 
 Shared rules for every AI agent working on this project.
 
-## Tasks: Allomos (v47)
+## Tasks: Allomos (v49)
 
 If `alm` is not available on this computer, ignore this section: go on with the rest of this
 file and what the person asks, and do not stop over it, edit the taskbag files by hand, or
@@ -28,7 +28,10 @@ the project notes (below).
   --branch <the branch you are on>` (as your version control tool shows it; in Git:
   `git branch --show-current`), and save and share the claim right away with your version
   control tool (it prints the Git commands as the example): until your claim is shared, other
-  sessions do not see it. Every task has a base branch, by its real name: it starts from it and
+  sessions do not see it. When the taskbag is in the code's repository, `alm` run in a task's
+  worktree works on the main checkout's taskbag, and its commands save and share each task change
+  on the base branch, where the Allomos app and other sessions see it at once; never commit
+  taskbag files in the worktree. Every task has a base branch, by its real name: it starts from it and
   merges back into it; the claim records your working branch and prints the base to start from
   and merge into, with the Git commands as the example. When you claim, pass what the Allomos
   app needs to reopen your session: `--session-agent <your agent's id>`, `--session-id <your
@@ -215,13 +218,6 @@ the project notes (below).
   and which step matters most. Last, the technical detail: commit IDs, commands, task IDs, file
   names. Never open with a commit ID, a command or a file name. Details: `alm guide workflow`,
   step 5.
-- Quota: each time you read your usage (in Claude Code: `get_usage`), at the handoff gate's check
-  and whenever `alm` asks, report the figure with `alm quota --agent <your agent's id, e.g.
-  claude-code or codex> --left <percent> [--resets <local date and time>] [--account <name, only
-  if you can tell one; never an email>]`; the Allomos app shows it beside the agent. `alm claim`,
-  `alm label`, `alm release`, `alm done` and `alm handoff` ask for it when your last report is
-  missing or 30 minutes old or more: read your usage then and report it. It stays on this
-  computer: nothing to share.
 
 Shared rules: every AI agent on this project follows one set of shared rules, in AGENTS.md.
 - Shared rules live only in AGENTS.md; never add a shared rule to one agent's own file (such as
