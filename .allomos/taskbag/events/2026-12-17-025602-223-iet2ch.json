@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-17T02:56:02Z",
+  "by": "claude/a04-bonus566-r2",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A04-bonus566",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "38d25ec3-3a31-442f-bcb4-3a47dc8ecabf",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.92"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "任务已完成并合入 master，只剩人在真机/模拟器上的目视检查（约 5–10 分钟，步骤附在 done 记录里；最关键的是分别在浅色、深色模式下看两端「单字」按钮的选中与未选中两种状态）。不需要再做别的事。\n\n人要做的：没有必须做的。目视检查满意就在 Allomos 里标记已检查（`alm checked A04-bonus566`）；不满意就重开这个任务调整。两条 AI 决定（视觉选择、AGENTS.md 同步）列在 To review 里，可一并审。\n\n技术细节：\n- 接手了失联会话 claude/a04-bonus566（本会话 claude/a04-bonus566-r2）。它的 WIP 提交 136a130 就是最终改动；本会话没有再改代码，只做验证与合入。\n- 验证全部通过：Android 构建（`scripts/build-android-app.sh`，exit 0，Gradle 判定 up-to-date，即 APK 由当前代码编译而成）；Android 单元测试 ClipHistoryTest 5/5；iOS 构建（`scripts/build-ios.sh`，exit 0，未启动模拟器）；Mac `swift test` 142/142。iOS UI 测试与 `scripts/test-android.sh` 按项目注意事项未运行（要启动模拟器/仿真器）。\n- 合并提交 fccabfe 已推送 origin/master；本地工作分支与工作树已按规则删除（origin/claude/a04-bonus566 保留，与其他已完成任务一致）。\n- 另按 alm 警告把 master 的 AGENTS.md Allomos 一节同步到 brief v49（91c8665）；其内容与分支上的 d33201a 相同，合入时未改变 master 的 AGENTS.md。\n- 风险已记 medium（M2+M3），touches none；例外 ex-3bmyw8（无人工检查完成）还没有 named 的接受人——等人表明接受后，用 `alm exception A04-bonus566 --of ex-3bmyw8 --accepted-by \"<谁>\"` 记录。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "claude/a04-bonus566-r2"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "4cc098e93a9b8eb5d6f08519b8a8fb10d25180564049ad3a855825befa8f4217",
+    "value": "43e942970fe8947427f1dc1af1aea00e6aff6662ce055b4c84636f8e8ef7ef538f2723c2144cbf87bd998bbd3f0d69f48178fef272fc1f078b9686a56db7c500"
+  }
+}
