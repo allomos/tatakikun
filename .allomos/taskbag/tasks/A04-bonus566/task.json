@@ -5,8 +5,7 @@
     "tatakikun"
   ],
   "heartbeat": {
-    "at": "2026-12-16T15:56:00Z",
-    "busy_until": "2026-12-16T16:11:00Z",
+    "at": "2026-12-17T01:07:00Z",
     "by": "claude/a04-bonus566",
     "doing": "等待 iOS 构建完成",
     "doing_at": "2026-12-16T15:56:00Z"
