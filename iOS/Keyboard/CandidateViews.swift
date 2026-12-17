@@ -35,6 +35,7 @@ final class CandidateBar: UIView {
     private let toggle = UIButton(type: .system)
     private let singleCharacter = UIButton(type: .system)
     private lazy var singleWidth = singleCharacter.widthAnchor.constraint(equalToConstant: 0)
+    private lazy var singleHeight = singleCharacter.heightAnchor.constraint(equalToConstant: 0)
     /// A short line in place of the candidates (Ctrl+C without Full Access), until the next key.
     private let notice = UILabel()
 
@@ -99,9 +100,9 @@ final class CandidateBar: UIView {
             scroll.bottomAnchor.constraint(equalTo: bottomAnchor),
             scroll.trailingAnchor.constraint(equalTo: singleCharacter.leadingAnchor),
             singleCharacter.trailingAnchor.constraint(equalTo: toggle.leadingAnchor),
-            singleCharacter.topAnchor.constraint(equalTo: topAnchor, constant: 2),
-            singleCharacter.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -2),
+            singleCharacter.centerYAnchor.constraint(equalTo: centerYAnchor),
             singleWidth,
+            singleHeight,
             toggle.trailingAnchor.constraint(equalTo: trailingAnchor),
             toggle.topAnchor.constraint(equalTo: topAnchor),
             toggle.bottomAnchor.constraint(equalTo: bottomAnchor),
@@ -133,12 +134,14 @@ final class CandidateBar: UIView {
 
     private func showSingleCharacter(visible: Bool, on: Bool) {
         singleCharacter.isHidden = !visible
-        singleWidth.constant = visible ? 52 : 0
+        // A compact chip in the middle of the bar, not a block filling its height.
+        singleWidth.constant = visible ? 50 : 0
+        singleHeight.constant = visible ? 32 : 0
         guard visible else { return }
         var config = on ? UIButton.Configuration.tinted() : .plain()
-        config.attributedTitle = AttributedString("单字", attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15)]))
+        config.attributedTitle = AttributedString("单字", attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 14)]))
         config.cornerStyle = .capsule
-        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4)
+        config.contentInsets = NSDirectionalEdgeInsets(top: 3, leading: 6, bottom: 3, trailing: 6)
         singleCharacter.configuration = config
         singleCharacter.accessibilityValue = on ? "开启" : "关闭"
         if on { singleCharacter.accessibilityTraits.insert(.selected) }
