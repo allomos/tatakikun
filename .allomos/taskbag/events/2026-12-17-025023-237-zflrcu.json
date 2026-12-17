@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-17T02:50:23Z",
+  "by": "claude/a04-bonus566-r2",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-bonus566",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "38d25ec3-3a31-442f-bcb4-3a47dc8ecabf",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "7cc6b530bb8ed69e7b685f49226eb548be710541",
+    "alm": "0.1.92"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "按 alm 警告把 master 的 AGENTS.md Allomos 一节同步到 alm brief（v49），单独提交（91c8665）；工作分支上前一会话的同一同步（d33201a）内容与之完全相同，合入时不会改变 master 内容。其余共享规则未动。",
+      "kind": "principle"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "93a7b9b496cb3001e8f5d21879f28ebfe1f09ee433dacc4c44073fa4c17c3837",
+    "value": "2861145449bf52d5a105afc858d9b3e022877ed2a645f60084861502685b9f7540425979793236b6f68210b84d2ae2910c2896aa6a3c18e2ee49432d3bd82c0b"
+  }
+}
