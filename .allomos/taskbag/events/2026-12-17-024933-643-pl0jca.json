@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-17T02:49:33Z",
+  "by": "claude/a04-bonus566-r2",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-bonus566",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "38d25ec3-3a31-442f-bcb4-3a47dc8ecabf",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.92"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "视觉决定（两端“单字”按钮选中态）：Android 为 52×32dp 胶囊（按钮点击区保持 52×44dp，胶囊以内缩 6dp 绘制，圆角 16dp，选中用 functionColor/functionText 配色，文字 14sp），与工具栏剪贴板芯片同高、同圆角、同配色；iOS 为 50×32pt 胶囊芯片，在 46pt 候选栏中垂直居中（选中 .tinted 与剪贴板芯片同款，未选中 .plain 无填充），文字 14pt。两端选中/未选中以“有填充 vs 无填充”区分，深浅色随系统配色自动适配。理由：任务要求紧凑且与各自键盘风格协调，剪贴板芯片是栏内现成的同类元素，沿用其比例与配色最不突兀。"
+    },
+    {
+      "field": "labels",
+      "to": [
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "6d38fcce3d355d9670a874940c1814148f9b601bff43dc4438ae22a10f5ad67e",
+    "value": "0e5e8c29dd6851d7db95a45dfb0b76584b332973a234bd8595cef1fd7fb81f1585c02e07c4c4c35702dc91ffcb9a1db44cee5a7cda9c02ff976b67c99953c703"
+  }
+}
