@@ -5,19 +5,18 @@
     "tatakikun"
   ],
   "heartbeat": {
-    "at": "2026-12-17T01:07:00Z",
-    "by": "claude/a04-bonus566",
-    "doing": "等待 iOS 构建完成",
-    "doing_at": "2026-12-16T15:56:00Z"
+    "at": "2026-12-17T01:49:35Z",
+    "busy_until": "2026-12-17T02:09:35Z",
+    "by": "claude/a04-bonus566-r2"
   },
-  "holder": "claude/a04-bonus566",
+  "holder": "claude/a04-bonus566-r2",
   "id": "A04-bonus566",
   "iteration": "I05",
   "session": {
     "agent": "claude-magpie",
-    "by": "claude/a04-bonus566",
+    "by": "claude/a04-bonus566-r2",
     "folder": ".",
-    "id": "5361c0cf-0631-4544-ba40-76602a37b845",
+    "id": "38d25ec3-3a31-442f-bcb4-3a47dc8ecabf",
     "kind": "terminal",
     "monitored": true
   },
