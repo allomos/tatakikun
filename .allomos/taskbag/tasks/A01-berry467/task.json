@@ -1,7 +1,7 @@
 {
   "area": "A01",
   "difficulty": 2,
-  "handoff_note": "开始发布：升级版本号到 0.6.19、跑测试、制作安装器并安装，再发 GitHub Release。工作分支 master。",
+  "handoff_note": "v0.6.19 已发布并安装到本机。批准者的请求（2026-12-21，对话）：发布一个新版本，在本地制作一个安装器并安装。GitHub Release v0.6.19 已建（pkg + apk + 校验文件），本机已从 Release 下载安装 v0.6.19 并运行。下一步：无——任务完成，待人工确认。技术细节：版本号提交 6848d5d，标签 v0.6.19；pkg SHA-256 6a364c12…ebd5 校验通过；安卓签名证书 05d10759…bdb41 与密钥一致；144 项测试通过；备份在 Backups/pre-v0.6.19-diag3-20261221。",
   "holder": "claude/fork",
   "id": "A01-berry467",
   "iteration": "I05",

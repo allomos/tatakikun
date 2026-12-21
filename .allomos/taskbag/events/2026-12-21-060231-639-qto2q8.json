@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-21T06:02:31Z",
+  "by": "claude/fork",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.95"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "from": "开始发布：升级版本号到 0.6.19、跑测试、制作安装器并安装，再发 GitHub Release。工作分支 master。",
+      "to": "v0.6.19 已发布并安装到本机。批准者的请求（2026-12-21，对话）：发布一个新版本，在本地制作一个安装器并安装。GitHub Release v0.6.19 已建（pkg + apk + 校验文件），本机已从 Release 下载安装 v0.6.19 并运行。下一步：无——任务完成，待人工确认。技术细节：版本号提交 6848d5d，标签 v0.6.19；pkg SHA-256 6a364c12…ebd5 校验通过；安卓签名证书 05d10759…bdb41 与密钥一致；144 项测试通过；备份在 Backups/pre-v0.6.19-diag3-20261221。"
+    },
+    {
+      "field": "description",
+      "from": "**Outcome.** 发布一个新版本 v0.6.19：在 GitHub 上发布 Release，并在本地制作安装器（.pkg）完成安装，新输入法在本机运行。\n\n**Done means.**\n- GitHub 上有 v0.6.19 的 Release，附 macOS 安装包。\n- 本地用 `scripts/make-installer.sh` 制作的安装器已安装，`~/Library/Input Methods/Tatakikun.app` 是 v0.6.19 且能运行。\n- 版本号已在代码里升到 0.6.19。\n\n**Notes.**\n- 来源：批准者 2026-12-21 的请求。发布（Release）需要批准者批准——本任务即为其批准记录。\n- 当前本机运行的是 v0.6.18 Diagnostics build 3（诊断快照，A02-agent121）；发布版本按项目笔记的安装流程安装，备份规则见 project-notes 的 Running。\n",
+      "to": "**Outcome.** 发布一个新版本 v0.6.19：在 GitHub 上发布 Release，并在本地制作安装器（.pkg）完成安装，新输入法在本机运行。\n\n**Done means.**\n- GitHub 上有 v0.6.19 的 Release，附 macOS 安装包。\n- 本地用 `scripts/make-installer.sh` 制作的安装器已安装，`~/Library/Input Methods/Tatakikun.app` 是 v0.6.19 且能运行。\n- 版本号已在代码里升到 0.6.19。\n\n**Notes.**\n- 来源：批准者 2026-12-21 的请求。发布（Release）需要批准者批准——本任务即为其批准记录。\n- 当前本机运行的是 v0.6.18 Diagnostics build 3（诊断快照，A02-agent121）；发布版本按项目笔记的安装流程安装，备份规则见 project-notes 的 Running。\n\n## Evidence\n\n- 2026-12-21, claude/fork: v0.6.19 release published: https://github.com/allomos/tatakikun/releases/tag/v0.6.19 (tag v0.6.19 on commit 6848d5d). Assets: Tatakikun-0.6.19.pkg, .pkg.sha256, Tatakikun-0.6.19-android.apk, .apk.sha256. Installed locally from the downloaded release: sha256 OK, installer succeeded, installed version reads 0.6.19, Tatakikun running after launchctl kickstart.\n"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "claude/fork"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "cfd435db437746a74d515767c87dc991964d6d8610fe681f07088848ef913af1",
+    "value": "4310343cadd6a086308ebd3889014eee4610ecdc48221115ddd22c8a130bfbbfc7273ba0f72ba3881a88788222667e9dab1c66e1c04db4cc77f2202f4bbe5601"
+  }
+}

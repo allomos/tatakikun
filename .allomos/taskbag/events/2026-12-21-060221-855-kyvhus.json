@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-21T06:02:21Z",
+  "by": "claude/fork",
+  "via": "alm",
+  "command": "classify",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.95"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "risk",
+      "to": "high"
+    },
+    {
+      "field": "touches",
+      "to": [
+        "production"
+      ]
+    },
+    {
+      "field": "reason",
+      "to": "H2 release (v0.6.19 published on GitHub and installed on this Mac) plus H4: the running v0.6.18 diagnostics build was replaced by the official build."
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "7764aa224e0611c6f1865b8967465a3b11b60e144215c84743ff1827cce51fe0",
+    "value": "856e7a0bbad9438df98306ea4eacb2b80b6dd47465d4c70d966046716f22600bc583d9ff790df8cda4ecbb5fe5f9ceb7cc070a9640ec684bfd8abae546470705"
+  }
+}

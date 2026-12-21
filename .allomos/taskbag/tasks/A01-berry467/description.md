@@ -8,3 +8,7 @@
 **Notes.**
 - 来源：批准者 2026-12-21 的请求。发布（Release）需要批准者批准——本任务即为其批准记录。
 - 当前本机运行的是 v0.6.18 Diagnostics build 3（诊断快照，A02-agent121）；发布版本按项目笔记的安装流程安装，备份规则见 project-notes 的 Running。
+
+## Evidence
+
+- 2026-12-21, claude/fork: v0.6.19 release published: https://github.com/allomos/tatakikun/releases/tag/v0.6.19 (tag v0.6.19 on commit 6848d5d). Assets: Tatakikun-0.6.19.pkg, .pkg.sha256, Tatakikun-0.6.19-android.apk, .apk.sha256. Installed locally from the downloaded release: sha256 OK, installer succeeded, installed version reads 0.6.19, Tatakikun running after launchctl kickstart.
