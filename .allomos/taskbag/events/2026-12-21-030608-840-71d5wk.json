@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-21T03:06:08Z",
+  "by": "claude-magpie",
+  "via": "alm",
+  "command": "label",
+  "kind": "task",
+  "id": "A04-rhyme510",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "adc76531-4369-47ce-a16d-ca453ba372fa",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "to": [
+        "读代码、定位收起态候选条与单字切换"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "6c9cfb6da40a3c05aec8ac654babb5a07d76b0d8324a94184db31bf673efba7a",
+    "value": "f620be583e1d56c4744d947849876b182929cf7fcaa0418eb24404f3dd6d890ef6ad4dc5f2e77e3c88d232c97aea22e699e49535d58e3f043184f4cfeea7d20c"
+  }
+}

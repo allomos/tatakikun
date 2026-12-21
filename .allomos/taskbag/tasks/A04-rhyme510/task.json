@@ -5,13 +5,16 @@
     "tatakikun"
   ],
   "heartbeat": {
-    "at": "2026-12-21T03:05:54Z",
+    "at": "2026-12-21T03:06:08Z",
     "busy_until": "2026-12-21T03:25:54Z",
     "by": "claude-magpie"
   },
   "holder": "claude-magpie",
   "id": "A04-rhyme510",
   "iteration": "I05",
+  "labels": [
+    "读代码、定位收起态候选条与单字切换"
+  ],
   "session": {
     "agent": "claude-magpie",
     "by": "claude-magpie",
