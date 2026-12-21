@@ -121,6 +121,58 @@ final class SingleCharacterTests: XCTestCase {
         XCTAssertEqual(c.selected?.text, kept, "back to the full list on the same candidate")
     }
 
+    /// A04-rhyme510: the folded panel's toggle. Turning 单字 mode on while the panel is collapsed
+    /// filters the candidates at once and keeps the panel collapsed; off brings the full list back.
+    func testToggleFromTheCollapsedPanel() throws {
+        let c = Composer(engine: try normalEngine())
+        for ch in "nihao" { _ = c.handle(.letter(ch)) }
+        XCTAssertFalse(c.isExpanded, "the panel starts folded")
+        XCTAssertTrue(c.canExpand)
+
+        c.toggleSingleCharacter()
+        XCTAssertTrue(c.singleCharacterOnly)
+        XCTAssertEqual(c.input, "nihao")
+        XCTAssertFalse(c.isExpanded, "the toggle keeps the panel folded")
+        let folded = c.visibleRows
+        XCTAssertEqual(folded.count, 1, "only the bar shows while folded")
+        XCTAssert(folded[0].allSatisfy { $0.kind == .raw || $0.text.count == 1 },
+                  "\(folded[0].map(\.text))")
+        XCTAssert(c.rows.flatMap { $0 }.allSatisfy { $0.kind == .raw || $0.text.count == 1 },
+                  "\(c.rows.flatMap { $0 }.map(\.text))")
+
+        c.toggleSingleCharacter()
+        XCTAssertFalse(c.singleCharacterOnly)
+        XCTAssertFalse(c.isExpanded, "still folded")
+        XCTAssertTrue(c.rows.first?.contains { $0.text == "你好" } ?? false,
+                      "\(c.rows.first?.map(\.text) ?? [])")
+    }
+
+    /// The folded toggle also works with a single row (no ⌄ to open), the case the folded panel
+    /// used to hide the button for.
+    func testToggleFromAFoldedPanelWithASingleRow() {
+        let lexicon = Lexicon(entries: [
+            .init(key: "huoche", word: "火车", cost: 20),
+            .init(key: "huoche", word: "火", cost: 30),
+        ])
+        // A row wide enough for every candidate: one row only, nothing to expand.
+        let engine = Engine(chinese: lexicon, japanese: nil, english: nil, rowSize: 3)
+        let c = Composer(engine: engine)
+        for letter in "huoche" { _ = c.handle(.letter(letter)) }
+        XCTAssertFalse(c.canExpand, "\(c.rows.map { $0.map(\.text) })")
+        let fullList = c.visibleRows
+        c.toggleSingleCharacter()
+        XCTAssertTrue(c.singleCharacterOnly)
+        XCTAssertFalse(c.isExpanded)
+        let folded = c.visibleRows
+        XCTAssertEqual(folded.count, 1)
+        XCTAssert(folded[0].contains { $0.text == "火" }, "\(folded[0].map(\.text))")
+        XCTAssertFalse(folded[0].contains { $0.text == "火车" }, "the two-character word is out")
+        c.toggleSingleCharacter()
+        XCTAssertFalse(c.singleCharacterOnly)
+        XCTAssertFalse(c.isExpanded)
+        XCTAssertEqual(c.visibleRows, fullList)
+    }
+
     func testToggleStaysExpandedWhenOnlyOneRowRemains() {
         let lexicon = Lexicon(entries: [
             .init(key: "huoche", word: "火车", cost: 20),

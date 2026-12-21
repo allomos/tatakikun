@@ -133,8 +133,9 @@ final class PanelContentView: NSView {
     func update(_ composer: Composer, maxWidth: CGFloat = 1000) {
         header = composer.input
         singleOn = composer.singleCharacterOnly
-        // If there is no second row to open, keep the active toggle available in the folded panel.
-        showsSingleButton = composer.isExpanded || (singleOn && !composer.canExpand && !composer.isMark)
+        // The toggle is available in the folded panel too, the same as expanded (A04-rhyme510);
+        // marks are not words, so 单字 mode has nothing to filter there.
+        showsSingleButton = !composer.isMark
         if composer.isExpanded {
             hint = "↑ 收起  Esc"
         } else {
