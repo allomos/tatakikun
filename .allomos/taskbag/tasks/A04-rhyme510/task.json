@@ -5,11 +5,11 @@
     "tatakikun"
   ],
   "heartbeat": {
-    "at": "2026-12-21T03:11:06Z",
-    "busy_until": "2026-12-21T03:17:06Z",
+    "at": "2026-12-21T03:12:58Z",
+    "busy_until": "2026-12-21T03:20:58Z",
     "by": "claude-magpie",
-    "doing": "跑 swift test（SingleCharacterTests 先行）",
-    "doing_at": "2026-12-21T03:11:06Z"
+    "doing": "swift build + 全量 swift test 回归",
+    "doing_at": "2026-12-21T03:12:58Z"
   },
   "holder": "claude-magpie",
   "id": "A04-rhyme510",
