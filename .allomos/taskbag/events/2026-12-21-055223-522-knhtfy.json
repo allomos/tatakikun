@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-21T05:52:23Z",
+  "by": "claude/fork",
+  "via": "alm",
+  "command": "claim",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "backlog",
+      "to": "in_progress"
+    },
+    {
+      "field": "holder",
+      "to": "claude/fork"
+    },
+    {
+      "field": "session",
+      "to": {
+        "agent": "claude-code",
+        "app_session_id": "local_b4caf133-b4f5-42ca-b142-fce46e815433",
+        "by": "claude/fork",
+        "folder": ".",
+        "id": "local_b4caf133-b4f5-42ca-b142-fce46e815433",
+        "kind": "desktop"
+      }
+    },
+    {
+      "field": "working_branch",
+      "to": "master"
+    },
+    {
+      "field": "reason",
+      "to": "批准者 2026-12-21 直接要求发布新版本并本地安装"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "932285b1bdcd3ecf414093e7edbde1291a329c74284c49debb6995ebfa4c351c",
+    "value": "9ff05e1dd23c07c101f7aa0c7d6c8447205a386407943c6651207aed4bece2bf29c1c4f6d586c89daad908fee082d202624d467ac4a6e0e1d575e3977a56640e"
+  }
+}
