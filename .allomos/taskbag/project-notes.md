@@ -4,7 +4,7 @@ What every session must know, whatever its task. Keep it short, and change lines
 
 ## Running
 
-- Tatakikun v0.6.18 (official release .pkg, no diagnostics) runs as the user login item (installed 2026-12-07 from build/Tatakikun-0.6.18.pkg). The older v0.6.17 Diagnostics build 1 is saved in Tatakikun/Backups under the user Application Support folder; a diagnostics build needs the flag and the commands in docs/candidate-latency.md.
+- Tatakikun v0.6.19 (official release .pkg, no diagnostics) runs as the user login item (installed 2026-12-21 from the v0.6.19 GitHub release into ~/Library/Input Methods). The replaced v0.6.18 Diagnostics build 3 is saved in Tatakikun/Backups/pre-v0.6.19-diag3-20261221; the official v0.6.18 build 1 is in Tatakikun/Backups/pre-diagnostics-0.6.18-20261208. A diagnostics build needs the flag and the commands in docs/candidate-latency.md.
 - Android emulators stopped (2026-10-26).
 
 ## Pitfalls
