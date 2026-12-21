@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-21T03:18:27Z",
+  "by": "claude-magpie",
+  "via": "alm",
+  "command": "done",
+  "kind": "task",
+  "id": "A04-rhyme510",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "adc76531-4369-47ce-a16d-ca453ba372fa",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "done"
+    },
+    {
+      "field": "without_human_check",
+      "to": "工作做完并测过：三端收起态切换已实现，swift test 全绿（144 项含新增收起态测试），Android 单测绿，iOS/Android 应用与 UI 测试已编译；只剩人的亲手检查（Mac 安装、模拟器），按项目惯例模拟器测试不自动跑。检查步骤与截图在 build/verification/A04-rhyme510/。"
+    },
+    {
+      "field": "human_check_steps",
+      "to": "# 怎样检查 A04-rhyme510（约 5–10 分钟）\n\n收起的候选词面板上现在也有“单字”切换按钮，和展开面板里的一样：开着是填充的，关着是描边的；\n点一下就立刻按单字筛选候选，面板保持收起。三端（macOS、iOS、Android）都改了。\n\n最重要的步骤（第 1 步）：在 Mac 上装上当前 master 的构建，打 nihao，看收起的候选条右上角\n有没有描边的“单字”按钮，点它后候选是否马上只剩单字（你、呢、泥…），按钮变填充；再点恢复。\n\n1. **Mac（最重要）**：`scripts/build.sh` 后 `scripts/install.sh`（或直接跑安装好的版本），\n   切到 Tatakikun 打 `nihao`：\n   - 收起的候选条右上角有描边“单字”按钮；点一下 → 候选立刻只剩单字相关候选，按钮变填充；\n     再点 → 恢复完整候选（你好等）。\n   - 开着时按 Esc 收起、上屏后继续打字，模式保持开着（“粘”的）；再点一下关闭。\n   - 不想装：看截图 `build/verification/A04-rhyme510/`（folded-off、folded-on、expanded-off），\n     或 `swift build` 后跑 `.build/debug/Tatakikun --snapshot nihao out.png [keys=single]`。\n2. **iOS（约 3 分钟）**：`scripts/build-ios.sh test` 跑 UI 测试\n   `testSingleCharacterToggleStaysAvailableWhileTyping`（已改为从收起态切换：收起时按钮在、\n   点击筛选、保持收起、跨上屏粘住、收起态关闭恢复）。模拟器测试按项目惯例没跑，留给你。\n3. **Android（约 3 分钟）**：模拟器或手机上装应用，打 `nihao`：收起的候选条右侧有“单字”\n   按钮，点击后立刻只剩单字候选；再点恢复。单元测试（`./gradlew testDebugUnitTest`）已过，\n   模拟器打字测试按项目惯例没跑。\n\n自动化已过：`swift test` 全绿（144 项，含新增的收起态切换测试\n`testToggleFromTheCollapsedPanel`、`testToggleFromAFoldedPanelWithASingleRow`）；\niOS 应用、键盘和 UI 测试已编译（build-for-testing）；Android Kotlin 已编译。\n"
+    },
+    {
+      "field": "exception",
+      "to": {
+        "id": "ex-8sp07s",
+        "kind": "without_human_check",
+        "why": "工作做完并测过：三端收起态切换已实现，swift test 全绿（144 项含新增收起态测试），Android 单测绿，iOS/Android 应用与 UI 测试已编译；只剩人的亲手检查（Mac 安装、模拟器），按项目惯例模拟器测试不自动跑。检查步骤与截图在 build/verification/A04-rhyme510/。"
+      }
+    },
+    {
+      "field": "reason",
+      "to": "工作做完并测过：三端收起态切换已实现，swift test 全绿（144 项含新增收起态测试），Android 单测绿，iOS/Android 应用与 UI 测试已编译；只剩人的亲手检查（Mac 安装、模拟器），按项目惯例模拟器测试不自动跑。检查步骤与截图在 build/verification/A04-rhyme510/。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "db561d761e4a94de4d7b2f8276e4a5ad6014b9d4f732521ce28e944972665583",
+    "value": "af2d8613a245f60c0b0b0b31bd74ac93d948c201d5dab0651b88811d47173a36d3b28eb24409cc0a594e6b181c777af82c8c2f71b8013ab2031cb5f057267605"
+  }
+}
