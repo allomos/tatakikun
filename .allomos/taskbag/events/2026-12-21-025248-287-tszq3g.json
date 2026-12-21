@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-21T02:52:48Z",
+  "via": "alm",
+  "command": "ready",
+  "kind": "task",
+  "id": "A04-rhyme510",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.93"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "backlog",
+      "to": "ready"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "c55e1470e5b7b864d1140f1068efd16566308b4d0e04b921d2762103832a616d",
+    "value": "e85e890ecde024e97ca008bb0524f7fea1f2eb6434a9aae6180533fa5d4d494e789ca4efeefca2d2880970234d88fd22acbd7e00d2ea93cfe404c0ca510eaa08"
+  }
+}
