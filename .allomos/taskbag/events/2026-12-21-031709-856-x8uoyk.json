@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-21T03:17:09Z",
+  "by": "claude-magpie",
+  "via": "alm",
+  "command": "ai-decided",
+  "kind": "task",
+  "id": "A04-rhyme510",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "adc76531-4369-47ce-a16d-ca453ba372fa",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "ai_decision",
+      "to": "收起态的切换方式：三端都直接沿用与展开面板一致的单字按钮（macOS 候选条头部右上角、iOS 候选条右侧、Android 候选条右侧），不再用收起后不可点的提示文字；开时填充、关时描边/素色，与展开态外观相同。标注（marks）模式下 macOS 仍不显示按钮（标注不是词，单字筛选无意义）。理由：任务说明建议的做法，且与展开态一致、改动最小。截图：build/verification/A04-rhyme510/（收起-关、收起-开、展开-关）。"
+    },
+    {
+      "field": "labels",
+      "from": [
+        "读代码、定位收起态候选条与单字切换"
+      ],
+      "to": [
+        "读代码、定位收起态候选条与单字切换",
+        "AI decisions to review"
+      ]
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "2d16eaf3bebdb48e1d7730434c646ebfb69e5e9cc3ca589afff4adcd13160a35",
+    "value": "16cd107f9eb7ed07d24997e9c5c5cbbb5203a8c2b7c7598766743c352c6913cb34ef05d81ea1155be704635a45901f23666c8d80f6ab5a60007d8937f0c1860d"
+  }
+}
