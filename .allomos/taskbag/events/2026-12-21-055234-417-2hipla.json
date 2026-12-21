@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-21T05:52:34Z",
+  "by": "claude/fork",
+  "via": "alm",
+  "command": "note",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "开始发布：升级版本号到 0.6.19、跑测试、制作安装器并安装，再发 GitHub Release。工作分支 master。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f379673a1be18b161540beaefb8e4f76c45673ae7a3a721d7f3d2fc63fe27765",
+    "value": "15471ec019af3d35fd32927c2872e43aa4046fbfd46c06ee07eb0d6d7b35a34ed62716f2cfa6d17c3163ebc20ba87c73cde177d1151e52a2e142c763553d6f07"
+  }
+}

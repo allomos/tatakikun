@@ -1,6 +1,7 @@
 {
   "area": "A01",
   "difficulty": 2,
+  "handoff_note": "开始发布：升级版本号到 0.6.19、跑测试、制作安装器并安装，再发 GitHub Release。工作分支 master。",
   "holder": "claude/fork",
   "id": "A01-berry467",
   "iteration": "I05",
