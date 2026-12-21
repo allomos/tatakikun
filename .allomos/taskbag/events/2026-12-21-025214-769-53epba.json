@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-21T02:52:14Z",
+  "via": "alm",
+  "command": "add task",
+  "kind": "task",
+  "id": "A04-rhyme510",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.93"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "title",
+      "to": "候选词面板收起时也能切换“单字”模式"
+    },
+    {
+      "field": "area",
+      "to": "A04"
+    },
+    {
+      "field": "folders",
+      "to": [
+        "tatakikun"
+      ]
+    },
+    {
+      "field": "difficulty",
+      "to": 2
+    },
+    {
+      "field": "state",
+      "to": "backlog"
+    },
+    {
+      "field": "description",
+      "to": "**Outcome.** 候选词面板收起（不展开）时，也能切换“单字”模式：在收起状态的候选条上提供与展开面板一致的切换方式（如右上角保留“单字”提示并可点击），开启或关闭后候选立即按单字筛选显示。\n\n**Done means.**\n- 面板收起时可见单字模式的切换方式，点击后面板直接显示筛选后的候选（开启时仅剩单字相关候选，关闭时恢复完整候选）。\n- 与展开面板的切换行为一致：模式仍是“粘”的，上屏、Esc 收起、换输入框都保持开启状态。\n- 切换的自动化测试覆盖（收起状态下切换、筛选结果正确）。\n\n**Notes.**\n- 来源：A04-mint923 的改进。原任务只在面板展开时显示“单字”按钮，收起后仅在右上角提示里带“单字”两字（不可点击）。\n- 收起状态下的切换方式（点击提示文字、图标或其它交互）属外观/交互细节，由实现者决定并用 `alm ai-decided` 记录；macOS、iOS、Android 三端都要支持（引擎层已就绪）。\n"
+    },
+    {
+      "field": "base_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "560e1ac339b32059b8e49959914e979d3e8b90b3840c4576d6cbac23ca3f22b7",
+    "value": "9c609a66358abfa66a6439ea5cce3d1d2ee5f33939358c76617127de1d104a8167190b1654f49b29ed7b7b5ced89feb027b8d70690c326786b75b49e0c9bf70f"
+  }
+}
