@@ -127,8 +127,8 @@ final class CandidateBar: UIView {
         scroll.contentOffset = .zero
         toggle.setTitle(expanded ? "⌃" : "⌄", for: .normal)
         toggle.isHidden = !canExpand && !expanded
-        // While the filter is on, the button stays within reach even with only the typed letters left.
-        showSingleCharacter(visible: !input.isEmpty && (expanded || singleOn), on: singleOn)
+        // The toggle is available in the folded bar too, the same as expanded (A04-rhyme510).
+        showSingleCharacter(visible: !input.isEmpty, on: singleOn)
         notice.isHidden = true
     }
 

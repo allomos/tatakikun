@@ -41,21 +41,32 @@ final class KeyboardUITests: XCTestCase {
         XCTAssertFalse(text.isEmpty)
     }
 
+    /// A04-rhyme510: the 单字 toggle is available while the bar is folded, not only expanded:
+    /// tapping it filters the candidates at once, the bar stays folded, and the mode is sticky.
     func testSingleCharacterToggleStaysAvailableWhileTyping() {
         let expand = app.buttons["expand"]
         let single = app.buttons["singleCharacter"]
         type("nihao")
         XCTAssertTrue(app.buttons["你好"].exists)
-        XCTAssertFalse(single.exists)
-        expand.tap()
+        XCTAssertTrue(single.exists, "the toggle is there while the bar is folded")
         XCTAssertEqual(single.value as? String, "关闭")
         single.tap()
         XCTAssertEqual(single.value as? String, "开启")
         XCTAssertFalse(app.buttons["你好"].exists)
         XCTAssertTrue(app.buttons["你"].exists)
         XCTAssertEqual(text, "nihao")
-        attach("single character on")
+        XCTAssertTrue(app.buttons["q"].exists, "the bar stays folded: the keys are still there")
+        attach("single character on, folded")
 
+        // Off from the folded bar brings the full list back.
+        single.tap()
+        XCTAssertEqual(single.value as? String, "关闭")
+        XCTAssertTrue(app.buttons["你好"].exists)
+
+        // On again, and sticky over expanding, committing and typing on.
+        single.tap()
+        expand.tap()
+        XCTAssertEqual(single.value as? String, "开启")
         expand.tap()
         app.buttons["return"].tap()
         type("qwzx")
@@ -63,13 +74,13 @@ final class KeyboardUITests: XCTestCase {
         XCTAssertTrue(single.isHittable)
         XCTAssertTrue(app.buttons["qwzx"].exists)
         single.tap()
-        XCTAssertFalse(single.exists)
+        XCTAssertTrue(single.exists, "the toggle stays reachable with only the letters left")
+        XCTAssertEqual(single.value as? String, "关闭")
         app.buttons["return"].tap()
         XCTAssertEqual(text, "nihaoqwzx")
 
         type("nihao")
         XCTAssertTrue(app.buttons["你好"].exists)
-        expand.tap()
         XCTAssertEqual(single.value as? String, "关闭")
         attach("single character off")
     }

@@ -242,8 +242,8 @@ class KeyboardView(context: Context, private val listener: Listener, private val
         expanded = state?.expanded == true
         val open = expanded || overflowOpen
         val singleOn = state?.singleCharacterOnly == true
-        // While the filter is on, the button stays within reach even with only the typed letters left.
-        val showSingle = composing && (open || singleOn)
+        // The toggle is available in the folded bar too, the same as expanded (A04-rhyme510).
+        val showSingle = composing
         singleCharacter.visibility = if (showSingle) VISIBLE else GONE
         singleCharacter.isChecked = singleOn
         singleCharacter.setTextColor(if (singleOn) functionText else textColor)
