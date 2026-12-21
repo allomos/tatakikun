@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-21T03:18:11Z",
+  "by": "claude-magpie",
+  "via": "alm",
+  "command": "handoff",
+  "kind": "task",
+  "id": "A04-rhyme510",
+  "agent": "claude",
+  "tool": "claude_cli",
+  "actor": {
+    "session": "adc76531-4369-47ce-a16d-ca453ba372fa",
+    "model": "allomos-com/allomos-ai",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "handoff_note",
+      "to": "做完了，已合入 master 并用 --without-human-check 收尾：三端（macOS、iOS、Android）的收起候选面板现在都有和展开态一致的“单字”按钮，点击即筛选、面板保持收起，模式仍粘住。剩下只有人的亲手检查（Mac 安装试、iOS 模拟器 UI 测试、Android 模拟器），步骤和截图都在 build/verification/A04-rhyme510/（steps.md、三张面板截图）。运行模式：安静（开监测的人选的，会话转达）。技术细节：工作分支 claude/rhyme510 已合入 master（merge cab5490），本地分支与工作树已删，origin 上的分支留着由批准者删；改动文件：Sources/Tatakikun/CandidatePanel.swift、iOS/Keyboard/CandidateViews.swift、android/app/src/main/java/com/tatakikun/android/KeyboardView.kt、Tests/TatakikunCoreTests/SingleCharacterTests.swift、iOS/UITests/KeyboardUITests.swift；风险 medium（M3 外观交互、M2 手机检查未跑）已记录；AI 决定（收起态切换方式与截图位置）待批准者审。"
+    },
+    {
+      "field": "handed_off_by",
+      "to": "claude-magpie"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "f8abd4aae4fd15710d820d6f64669a41ee855225f6f92e7e966da8bb3fdaf577",
+    "value": "7dfc5b80bf4b922fe0c5e6edda30d5aa55deee4947c79b7a963d23b2c504a1144af07ba05f6f386f3f40703157a01b487aa908a5f16877a2e270ffddba608b00"
+  }
+}

@@ -4,8 +4,9 @@
   "folders": [
     "tatakikun"
   ],
+  "handoff_note": "做完了，已合入 master 并用 --without-human-check 收尾：三端（macOS、iOS、Android）的收起候选面板现在都有和展开态一致的“单字”按钮，点击即筛选、面板保持收起，模式仍粘住。剩下只有人的亲手检查（Mac 安装试、iOS 模拟器 UI 测试、Android 模拟器），步骤和截图都在 build/verification/A04-rhyme510/（steps.md、三张面板截图）。运行模式：安静（开监测的人选的，会话转达）。技术细节：工作分支 claude/rhyme510 已合入 master（merge cab5490），本地分支与工作树已删，origin 上的分支留着由批准者删；改动文件：Sources/Tatakikun/CandidatePanel.swift、iOS/Keyboard/CandidateViews.swift、android/app/src/main/java/com/tatakikun/android/KeyboardView.kt、Tests/TatakikunCoreTests/SingleCharacterTests.swift、iOS/UITests/KeyboardUITests.swift；风险 medium（M3 外观交互、M2 手机检查未跑）已记录；AI 决定（收起态切换方式与截图位置）待批准者审。",
   "heartbeat": {
-    "at": "2026-12-21T03:17:09Z",
+    "at": "2026-12-21T03:18:11Z",
     "busy_until": "2026-12-21T03:26:38Z",
     "by": "claude-magpie",
     "doing": "编译 Android 应用（build-android-app.sh）",
