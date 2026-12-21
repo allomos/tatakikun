@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-21T06:02:48Z",
+  "by": "claude/fork",
+  "via": "alm",
+  "command": "release",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.95"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "state",
+      "from": "in_progress",
+      "to": "ready"
+    },
+    {
+      "field": "holder",
+      "from": "claude/fork"
+    },
+    {
+      "field": "handoff_note",
+      "from": "v0.6.19 已发布并安装到本机。批准者的请求（2026-12-21，对话）：发布一个新版本，在本地制作一个安装器并安装。GitHub Release v0.6.19 已建（pkg + apk + 校验文件），本机已从 Release 下载安装 v0.6.19 并运行。下一步：无——任务完成，待人工确认。技术细节：版本号提交 6848d5d，标签 v0.6.19；pkg SHA-256 6a364c12…ebd5 校验通过；安卓签名证书 05d10759…bdb41 与密钥一致；144 项测试通过；备份在 Backups/pre-v0.6.19-diag3-20261221。",
+      "to": "发布与安装已完成：v0.6.19 在 GitHub Release 上，本机已安装并运行。只剩人工打字确认。"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "9db8086a6ee360431b6c39c2bdcf7c9a5781544d7b0edf615f1be80209918852",
+    "value": "b526a493bc0ccdc006c952c1ce0d055551f149b6bf0b707d96a5d610fee8b50677a8b2363f7fbc382ab6d86dbb8400ac7903d9fbee4dd280bf750d315fe2e200"
+  }
+}
