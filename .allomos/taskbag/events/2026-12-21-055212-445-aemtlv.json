@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-21T05:52:12Z",
+  "via": "alm",
+  "command": "add task",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "unknown",
+    "effort": "medium",
+    "permission_mode": "unknown",
+    "rules": "unknown",
+    "alm": "0.1.94"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "title",
+      "to": "发布 Tatakikun v0.6.19：GitHub Release 并发布本地安装器完成安装"
+    },
+    {
+      "field": "area",
+      "to": "A01"
+    },
+    {
+      "field": "difficulty",
+      "to": 2
+    },
+    {
+      "field": "state",
+      "to": "backlog"
+    },
+    {
+      "field": "description",
+      "to": "**Outcome.** 发布一个新版本 v0.6.19：在 GitHub 上发布 Release，并在本地制作安装器（.pkg）完成安装，新输入法在本机运行。\n\n**Done means.**\n- GitHub 上有 v0.6.19 的 Release，附 macOS 安装包。\n- 本地用 `scripts/make-installer.sh` 制作的安装器已安装，`~/Library/Input Methods/Tatakikun.app` 是 v0.6.19 且能运行。\n- 版本号已在代码里升到 0.6.19。\n\n**Notes.**\n- 来源：批准者 2026-12-21 的请求。发布（Release）需要批准者批准——本任务即为其批准记录。\n- 当前本机运行的是 v0.6.18 Diagnostics build 3（诊断快照，A02-agent121）；发布版本按项目笔记的安装流程安装，备份规则见 project-notes 的 Running。\n"
+    },
+    {
+      "field": "base_branch",
+      "to": "master"
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "d79e33987c4cb1318849143fec5d417b5aac1b301fe4549f2f0897cdfe7b6aca",
+    "value": "4438e5db5aeaa4f63f5a9507d853141ce4d46b9682bbec50c957e18e7c1e6e001f470b0fb69da5ed6fa4f4b579cf43ec4f2bcb21184f5135f77ac57abf1aba05"
+  }
+}
