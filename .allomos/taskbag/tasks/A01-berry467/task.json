@@ -2,9 +2,11 @@
   "area": "A01",
   "difficulty": 2,
   "handoff_note": "发布与安装已完成：v0.6.19 在 GitHub Release 上，本机已安装并运行。只剩人工打字确认。",
-  "human_check_steps": "约 1 分钟，最重要的是第 1 步：确认新版本真的能打字。\n\n1. 切到 Tatakikun 输入法，在任意输入框打 `computer`，确认候选正常（英文补全、中文、日文都能出）。\n2. 打 `woaini`，确认候选里有「我爱你」（引擎正常）。\n3. 菜单或系统设置里确认版本是 0.6.19（关于或版本号显示）。\n",
   "id": "A01-berry467",
   "iteration": "I05",
+  "labels": [
+    "locally verified by human"
+  ],
   "session": {
     "agent": "claude-code",
     "app_session_id": "local_b4caf133-b4f5-42ca-b142-fce46e815433",
@@ -14,6 +16,5 @@
     "kind": "desktop"
   },
   "state": "done",
-  "title": "发布 Tatakikun v0.6.19：GitHub Release 并发布本地安装器完成安装",
-  "without_human_check": "安装、校验和版本读取已自动验证；实际打字手感留给人工确认，约 1 分钟。"
+  "title": "发布 Tatakikun v0.6.19：GitHub Release 并发布本地安装器完成安装"
 }

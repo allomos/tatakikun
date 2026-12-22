@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-22T08:31:46Z",
+  "via": "alm",
+  "command": "checked",
+  "kind": "task",
+  "id": "A01-berry467",
+  "agent": "claude",
+  "actor": {
+    "session": "0ef7a72d-325b-4e2c-a969-6a750a765db2",
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "permission_mode": "auto",
+    "rules": "50219e0cbb9156659cd522621385c5429cd2abf5",
+    "alm": "0.1.95"
+  },
+  "for": "p-ug6c2u",
+  "changes": [
+    {
+      "field": "labels",
+      "to": [
+        "locally verified by human"
+      ]
+    },
+    {
+      "field": "without_human_check",
+      "from": "安装、校验和版本读取已自动验证；实际打字手感留给人工确认，约 1 分钟。"
+    },
+    {
+      "field": "human_check_steps",
+      "from": "约 1 分钟，最重要的是第 1 步：确认新版本真的能打字。\n\n1. 切到 Tatakikun 输入法，在任意输入框打 `computer`，确认候选正常（英文补全、中文、日文都能出）。\n2. 打 `woaini`，确认候选里有「我爱你」（引擎正常）。\n3. 菜单或系统设置里确认版本是 0.6.19（关于或版本号显示）。\n"
+    },
+    {
+      "field": "human_check",
+      "to": {
+        "checker": "p-ug6c2u",
+        "result": "pass",
+        "steps_sha256": "0593a1b3dd0be95c4bc02b4801ab8388d93f37593363e00497452e108be2b46a",
+        "where": "local",
+        "words": null
+      }
+    }
+  ],
+  "sig": {
+    "key": "k-12fc0202d33e3222",
+    "prev": "9a9381242d95626834c286648aa1639c74dce1d9971256857c59e2d77cff43eb",
+    "value": "fec05cbf6619afbff05f95c3bea577b122b5b4e1f091fcf3561df68ceff370388d9c2644f72838a77fbb7b3aac091d5fffbf1ba697aa00cc358d05f9ba37fc08"
+  }
+}
